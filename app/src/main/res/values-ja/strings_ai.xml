@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="theme_name_kva_light">KvaKlava ライト</string>
+    <string name="theme_name_kva_dark">KvaKlava ダーク</string>
+    <string name="ai">AI アシスタント</string>
+
+    <string name="ai_settings_title">AI アシスタント</string>
+    <string name="ai_settings_summary">プロバイダー、API キー、音声</string>
+    <string name="ai_section_provider">プロバイダー</string>
+    <string name="ai_section_voice">音声</string>
+    <string name="ai_section_privacy">プライバシー</string>
+    <string name="ai_preset">プロバイダーに合わせて入力</string>
+    <string name="ai_base_url">API アドレス</string>
+    <string name="ai_api_key">API キー</string>
+    <string name="ai_api_key_hint">この端末に暗号化して保存されます</string>
+    <string name="ai_show_key">キーを表示</string>
+    <string name="ai_hide_key">キーを隠す</string>
+    <string name="ai_key_hidden">確認して非表示にしました。キーは置き換えか削除だけできます</string>
+    <string name="ai_replace_key">置き換え</string>
+    <string name="ai_delete_key">削除</string>
+    <string name="ai_model">モデル</string>
+    <string name="ai_models_empty">プロバイダーからモデルが返ってきませんでした</string>
+    <string name="ai_test">接続を確認</string>
+    <string name="ai_test_running">確認中…</string>
+    <string name="ai_test_ok">接続できました</string>
+    <string name="ai_stt_mode">音声認識</string>
+    <string name="ai_stt_system">スマホ内蔵</string>
+    <string name="ai_stt_system_summary">話すそばから文字になります。音声はスマホの音声サービスに渡されます</string>
+    <string name="ai_stt_api">プロバイダー API</string>
+    <string name="ai_stt_api_summary">途切れない一回の録音。Whisper などのモデル</string>
+    <string name="ai_stt_model">音声モデル</string>
+    <string name="ai_target_language">翻訳先の言語</string>
+    <string name="ai_auto_send">音声入力のあとすぐ送信</string>
+    <string name="ai_auto_send_summary">Enter でメッセージを送るアプリでだけ働きます</string>
+    <string name="ai_frog_mode">カエルモード</string>
+    <string name="ai_frog_mode_summary">カエルが翻訳先の言語で鳴き、作業中に冗談を言います</string>
+    <string name="ai_mic_permission">マイクへのアクセス</string>
+    <string name="ai_mic_granted">許可済み</string>
+    <string name="ai_mic_grant">タップして許可</string>
+    <string name="ai_privacy_summary">何が、いつスマホの外に出るか</string>
+    <string name="ai_privacy_full">文字を打っている間は、どこにも何も送られません。\n\nテキストと音声がスマホの外に出るのは、カエルをタップしたあとだけです。送り先は AI 設定で選んだサービスだけで、あなた自身のキーを使います。その後の扱いは、そのサービスの規約に従います。\n\n音声：「スマホ上」はどこにも送りません。「スマホ内蔵」はスマホの音声サービス（通常は Google）に渡します。「プロバイダー API」はあなたの AI サービスに送ります。\n\nキーはこのスマホに暗号化して保存され、あなたのサービスにだけ送られます。\n\n私たちのサーバーも、広告も、追跡もありません。パスワード欄ではカエルはオフになります。</string>
+    <string name="ai_privacy">文字を打っている間は何も送られません。テキストと音声がスマホの外に出るのは、カエルをタップしたときだけです。テキストは上の API アドレスに送られます。「プロバイダー API」では音声もそこへ送られます。スマホ内蔵の認識では、音声はスマホの音声サービス（通常は Google）が受け取ります。「スマホ上」では音声はどこにも行きません。パスワード欄では AI はオフになります。</string>
+    <string name="ai_unsupported">AI 機能には Android 6 以降が必要です</string>
+
+    <string name="ai_mode_input">入力</string>
+    <string name="ai_mode_edit">編集</string>
+    <string name="ai_listening_input">そのまま話すか、書いてほしいことを言ってください</string>
+    <string name="ai_listening_edit">テキストをどうするか言ってください</string>
+    <string name="ai_listening_hint">間があいても大丈夫。終わったら「完了」を押します</string>
+    <string name="ai_finish">録音を終える</string>
+    <string name="ai_cancel">キャンセル</string>
+    <string name="ai_working_transcribing">音声を認識中…</string>
+    <string name="ai_working_thinking">テキストを処理中…</string>
+    <string name="ai_done">できました</string>
+    <string name="ai_done_sent">送信しました</string>
+    <string name="ai_undo">元に戻す</string>
+    <string name="ai_open_settings">AI 設定</string>
+    <string name="ai_done_plain">聞こえたとおりに書きました。API キーがあれば、カエルは直したり翻訳したりもできます</string>
+    <string name="ai_sheet_models">モデル</string>
+    <string name="ai_sheet_all_models">すべてのモデル。タップすると使えます</string>
+    <string name="ai_sheet_loading">一覧を読み込み中…</string>
+    <string name="ai_sheet_usage">使用量</string>
+    <string name="ai_done_croak">%s！できました</string>
+    <string-array name="ai_frog_done">
+        <item>できました</item>
+        <item>ケロッ！できました</item>
+        <item>できました、つかまえた</item>
+        <item>ばっちりです</item>
+        <item>ケロケロ、できました</item>
+        <item>はい、どうぞ</item>
+        <item>できました。ハエ、おいしかった</item>
+        <item>おたまじゃくしより上手でしょ</item>
+        <item>できました。池も鼻が高い</item>
+    </string-array>
+    <string name="ai_frog_error_no_key">キーがないと、カエルは書き取るだけです。設定で API キーを追加してください</string>
+    <string name="ai_frog_error_network">接続が沼に沈みました。ネット接続を確認してください</string>
+    <string name="ai_frog_error_timeout">サービスがハスの葉で居眠り中。もう一度試してください</string>
+    <string name="ai_frog_error_unauthorized">このキーはこの池に合いません。API キーを確認してください</string>
+    <string name="ai_frog_error_rate_limited">ハエ切れです。リクエストが多すぎるか、プロバイダーの残高がありません</string>
+    <string name="ai_frog_error_too_long">カエルには大きすぎて飲みこめません。テキストの一部を選択してください</string>
+    <string name="ai_frog_error_nothing">ここにはテキストがなく、カエルが直すものがありません</string>
+    <string name="ai_frog_error_changed">その間にテキストが変わったので、カエルは触りませんでした</string>
+    <string name="ai_frog_error_no_speech">ケロ？何も聞こえませんでした。もう一度どうぞ</string>
+    <string name="ai_allow_mic">マイクを許可</string>
+    <string name="ai_password_field">パスワード欄では AI はオフです</string>
+
+    <string name="ai_error_no_key">AI 設定で API キーを追加してください</string>
+    <string name="ai_error_network">AI サービスに接続できません</string>
+    <string name="ai_error_timeout">AI サービスから時間内に応答がありませんでした</string>
+    <string name="ai_error_unauthorized">API キーが拒否されました</string>
+    <string name="ai_error_rate_limited">リクエストが多すぎるか、アカウントの残高がありません</string>
+    <string name="ai_error_server">AI サービスのエラー %1$d：%2$s</string>
+    <string name="ai_error_bad_response">AI サービスから予期しない応答がありました</string>
+    <string name="ai_error_unexpected">問題が起きました。もう一度試してください</string>
+    <string name="ai_error_too_long">テキストが長すぎます。変えたい部分を選択してください</string>
+    <string name="ai_error_nothing">処理するテキストがありません</string>
+    <string name="ai_error_changed">テキストが変わったため、何も置き換えませんでした</string>
+    <string name="ai_error_no_speech">何も聞こえませんでした</string>
+    <string name="ai_error_speech">音声認識に失敗しました：%s</string>
+    <string name="ai_error_mic">カエルが聞くのはタップしたあとだけです。始めるにはマイクを許可してください</string>
+    <string-array name="ai_frog_verbs_listening">
+        <item>アシの陰で聞いています…</item>
+        <item>耳も鼓膜も全開…</item>
+        <item>ケロをひとつ残らずキャッチ…</item>
+        <item>鼓膜をチューニング中…</item>
+        <item>あなたのケロを聞き分け中…</item>
+        <item>池の底から聞いています…</item>
+        <item>音を文字に変えています…</item>
+        <item>言葉を空中でキャッチ…</item>
+        <item>水面に耳をあてて…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_input">
+        <item>ケロケロ中…</item>
+        <item>のどをふくらませています…</item>
+        <item>ハスの葉に書いています…</item>
+        <item>舌で言葉をキャッチ…</item>
+        <item>ケロッと出します…</item>
+        <item>足で文字を描いています…</item>
+        <item>言葉を探して潜水中…</item>
+        <item>緑の頭で考え中…</item>
+        <item>言葉を積み上げています…</item>
+        <item>水草で書いています…</item>
+        <item>フレーズをふ化させています…</item>
+        <item>文字から文字へぴょん…</item>
+        <item>テキストにぶくぶく…</item>
+        <item>アシの中から言葉を呼んでいます…</item>
+        <item>アイデアの卵を集めています…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_edit">
+        <item>ケロケロし直し中…</item>
+        <item>誤字をハエみたいにぱくり…</item>
+        <item>いぼを磨いています…</item>
+        <item>水草をとかしています…</item>
+        <item>テキストを池にひたしています…</item>
+        <item>草むらから草むらへぴょん…</item>
+        <item>浮き草でテキストをこしています…</item>
+        <item>曲がった文をまっすぐに…</item>
+        <item>おたまじゃくしをカエルに交換…</item>
+        <item>余分な言葉を吹き飛ばし中…</item>
+        <item>ハスの葉をぴかぴかに…</item>
+        <item>ハスの葉を並べ替えています…</item>
+        <item>舌で読点をキャッチ…</item>
+        <item>池からミスを掃除しています…</item>
+        <item>テキストを緑に塗っています…</item>
+    </string-array>
+    <string name="kva_advanced_settings">詳細設定</string>
+    <string name="kva_advanced_settings_summary">キーボードの設定をすべて表示します。ほとんどの人には必要ありません</string>
+    <string name="kva_choose_language">言語を選ぶ</string>
+    <string name="kva_add_language">＋ 言語を追加</string>
+    <string name="ai_done_button">完了</string>
+    <string name="ai_section_usage">使用量</string>
+    <string name="ai_quota_demo">デモ</string>
+    <string name="ai_quota_left">残りのケロ：%1$d</string>
+    <string name="ai_quota_parts">今日の無料分：%1$d / %2$d · 獲得：%3$d</string>
+    <string name="ai_quota_ad">広告を見る：+%1$d</string>
+    <string name="ai_quota_ad_done">広告は表示されていません。これはデモです。+%1$d 追加しました。</string>
+    <string name="ai_quota_note">無料版の数え方を見せているだけです。広告はなく、ゼロになってもカエルはあなたのキーで働き続けます。無料のケロは毎朝戻ります。</string>
+    <string name="ai_quota_reset">一日をやり直す</string>
+    <string name="ai_usage_summary">リクエスト：%1$d · トークン：%2$d</string>
+    <string name="ai_usage_note">前回のリセットからこのスマホで数えた値で、プロバイダーの報告にもとづきます。料金はモデルによります。プロバイダーの料金表を確認してください。</string>
+    <string name="ai_usage_reset">カウンターをリセット</string>
+    <string name="ai_load_models">モデルを選ぶ</string>
+    <string name="ai_role_fast">速い</string>
+    <string name="ai_role_smart">賢い</string>
+    <string name="ai_role_cheap">安い</string>
+    <string name="ai_roles_title">ワンタップで使える 3 つのモデル</string>
+    <string name="ai_roles_hint">上でモデルを選び、「ここに置く」を押します。録音画面でモデル名をタップすると切り替わります。</string>
+    <string name="ai_role_empty">未選択</string>
+    <string name="ai_role_pin">ここに置く</string>
+    <string name="ai_role_free">「%s」を空にする</string>
+    <string name="ai_quota_left_short">残り %1$d</string>
+    <string name="ai_model_switch">モデル %s。タップで切り替え</string>
+    <string name="ai_usage_short">%1$d 回 · %2$d トークン</string>
+    <string name="ai_badge_recommended">おすすめ</string>
+    <string name="ai_badge_needs_key">キーが必要</string>
+    <string name="ai_badge_audio_to_provider">音声はプロバイダーへ</string>
+    <string name="ai_badge_free">無料</string>
+    <string name="ai_badge_no_download">ダウンロード不要</string>
+    <string name="ai_badge_stops_on_pauses">間があくと止まる</string>
+    <string name="ai_section_frog">カエル</string>
+    <string name="ai_frog_skin_pixel">ドット絵</string>
+    <string name="ai_frog_skin_lines">線画</string>
+    <string name="ai_auto_finish">録音を自動で終える</string>
+    <string name="ai_auto_finish_summary">無音がこの秒数続くと、ボタンなしで録音を送ります。カエルはあなたが話し始めるまで待ちます。</string>
+    <string name="ai_auto_finish_seconds">%d 秒</string>
+    <string name="ai_auto_finish_never">ボタンのみ</string>
+    <string name="ai_listening_hint_auto">無音 %d 秒で送信。または「完了」を押します</string>
+    <string name="ai_error_no_transcription">このプロバイダーは音声を文字にできません。AI 設定で音声用に別のプロバイダーか「スマホ内蔵」を選んでください</string>
+    <string name="ai_voice_provider">音声用のプロバイダー</string>
+    <string name="ai_voice_provider_same">テキストと同じ</string>
+    <string name="ai_voice_provider_cannot">このプロバイダーは音声を文字にできません。音声用に別のものを選んでください。</string>
+    <string name="ai_voice_base_url">音声用の API アドレス</string>
+    <string name="ai_voice_api_key">音声用の API キー</string>
+    <string name="ai_quiet_restarts">音は録音開始のときだけ</string>
+    <string name="ai_quiet_restarts_summary">スマホは間があくたびに音を鳴らします。最初の音のあと、録音が終わるまでメディア音量を消します</string>
+    <string name="ai_tutorial_open">使い方</string>
+    <string name="ai_tutorial_open_summary">短い 6 ステップ</string>
+    <string name="ai_start_over">最初からやり直す</string>
+    <string name="ai_start_over_summary">新しいユーザーと同じようにキーボードを見る</string>
+    <string name="ai_replay_title">あいさつをもう一度見る</string>
+    <string name="ai_replay_summary">ようこそ画面と 6 つのステップ。何も削除されません。</string>
+    <string name="ai_reset_title">アプリをリセット</string>
+    <string name="ai_reset_summary">設定、API キー、覚えた単語、ダウンロードしたモデルを削除します。アプリは閉じます。</string>
+    <string name="ai_reset_confirm_title">すべて削除しますか？</string>
+    <string name="ai_reset_confirm_text">設定、API キー、覚えた単語、ダウンロードしたモデルが消えます。元に戻せません。</string>
+    <string name="ai_reset_confirm_yes">すべて削除</string>
+    <string name="ai_tutorial_skip">スキップ</string>
+    <string name="ai_tutorial_back">戻る</string>
+    <string name="ai_tutorial_next">次へ</string>
+    <string name="ai_tutorial_done">わかった</string>
+    <string name="ai_tutorial_1_title">カエルをタップして話す</string>
+    <string name="ai_tutorial_1_text">入力欄が空なら、カエルが話した言葉を書き取ります。</string>
+    <string name="ai_tutorial_2_title">もう文字がある？どうするか言うだけ</string>
+    <string name="ai_tutorial_2_text">「翻訳して」「間違いを直して」「短くして」。カエルがテキストを変えます。</string>
+    <string name="ai_tutorial_3_title">「完了」を押すか、ただ黙るだけ</string>
+    <string name="ai_tutorial_3_text">ちがう？「もっと言う」を押して声で直せます。「元に戻す」で前のテキストに戻ります。</string>
+    <string name="ai_tutorial_4_title">ワンタップでモデル変更</string>
+    <string name="ai_tutorial_4_text">モデル名は録音画面の下にあります。タップすると別のモデルになります。</string>
+    <string name="ai_tutorial_5_title">地球儀キーで言語を切り替え</string>
+    <string name="ai_tutorial_5_text">スペースキーの左にあります。スペースキーを長押しすると全言語が見られます。\n\nそして秘密：カエルに「ケロケロ」と言ってみて。</string>
+    <string name="ai_say_more">もっと言う</string>
+    <string name="ai_voice_provider_own">自分のアドレス</string>
+    <string name="ai_stt_device">スマホ上</string>
+    <string name="ai_stt_device_summary">ネットなしで使えます。話すそばから文字になります</string>
+    <string name="ai_stt_device_unsupported">このスマホでは使えません。64 ビット ARM プロセッサーが必要です</string>
+    <string name="ai_badge_offline">ネット不要</string>
+    <string name="ai_badge_voice_stays">音声はスマホの中だけ</string>
+    <string name="ai_badge_download_size">%d MB をダウンロード</string>
+    <string name="ai_model_download">モデルをダウンロード（%d MB）</string>
+    <string name="ai_model_downloading">ダウンロード中… %d%%</string>
+    <string name="ai_model_check">テスト</string>
+    <string name="ai_model_delete">削除</string>
+    <string name="ai_model_checking">テスト中…</string>
+    <string name="ai_model_check_ok">動きます。サンプル録音から聞き取れた言葉：「%s」</string>
+    <string name="ai_model_check_failed">動きません：%s</string>
+    <string name="ai_model_bad_checksum">ファイルが公開されているものと一致しません。削除したので、モデルはインストールされていません</string>
+    <string name="ai_model_download_failed">ダウンロードできませんでした。ネット接続を確認して、もう一度試してください</string>
+    <string name="ai_error_no_speech_model">スマホ上で認識するためのモデルがダウンロードされていません。AI 設定でダウンロードしてください</string>
+    <string name="ai_model_forget">%s を一覧から外す</string>
+    <string name="ai_hold_needs_model">長押しで話すには、モデルをダウンロードしてください：AI 設定 → 音声 → 「スマホ上」</string>
+    <string name="ai_hold_failed">スマホ上での音声入力がうまくいきませんでした</string>
+    <string name="ai_tutorial_hold_title">カエルを長押しして話す</string>
+    <string name="ai_tutorial_hold_text">押している間だけ録音し、離すと終わります。入力欄が空なら書き取り。文字があれば依頼。</string>
+    <string name="ai_speech_for_languages">キーボードの言語に合うモデル</string>
+    <string name="ai_badge_installed">インストール済み</string>
+    <string name="ai_badge_live">話すそばから文字に</string>
+    <string name="ai_speech_none_for">次の言語にはまだスマホ上のモデルがありません：%s。これらの言語ではスマホ内蔵の認識かプロバイダー API を使ってください。</string>
+    <string name="ai_section_network">ニューラルネット</string>
+    <string name="ai_llm_key">自分のキー</string>
+    <string name="ai_llm_key_summary">テキストを変え、翻訳し、書き足します。カエルをタップすると働きます</string>
+    <string name="ai_llm_phone">スマホ上（Qwen）</string>
+    <string name="ai_llm_phone_summary">カエルを長押しして話したあと、句読点と大文字を付けます。自信がなければ何も変えません</string>
+    <string name="ai_llm_subscription">サブスクリプション</string>
+    <string name="ai_llm_subscription_summary">自分のキーなしで、正確で速い</string>
+    <string name="ai_badge_accurate">正確</string>
+    <string name="ai_badge_fast">速い</string>
+    <string name="ai_badge_pay_provider">料金はプロバイダーへ</string>
+    <string name="ai_badge_punctuation_only">句読点だけ</string>
+    <string name="ai_badge_slow_heavy">遅く、メモリを多く使う</string>
+    <string name="ai_badge_soon">近日対応</string>
+    <string name="ai_llm_punctuate_hold">長押しで話したあと句読点を付ける</string>
+    <string name="ai_llm_download_paused">ダウンロードが止まりました。もう一度タップすると同じところから続きます</string>
+    <string name="ai_llm_download_resume">ダウンロードを続ける（%d%% 完了）</string>
+    <string name="ai_compare_open">自分で比べてみる</string>
+    <string name="ai_compare_title">自分で比べてみる</string>
+    <string name="ai_compare_intro">話したフレーズはひとつ、ニューラルネットはふたつ。言っていない言葉は赤で示します。</string>
+    <string name="ai_compare_example">例 %d</string>
+    <string name="ai_compare_run">比べる</string>
+    <string name="ai_compare_busy">処理中…</string>
+    <string name="ai_compare_phone">スマホ上（Qwen）</string>
+    <string name="ai_compare_key">自分のキーで</string>
+    <string name="ai_compare_thinking">考え中…</string>
+    <string name="ai_compare_seconds">%.1f 秒</string>
+    <string name="ai_compare_rejected">言葉を変えてしまいました。キーボードはこういう答えを捨てて、話したままのテキストを残します。</string>
+    <string name="ai_compare_no_key">まだキーがありません。上で追加すると、ふたつ目の答えが見られます。</string>
+    <string name="ai_compare_close">閉じる</string>
+    <string name="ai_llm_no_space">空き容量が足りません。約 %.1f GB 必要です（モデルと準備済みのコピー）</string>
+    <string name="ai_badge_disk_space">ストレージを %.1f GB 使用</string>
+    <string name="ai_tutorial_demo_say_1">こんにちは元気ですか</string>
+    <string name="ai_tutorial_demo_text_1">こんにちは、元気ですか？</string>
+    <string name="ai_tutorial_demo_say_2">英語に翻訳して</string>
+    <string name="ai_tutorial_demo_text_2">Hi, how are you?</string>
+    <string name="ai_tutorial_demo_say_hold">牛乳とパンを買う</string>
+    <string name="ai_tutorial_demo_model_1">速い</string>
+    <string name="ai_tutorial_demo_model_2">賢い</string>
+    <string name="ai_tutorial_demo_model_3">安い</string>
+    <string name="ai_welcome_title">ケロッ！KvaKlava です</string>
+    <string name="ai_welcome_text">聞いてくれるキーボード。話せば、書いて、直して、翻訳します。</string>
+    <string name="ai_welcome_start">使い方を見る</string>
+    <string name="kva_slogan">カエルのいるオープンソースの音声キーボード。HeliBoard がベースです。</string>
+    <string name="kva_keys_input">キーと入力</string>
+    <string name="ai_network_intro">それぞれ役目が違います。いっしょに使えます。</string>
+    <string name="ai_badge_on">動作中</string>
+    <string name="ai_badge_off">未設定</string>
+    <string name="ai_privacy_backup">Android のバックアップがオンの場合、キーボードの設定と学習した単語が Google アカウントに保存されます。キー、カエルの設定、ダウンロードしたモデル、クリップボードはスマホに残ります。</string>
+    <string name="kva_licenses_title">ライブラリとモデル</string>
+    <string name="kva_licenses_summary">キーボードの中で使っている、ほかの人たちのオープンな成果物とそのライセンス</string>
+    <string name="kva_licenses_intro">KvaKlava は GPL-3.0 ライセンスの自由ソフトウェアです。使うことも、調べることも、変更することも、人に渡すこともできます。保証はありません。\n\nこのキーボードは、ほかの人たちのオープンな成果物の上に成り立っています。その一覧です。</string>
+    <string name="kva_licenses_group_speech">スマホ上での音声認識</string>
+    <string name="kva_licenses_group_llm">スマホ上のモデルによる句読点</string>
+    <string name="kva_licenses_group_unpack">ダウンロードしたモデルの展開</string>
+    <string name="kva_licenses_group_keyboard">キーボード本体</string>
+    <string name="kva_licenses_group_models">自分でダウンロードするモデル</string>
+    <string name="kva_licenses_author_terms">作者独自の条件</string>
+    <string name="kva_licenses_inside">これらのライブラリの中には、さらに別のオープンなライブラリが含まれ、それぞれに独自のライセンスがあります。全体の一覧は各ライブラリのソースコードにあります。</string>
+    <string name="kva_licenses_texts">ライセンスの全文</string>
+    <string name="kva_licenses_texts_note">作者が書いたままの英語です。</string>
+    <string name="kva_licenses_notices">作者からの告知</string>
+</resources>

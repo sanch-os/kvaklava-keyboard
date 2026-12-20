@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="theme_name_kva_light">KvaKlava clara</string>
+    <string name="theme_name_kva_dark">KvaKlava oscura</string>
+    <string name="ai">Asistente de IA</string>
+
+    <string name="ai_settings_title">Asistente de IA</string>
+    <string name="ai_settings_summary">Proveedor, clave API, voz</string>
+    <string name="ai_section_provider">Proveedor</string>
+    <string name="ai_section_voice">Voz</string>
+    <string name="ai_section_privacy">Privacidad</string>
+    <string name="ai_preset">Rellenar para un proveedor</string>
+    <string name="ai_base_url">Dirección de la API</string>
+    <string name="ai_api_key">Clave API</string>
+    <string name="ai_api_key_hint">Se guarda cifrada en este dispositivo</string>
+    <string name="ai_show_key">Mostrar clave</string>
+    <string name="ai_hide_key">Ocultar clave</string>
+    <string name="ai_key_hidden">Comprobada y oculta: la clave solo se puede cambiar o borrar</string>
+    <string name="ai_replace_key">Cambiar</string>
+    <string name="ai_delete_key">Borrar</string>
+    <string name="ai_model">Modelo</string>
+    <string name="ai_models_empty">El proveedor no devolvió ningún modelo</string>
+    <string name="ai_test">Comprobar conexión</string>
+    <string name="ai_test_running">Comprobando…</string>
+    <string name="ai_test_ok">La conexión funciona</string>
+    <string name="ai_stt_mode">Reconocimiento de voz</string>
+    <string name="ai_stt_system">Integrado en el teléfono</string>
+    <string name="ai_stt_system_summary">El texto aparece mientras hablas. El servicio de voz del teléfono recibe el audio</string>
+    <string name="ai_stt_api">API del proveedor</string>
+    <string name="ai_stt_api_summary">Una sola grabación sin cortes. Whisper y modelos parecidos</string>
+    <string name="ai_stt_model">Modelo de voz</string>
+    <string name="ai_target_language">Idioma de traducción</string>
+    <string name="ai_auto_send">Enviar justo después de dictar</string>
+    <string name="ai_auto_send_summary">Solo funciona en apps donde Intro envía el mensaje</string>
+    <string name="ai_frog_mode">Modo rana</string>
+    <string name="ai_frog_mode_summary">La rana croa en el idioma de destino y bromea mientras trabaja</string>
+    <string name="ai_mic_permission">Acceso al micrófono</string>
+    <string name="ai_mic_granted">Permitido</string>
+    <string name="ai_mic_grant">Toca para permitir</string>
+    <string name="ai_privacy_summary">Qué sale del teléfono y cuándo</string>
+    <string name="ai_privacy_full">Mientras escribes, no se envía nada a ningún sitio.\n\nEl texto y la voz salen del teléfono solo después de tocar la rana, y solo hacia el servicio que elegiste en los ajustes de IA, con tu propia clave. Ese servicio los trata según sus propias reglas.\n\nVoz: «En el teléfono» no la envía a ningún sitio. «Integrado en el teléfono» la entrega al servicio de voz del teléfono (normalmente Google). «API del proveedor» la envía a tu servicio de IA.\n\nLa clave se guarda cifrada en este teléfono y solo va a tu servicio.\n\nNo tenemos servidor propio, ni anuncios, ni rastreo. La rana se apaga en los campos de contraseña.</string>
+    <string name="ai_privacy">No se envía nada mientras escribes. El texto y la voz salen del teléfono solo cuando tocas la rana. El texto va a la dirección de la API de arriba. La voz también va allí con «API del proveedor»; con el reconocimiento integrado, el audio lo recibe el servicio de voz del teléfono (normalmente Google); con «En el teléfono» la voz no va a ningún sitio. La IA se apaga en los campos de contraseña.</string>
+    <string name="ai_unsupported">Las funciones de IA necesitan Android 6 o posterior</string>
+
+    <string name="ai_mode_input">Escribir</string>
+    <string name="ai_mode_edit">Editar</string>
+    <string name="ai_listening_input">Dicta o di qué escribir</string>
+    <string name="ai_listening_edit">Di qué hacer con el texto</string>
+    <string name="ai_listening_hint">Puedes hacer pausas. Pulsa Listo al terminar</string>
+    <string name="ai_finish">Terminar la grabación</string>
+    <string name="ai_cancel">Cancelar</string>
+    <string name="ai_working_transcribing">Reconociendo la voz…</string>
+    <string name="ai_working_thinking">Trabajando en el texto…</string>
+    <string name="ai_done">Listo</string>
+    <string name="ai_done_sent">Enviado</string>
+    <string name="ai_undo">Deshacer</string>
+    <string name="ai_open_settings">Ajustes de IA</string>
+    <string name="ai_done_plain">Escrito tal como se oyó. Con una clave API la rana también corrige y traduce</string>
+    <string name="ai_sheet_models">Modelos</string>
+    <string name="ai_sheet_all_models">Todos los modelos. Toca uno para usarlo</string>
+    <string name="ai_sheet_loading">Cargando la lista…</string>
+    <string name="ai_sheet_usage">Consumo</string>
+    <string name="ai_done_croak">¡%s! Listo</string>
+    <string-array name="ai_frog_done">
+        <item>Listo</item>
+        <item>¡Croac! Listo</item>
+        <item>Listo, lo atrapé</item>
+        <item>Todo en orden</item>
+        <item>Croac-croac, listo</item>
+        <item>Aquí tienes</item>
+        <item>Listo. La mosca estaba rica</item>
+        <item>Mejor que un renacuajo</item>
+        <item>Listo. La charca está orgullosa</item>
+    </string-array>
+    <string name="ai_frog_error_no_key">Sin clave la rana solo toma nota. Añade una clave API en los ajustes</string>
+    <string name="ai_frog_error_network">La conexión se hundió en el pantano. Revisa tu internet</string>
+    <string name="ai_frog_error_timeout">El servicio se durmió en un nenúfar. Inténtalo otra vez</string>
+    <string name="ai_frog_error_unauthorized">La clave no encaja en esta charca. Revisa la clave API</string>
+    <string name="ai_frog_error_rate_limited">Se acabaron las moscas: demasiadas peticiones o la cuenta del proveedor está vacía</string>
+    <string name="ai_frog_error_too_long">Demasiado para que una rana se lo trague. Selecciona una parte del texto</string>
+    <string name="ai_frog_error_nothing">Aquí no hay texto, la rana no tiene nada que corregir</string>
+    <string name="ai_frog_error_changed">El texto cambió mientras tanto, así que la rana no lo tocó</string>
+    <string name="ai_frog_error_no_speech">¿Croac? No oí nada. Dilo otra vez</string>
+    <string name="ai_allow_mic">Permitir micrófono</string>
+    <string name="ai_password_field">La IA está apagada en los campos de contraseña</string>
+
+    <string name="ai_error_no_key">Añade una clave API en los ajustes de IA</string>
+    <string name="ai_error_network">Sin conexión con el servicio de IA</string>
+    <string name="ai_error_timeout">El servicio de IA no respondió a tiempo</string>
+    <string name="ai_error_unauthorized">La clave API fue rechazada</string>
+    <string name="ai_error_rate_limited">Demasiadas peticiones o la cuenta no tiene saldo</string>
+    <string name="ai_error_server">Error %1$d del servicio de IA: %2$s</string>
+    <string name="ai_error_bad_response">Respuesta inesperada del servicio de IA</string>
+    <string name="ai_error_unexpected">Algo salió mal. Inténtalo otra vez</string>
+    <string name="ai_error_too_long">El texto es demasiado largo. Selecciona la parte que quieres cambiar</string>
+    <string name="ai_error_nothing">No hay texto con el que trabajar</string>
+    <string name="ai_error_changed">El texto ha cambiado, así que no se reemplazó nada</string>
+    <string name="ai_error_no_speech">No se oyó nada</string>
+    <string name="ai_error_speech">Falló el reconocimiento de voz: %s</string>
+    <string name="ai_error_mic">La rana escucha solo después de que la toques. Permite el micrófono para empezar</string>
+    <string-array name="ai_frog_verbs_listening">
+        <item>Escuchando desde los juncos…</item>
+        <item>Soy toda oídos y tímpanos…</item>
+        <item>Atrapando cada croac…</item>
+        <item>Afinando los tímpanos…</item>
+        <item>Descifrando tu croar…</item>
+        <item>Escuchando desde el fondo de la charca…</item>
+        <item>Convirtiendo sonido en letras…</item>
+        <item>Cazando palabras al vuelo…</item>
+        <item>Con la oreja en el agua…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_input">
+        <item>Croando…</item>
+        <item>Inflando la garganta…</item>
+        <item>Escribiendo en un nenúfar…</item>
+        <item>Atrapando palabras con la lengua…</item>
+        <item>Soltando un croac…</item>
+        <item>Dibujando letras con la pata…</item>
+        <item>Buceando en busca de palabras…</item>
+        <item>Pensando con mi cabeza verde…</item>
+        <item>Amontonando palabras…</item>
+        <item>Escribiendo con algas…</item>
+        <item>Incubando una frase…</item>
+        <item>Saltando de letra en letra…</item>
+        <item>Burbujeando sobre el texto…</item>
+        <item>Llamando palabras desde los juncos…</item>
+        <item>Juntando huevas de ideas…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_edit">
+        <item>Recroando…</item>
+        <item>Cazando erratas como moscas…</item>
+        <item>Puliendo mis verrugas…</item>
+        <item>Peinando las algas…</item>
+        <item>Remojando el texto en la charca…</item>
+        <item>Saltando de mata en mata…</item>
+        <item>Colando el texto por las lentejas de agua…</item>
+        <item>Enderezando frases torcidas…</item>
+        <item>Cambiando un renacuajo por una rana…</item>
+        <item>Soplando las palabras que sobran…</item>
+        <item>Sacando brillo al nenúfar…</item>
+        <item>Recolocando los nenúfares…</item>
+        <item>Atrapando comas con la lengua…</item>
+        <item>Limpiando la charca de errores…</item>
+        <item>Pintando el texto de verde…</item>
+    </string-array>
+    <string name="kva_advanced_settings">Ajustes avanzados</string>
+    <string name="kva_advanced_settings_summary">Muestra todos los ajustes del teclado. Casi nadie los necesita</string>
+    <string name="kva_choose_language">Elige el idioma</string>
+    <string name="kva_add_language">＋ Añadir un idioma</string>
+    <string name="ai_done_button">Listo</string>
+    <string name="ai_section_usage">Consumo</string>
+    <string name="ai_quota_demo">Demo</string>
+    <string name="ai_quota_left">Croacs restantes: %1$d</string>
+    <string name="ai_quota_parts">Gratis hoy: %1$d de %2$d · ganados: %3$d</string>
+    <string name="ai_quota_ad">Ver un anuncio: +%1$d</string>
+    <string name="ai_quota_ad_done">No se mostró ningún anuncio, esto es una demo. Se añadieron +%1$d.</string>
+    <string name="ai_quota_note">Esto solo muestra cómo contará la versión gratuita. No hay anuncios, y al llegar a cero la rana sigue funcionando con tu propia clave. Los croacs gratis vuelven cada mañana.</string>
+    <string name="ai_quota_reset">Empezar el día de nuevo</string>
+    <string name="ai_usage_summary">Peticiones: %1$d · tokens: %2$d</string>
+    <string name="ai_usage_note">Contado en este teléfono desde el último reinicio, según lo que informa el proveedor. El precio depende del modelo: consulta las tarifas del proveedor.</string>
+    <string name="ai_usage_reset">Reiniciar el contador</string>
+    <string name="ai_load_models">Elegir un modelo</string>
+    <string name="ai_role_fast">Rápido</string>
+    <string name="ai_role_smart">Inteligente</string>
+    <string name="ai_role_cheap">Barato</string>
+    <string name="ai_roles_title">Tres modelos a un toque</string>
+    <string name="ai_roles_hint">Elige un modelo arriba y pulsa «Poner aquí». En la pantalla de grabación, un toque en el modelo cambia entre ellos.</string>
+    <string name="ai_role_empty">sin elegir</string>
+    <string name="ai_role_pin">Poner aquí</string>
+    <string name="ai_role_free">Liberar %s</string>
+    <string name="ai_quota_left_short">Quedan %1$d</string>
+    <string name="ai_model_switch">Modelo %s. Toca para cambiar</string>
+    <string name="ai_usage_short">%1$d pet. · %2$d tok.</string>
+    <string name="ai_badge_recommended">Recomendado</string>
+    <string name="ai_badge_needs_key">Necesita clave</string>
+    <string name="ai_badge_audio_to_provider">El audio va al proveedor</string>
+    <string name="ai_badge_free">Gratis</string>
+    <string name="ai_badge_no_download">Sin descarga</string>
+    <string name="ai_badge_stops_on_pauses">Se detiene en las pausas</string>
+    <string name="ai_section_frog">Rana</string>
+    <string name="ai_frog_skin_pixel">Píxeles</string>
+    <string name="ai_frog_skin_lines">Líneas</string>
+    <string name="ai_auto_finish">Terminar la grabación sola</string>
+    <string name="ai_auto_finish_summary">Segundos de silencio tras los que la grabación se envía sin el botón. La rana espera a que empieces a hablar.</string>
+    <string name="ai_auto_finish_seconds">%d s</string>
+    <string name="ai_auto_finish_never">Solo con el botón</string>
+    <string name="ai_listening_hint_auto">Se envía tras %d s de silencio, o pulsa Listo</string>
+    <string name="ai_error_no_transcription">Este proveedor no transcribe voz. En los ajustes de IA elige otro proveedor para la voz, o «Integrado en el teléfono»</string>
+    <string name="ai_voice_provider">Proveedor para la voz</string>
+    <string name="ai_voice_provider_same">El mismo que para el texto</string>
+    <string name="ai_voice_provider_cannot">Este proveedor no transcribe voz. Elige otro para la voz.</string>
+    <string name="ai_voice_base_url">Dirección de la API para la voz</string>
+    <string name="ai_voice_api_key">Clave API para la voz</string>
+    <string name="ai_quiet_restarts">Sonido solo al empezar a grabar</string>
+    <string name="ai_quiet_restarts_summary">El teléfono pita en cada pausa. Tras el primer pitido, el sonido multimedia se silencia hasta que termina la grabación</string>
+    <string name="ai_tutorial_open">Cómo se usa</string>
+    <string name="ai_tutorial_open_summary">Seis pasos cortos</string>
+    <string name="ai_start_over">Empezar de nuevo</string>
+    <string name="ai_start_over_summary">Ver el teclado como un usuario nuevo</string>
+    <string name="ai_replay_title">Mostrar la bienvenida otra vez</string>
+    <string name="ai_replay_summary">La pantalla de bienvenida y los seis pasos. No se borra nada.</string>
+    <string name="ai_reset_title">Restablecer la app</string>
+    <string name="ai_reset_summary">Borra los ajustes, la clave API, las palabras aprendidas y los modelos descargados. La app se cierra.</string>
+    <string name="ai_reset_confirm_title">¿Borrar todo?</string>
+    <string name="ai_reset_confirm_text">Los ajustes, la clave API, las palabras aprendidas y los modelos descargados desaparecerán. No se puede deshacer.</string>
+    <string name="ai_reset_confirm_yes">Borrar todo</string>
+    <string name="ai_tutorial_skip">Saltar</string>
+    <string name="ai_tutorial_back">Atrás</string>
+    <string name="ai_tutorial_next">Siguiente</string>
+    <string name="ai_tutorial_done">Entendido</string>
+    <string name="ai_tutorial_1_title">Toca la rana y habla</string>
+    <string name="ai_tutorial_1_text">Campo vacío: la rana escribe lo que dices.</string>
+    <string name="ai_tutorial_2_title">¿Ya hay texto? Di qué hacer</string>
+    <string name="ai_tutorial_2_text">«Traduce», «corrige los errores», «hazlo más corto»: la rana cambia el texto.</string>
+    <string name="ai_tutorial_3_title">Pulsa Listo o simplemente calla</string>
+    <string name="ai_tutorial_3_text">¿No quedó bien? Pulsa «Decir más» y corrígelo con la voz. Deshacer devuelve el texto anterior.</string>
+    <string name="ai_tutorial_4_title">Un toque cambia el modelo</string>
+    <string name="ai_tutorial_4_text">El nombre del modelo está abajo en la pantalla de grabación. Tócalo para usar otro.</string>
+    <string name="ai_tutorial_5_title">El globo cambia el idioma</string>
+    <string name="ai_tutorial_5_text">Está a la izquierda de la barra espaciadora. Mantén pulsada la barra para ver todos los idiomas.\n\nY un secreto: dile «croac» a la rana.</string>
+    <string name="ai_say_more">Decir más</string>
+    <string name="ai_voice_provider_own">Dirección propia</string>
+    <string name="ai_stt_device">En el teléfono</string>
+    <string name="ai_stt_device_summary">Funciona sin internet. El texto aparece mientras hablas</string>
+    <string name="ai_stt_device_unsupported">No es para este teléfono: necesita un procesador ARM de 64 bits</string>
+    <string name="ai_badge_offline">Sin internet</string>
+    <string name="ai_badge_voice_stays">La voz se queda en el teléfono</string>
+    <string name="ai_badge_download_size">Descarga de %d MB</string>
+    <string name="ai_model_download">Descargar el modelo (%d MB)</string>
+    <string name="ai_model_downloading">Descargando… %d%%</string>
+    <string name="ai_model_check">Probar</string>
+    <string name="ai_model_delete">Borrar</string>
+    <string name="ai_model_checking">Probando…</string>
+    <string name="ai_model_check_ok">Funciona. En la grabación de prueba se oyó: «%s»</string>
+    <string name="ai_model_check_failed">No funciona: %s</string>
+    <string name="ai_model_bad_checksum">El archivo no coincide con el publicado. Se borró y el modelo no está instalado</string>
+    <string name="ai_model_download_failed">No se pudo descargar. Revisa la conexión a internet e inténtalo otra vez</string>
+    <string name="ai_error_no_speech_model">El modelo para reconocer voz en el teléfono no está descargado. Descárgalo en los ajustes de IA</string>
+    <string name="ai_model_forget">Quitar %s de la lista</string>
+    <string name="ai_hold_needs_model">Para dictar manteniendo pulsado, descarga el modelo: Ajustes de IA → Voz → «En el teléfono»</string>
+    <string name="ai_hold_failed">El dictado en el teléfono no funcionó</string>
+    <string name="ai_tutorial_hold_title">Mantén pulsada la rana y habla</string>
+    <string name="ai_tutorial_hold_text">Graba mientras la mantienes pulsada y termina al soltar. Campo vacío: dictado. Con texto: una petición.</string>
+    <string name="ai_speech_for_languages">Modelos para los idiomas de tu teclado</string>
+    <string name="ai_badge_installed">Instalado</string>
+    <string name="ai_badge_live">Texto mientras hablas</string>
+    <string name="ai_speech_none_for">Aún no hay modelo en el teléfono para: %s. Para estos idiomas usa el reconocimiento integrado del teléfono o la API del proveedor.</string>
+    <string name="ai_section_network">Redes neuronales</string>
+    <string name="ai_llm_key">Tu propia clave</string>
+    <string name="ai_llm_key_summary">Cambia, traduce y añade texto. Funciona al tocar la rana</string>
+    <string name="ai_llm_phone">En el teléfono (Qwen)</string>
+    <string name="ai_llm_phone_summary">Pone puntuación y mayúsculas tras dictar manteniendo la rana. Si no está segura, no cambia nada</string>
+    <string name="ai_llm_subscription">Suscripción</string>
+    <string name="ai_llm_subscription_summary">Precisa y rápida, sin clave propia</string>
+    <string name="ai_badge_accurate">Preciso</string>
+    <string name="ai_badge_fast">Rápido</string>
+    <string name="ai_badge_pay_provider">Pagas al proveedor</string>
+    <string name="ai_badge_punctuation_only">Solo puntuación</string>
+    <string name="ai_badge_slow_heavy">Lento, pide mucha memoria</string>
+    <string name="ai_badge_soon">Más adelante</string>
+    <string name="ai_llm_punctuate_hold">Poner puntuación tras dictar manteniendo pulsado</string>
+    <string name="ai_llm_download_paused">La descarga se detuvo. Toca otra vez para seguir desde el mismo punto</string>
+    <string name="ai_llm_download_resume">Continuar la descarga (%d%% hecho)</string>
+    <string name="ai_compare_open">Compáralo tú</string>
+    <string name="ai_compare_title">Compáralo tú</string>
+    <string name="ai_compare_intro">Una frase dictada, dos redes neuronales. Las palabras que no se dijeron se marcan en rojo.</string>
+    <string name="ai_compare_example">Ejemplo %d</string>
+    <string name="ai_compare_run">Comparar</string>
+    <string name="ai_compare_busy">Trabajando…</string>
+    <string name="ai_compare_phone">En el teléfono (Qwen)</string>
+    <string name="ai_compare_key">Con tu clave</string>
+    <string name="ai_compare_thinking">Pensando…</string>
+    <string name="ai_compare_seconds">%.1f s</string>
+    <string name="ai_compare_rejected">Cambió las palabras. El teclado descarta una respuesta así y deja tu texto tal como se dijo.</string>
+    <string name="ai_compare_no_key">Aún no hay clave. Añade una arriba para ver la segunda respuesta.</string>
+    <string name="ai_compare_close">Cerrar</string>
+    <string name="ai_llm_no_space">No hay espacio suficiente: hacen falta unos %.1f GB (el modelo y su copia preparada)</string>
+    <string name="ai_badge_disk_space">Ocupa %.1f GB</string>
+    <string name="ai_tutorial_demo_say_1">hola cómo estás</string>
+    <string name="ai_tutorial_demo_text_1">Hola, ¿cómo estás?</string>
+    <string name="ai_tutorial_demo_say_2">traduce al inglés</string>
+    <string name="ai_tutorial_demo_text_2">Hi, how are you?</string>
+    <string name="ai_tutorial_demo_say_hold">comprar leche y pan</string>
+    <string name="ai_tutorial_demo_model_1">Rápido</string>
+    <string name="ai_tutorial_demo_model_2">Inteligente</string>
+    <string name="ai_tutorial_demo_model_3">Barato</string>
+    <string name="ai_welcome_title">¡Croac! Soy KvaKlava</string>
+    <string name="ai_welcome_text">Un teclado que escucha. Dilo y yo lo escribo, lo corrijo o lo traduzco.</string>
+    <string name="ai_welcome_start">Enséñame cómo</string>
+    <string name="kva_slogan">Teclado de voz de código abierto con una rana. Basado en HeliBoard.</string>
+    <string name="kva_keys_input">Teclas y escritura</string>
+    <string name="ai_network_intro">Cada una tiene su tarea. Pueden trabajar juntas.</string>
+    <string name="ai_badge_on">Funciona</string>
+    <string name="ai_badge_off">Sin configurar</string>
+    <string name="ai_privacy_backup">La copia de seguridad de Android, si está activada, guarda los ajustes del teclado y las palabras aprendidas en tu cuenta de Google. La clave, los ajustes de la rana, los modelos descargados y el portapapeles se quedan en el teléfono.</string>
+    <string name="kva_licenses_title">Bibliotecas y modelos</string>
+    <string name="kva_licenses_summary">El trabajo abierto de otras personas dentro del teclado y sus licencias</string>
+    <string name="kva_licenses_intro">KvaKlava es software libre con licencia GPL-3.0: puedes usarlo, estudiarlo, cambiarlo y compartirlo. No tiene garantía.\n\nSe apoya en el trabajo abierto de otras personas. Aquí está de quién.</string>
+    <string name="kva_licenses_group_speech">Reconocimiento de voz en el teléfono</string>
+    <string name="kva_licenses_group_llm">Puntuación con un modelo en el teléfono</string>
+    <string name="kva_licenses_group_unpack">Descompresión de los modelos descargados</string>
+    <string name="kva_licenses_group_keyboard">El teclado en sí</string>
+    <string name="kva_licenses_group_models">Modelos que descargas tú</string>
+    <string name="kva_licenses_author_terms">condiciones propias del autor</string>
+    <string name="kva_licenses_inside">Estas bibliotecas llevan dentro otras bibliotecas abiertas, cada una con su propia licencia. Las listas completas están en su código fuente.</string>
+    <string name="kva_licenses_texts">Textos de las licencias</string>
+    <string name="kva_licenses_texts_note">En inglés, tal como los escribieron sus autores.</string>
+    <string name="kva_licenses_notices">Avisos de los autores</string>
+</resources>

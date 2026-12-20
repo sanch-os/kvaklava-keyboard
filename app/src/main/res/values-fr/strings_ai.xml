@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="theme_name_kva_light">KvaKlava clair</string>
+    <string name="theme_name_kva_dark">KvaKlava sombre</string>
+    <string name="ai">Assistant IA</string>
+
+    <string name="ai_settings_title">Assistant IA</string>
+    <string name="ai_settings_summary">Fournisseur, clé API, voix</string>
+    <string name="ai_section_provider">Fournisseur</string>
+    <string name="ai_section_voice">Voix</string>
+    <string name="ai_section_privacy">Confidentialité</string>
+    <string name="ai_preset">Remplir pour un fournisseur</string>
+    <string name="ai_base_url">Adresse de l’API</string>
+    <string name="ai_api_key">Clé API</string>
+    <string name="ai_api_key_hint">Conservée chiffrée sur cet appareil</string>
+    <string name="ai_show_key">Afficher la clé</string>
+    <string name="ai_hide_key">Masquer la clé</string>
+    <string name="ai_key_hidden">Vérifiée et masquée : la clé ne peut qu’être remplacée ou supprimée</string>
+    <string name="ai_replace_key">Remplacer</string>
+    <string name="ai_delete_key">Supprimer</string>
+    <string name="ai_model">Modèle</string>
+    <string name="ai_models_empty">Le fournisseur n’a renvoyé aucun modèle</string>
+    <string name="ai_test">Tester la connexion</string>
+    <string name="ai_test_running">Test en cours…</string>
+    <string name="ai_test_ok">La connexion fonctionne</string>
+    <string name="ai_stt_mode">Reconnaissance vocale</string>
+    <string name="ai_stt_system">Intégrée au téléphone</string>
+    <string name="ai_stt_system_summary">Le texte apparaît pendant que vous parlez. Le service vocal du téléphone reçoit le son</string>
+    <string name="ai_stt_api">API du fournisseur</string>
+    <string name="ai_stt_api_summary">Un seul enregistrement sans coupure. Whisper et modèles similaires</string>
+    <string name="ai_stt_model">Modèle vocal</string>
+    <string name="ai_target_language">Langue de traduction</string>
+    <string name="ai_auto_send">Envoyer juste après la dictée</string>
+    <string name="ai_auto_send_summary">Ne marche que dans les applis où Entrée envoie le message</string>
+    <string name="ai_frog_mode">Mode grenouille</string>
+    <string name="ai_frog_mode_summary">La grenouille coasse dans la langue cible et plaisante en travaillant</string>
+    <string name="ai_mic_permission">Accès au micro</string>
+    <string name="ai_mic_granted">Autorisé</string>
+    <string name="ai_mic_grant">Touchez pour autoriser</string>
+    <string name="ai_privacy_summary">Ce qui quitte le téléphone, et quand</string>
+    <string name="ai_privacy_full">Pendant que vous tapez, rien n’est envoyé nulle part.\n\nLe texte et la voix quittent le téléphone seulement après un appui sur la grenouille, et seulement vers le service choisi dans les réglages IA, avec votre propre clé. Ce service les traite ensuite selon ses propres règles.\n\nVoix : « Sur le téléphone » ne l’envoie nulle part. « Intégrée au téléphone » la confie au service vocal du téléphone (en général Google). « API du fournisseur » l’envoie à votre service d’IA.\n\nLa clé est conservée chiffrée sur ce téléphone et ne va qu’à votre service.\n\nNous n’avons ni serveur, ni publicité, ni pistage. La grenouille est désactivée dans les champs de mot de passe.</string>
+    <string name="ai_privacy">Rien n’est envoyé pendant que vous tapez. Le texte et la voix quittent le téléphone seulement quand vous touchez la grenouille. Le texte va à l’adresse de l’API ci-dessus. La voix y va aussi avec « API du fournisseur » ; avec la reconnaissance intégrée, c’est le service vocal du téléphone (en général Google) qui reçoit le son ; avec « Sur le téléphone », la voix ne va nulle part. L’IA est désactivée dans les champs de mot de passe.</string>
+    <string name="ai_unsupported">Les fonctions IA demandent Android 6 ou plus récent</string>
+
+    <string name="ai_mode_input">Saisie</string>
+    <string name="ai_mode_edit">Retouche</string>
+    <string name="ai_listening_input">Dictez, ou dites quoi écrire</string>
+    <string name="ai_listening_edit">Dites quoi faire du texte</string>
+    <string name="ai_listening_hint">Les pauses sont permises. Appuyez sur OK à la fin</string>
+    <string name="ai_finish">Terminer l’enregistrement</string>
+    <string name="ai_cancel">Annuler</string>
+    <string name="ai_working_transcribing">Reconnaissance de la voix…</string>
+    <string name="ai_working_thinking">Travail sur le texte…</string>
+    <string name="ai_done">C’est fait</string>
+    <string name="ai_done_sent">Envoyé</string>
+    <string name="ai_undo">Défaire</string>
+    <string name="ai_open_settings">Réglages IA</string>
+    <string name="ai_done_plain">Écrit tel qu’entendu. Avec une clé API, la grenouille corrige et traduit aussi</string>
+    <string name="ai_sheet_models">Modèles</string>
+    <string name="ai_sheet_all_models">Tous les modèles. Touchez-en un pour l’utiliser</string>
+    <string name="ai_sheet_loading">Chargement de la liste…</string>
+    <string name="ai_sheet_usage">Consommation</string>
+    <string name="ai_done_croak">%s ! C’est fait</string>
+    <string-array name="ai_frog_done">
+        <item>C’est fait</item>
+        <item>Coâ ! C’est fait</item>
+        <item>C’est fait, attrapé</item>
+        <item>Tout est prêt</item>
+        <item>Coâ-coâ, c’est fait</item>
+        <item>Et voilà</item>
+        <item>C’est fait. La mouche était bonne</item>
+        <item>Mieux qu’un têtard</item>
+        <item>C’est fait. La mare est fière</item>
+    </string-array>
+    <string name="ai_frog_error_no_key">Sans clé, la grenouille ne fait que noter. Ajoutez une clé API dans les réglages</string>
+    <string name="ai_frog_error_network">La connexion a coulé dans le marais. Vérifiez votre internet</string>
+    <string name="ai_frog_error_timeout">Le service s’est assoupi sur un nénuphar. Réessayez</string>
+    <string name="ai_frog_error_unauthorized">La clé ne va pas à cette mare. Vérifiez la clé API</string>
+    <string name="ai_frog_error_rate_limited">Plus de mouches : trop de requêtes, ou le compte du fournisseur est vide</string>
+    <string name="ai_frog_error_too_long">Trop gros à avaler pour une grenouille. Sélectionnez une partie du texte</string>
+    <string name="ai_frog_error_nothing">Pas de texte ici, la grenouille n’a rien à corriger</string>
+    <string name="ai_frog_error_changed">Le texte a changé entre-temps, la grenouille n’y a pas touché</string>
+    <string name="ai_frog_error_no_speech">Coâ ? Je n’ai rien entendu. Répétez</string>
+    <string name="ai_allow_mic">Autoriser le micro</string>
+    <string name="ai_password_field">L’IA est désactivée dans les champs de mot de passe</string>
+
+    <string name="ai_error_no_key">Ajoutez une clé API dans les réglages IA</string>
+    <string name="ai_error_network">Pas de connexion au service d’IA</string>
+    <string name="ai_error_timeout">Le service d’IA n’a pas répondu à temps</string>
+    <string name="ai_error_unauthorized">La clé API a été refusée</string>
+    <string name="ai_error_rate_limited">Trop de requêtes, ou le compte n’a plus de crédit</string>
+    <string name="ai_error_server">Erreur %1$d du service d’IA : %2$s</string>
+    <string name="ai_error_bad_response">Réponse inattendue du service d’IA</string>
+    <string name="ai_error_unexpected">Un problème est survenu. Réessayez</string>
+    <string name="ai_error_too_long">Le texte est trop long. Sélectionnez la partie à modifier</string>
+    <string name="ai_error_nothing">Il n’y a pas de texte à traiter</string>
+    <string name="ai_error_changed">Le texte a changé, rien n’a été remplacé</string>
+    <string name="ai_error_no_speech">Rien n’a été entendu</string>
+    <string name="ai_error_speech">La reconnaissance vocale a échoué : %s</string>
+    <string name="ai_error_mic">La grenouille n’écoute qu’après votre appui. Autorisez le micro pour commencer</string>
+    <string-array name="ai_frog_verbs_listening">
+        <item>J’écoute depuis les roseaux…</item>
+        <item>Tout ouïe, tympans compris…</item>
+        <item>J’attrape chaque coassement…</item>
+        <item>J’accorde mes tympans…</item>
+        <item>Je démêle votre coassement…</item>
+        <item>J’écoute du fond de la mare…</item>
+        <item>Je change le son en lettres…</item>
+        <item>J’attrape les mots au vol…</item>
+        <item>L’oreille contre l’eau…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_input">
+        <item>Je coasse…</item>
+        <item>Je gonfle la gorge…</item>
+        <item>J’écris sur un nénuphar…</item>
+        <item>J’attrape les mots avec la langue…</item>
+        <item>Je lâche un coâ…</item>
+        <item>Je trace les lettres à la patte…</item>
+        <item>Je plonge chercher les mots…</item>
+        <item>Je réfléchis de ma tête verte…</item>
+        <item>J’empile les mots…</item>
+        <item>J’écris avec des algues…</item>
+        <item>Je couve une phrase…</item>
+        <item>Je saute de lettre en lettre…</item>
+        <item>Je fais des bulles sur le texte…</item>
+        <item>J’appelle les mots hors des roseaux…</item>
+        <item>Je ramasse des œufs d’idées…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_edit">
+        <item>Je recoasse…</item>
+        <item>Je gobe les fautes comme des mouches…</item>
+        <item>Je polis mes verrues…</item>
+        <item>Je peigne les algues…</item>
+        <item>Je trempe le texte dans la mare…</item>
+        <item>Je saute de touffe en touffe…</item>
+        <item>Je filtre le texte dans les lentilles d’eau…</item>
+        <item>Je redresse les phrases tordues…</item>
+        <item>J’échange un têtard contre une grenouille…</item>
+        <item>Je souffle les mots en trop…</item>
+        <item>Je fais briller le nénuphar…</item>
+        <item>Je réarrange les nénuphars…</item>
+        <item>J’attrape les virgules avec la langue…</item>
+        <item>Je nettoie la mare de ses fautes…</item>
+        <item>Je peins le texte en vert…</item>
+    </string-array>
+    <string name="kva_advanced_settings">Réglages avancés</string>
+    <string name="kva_advanced_settings_summary">Affiche tous les réglages du clavier. Presque personne n’en a besoin</string>
+    <string name="kva_choose_language">Choisir la langue</string>
+    <string name="kva_add_language">＋ Ajouter une langue</string>
+    <string name="ai_done_button">OK</string>
+    <string name="ai_section_usage">Consommation</string>
+    <string name="ai_quota_demo">Démo</string>
+    <string name="ai_quota_left">Coâs restants : %1$d</string>
+    <string name="ai_quota_parts">Gratuits aujourd’hui : %1$d sur %2$d · gagnés : %3$d</string>
+    <string name="ai_quota_ad">Regarder une pub : +%1$d</string>
+    <string name="ai_quota_ad_done">Aucune pub n’a été montrée, c’est une démo. +%1$d ajoutés.</string>
+    <string name="ai_quota_note">Ceci montre seulement comment comptera la version gratuite. Il n’y a pas de pub, et à zéro la grenouille continue avec votre propre clé. Les coâs gratuits reviennent chaque matin.</string>
+    <string name="ai_quota_reset">Recommencer la journée</string>
+    <string name="ai_usage_summary">Requêtes : %1$d · jetons : %2$d</string>
+    <string name="ai_usage_note">Compté sur ce téléphone depuis la dernière remise à zéro, d’après le fournisseur. Le prix dépend du modèle : consultez les tarifs du fournisseur.</string>
+    <string name="ai_usage_reset">Remettre le compteur à zéro</string>
+    <string name="ai_load_models">Choisir un modèle</string>
+    <string name="ai_role_fast">Rapide</string>
+    <string name="ai_role_smart">Malin</string>
+    <string name="ai_role_cheap">Économe</string>
+    <string name="ai_roles_title">Trois modèles à portée de doigt</string>
+    <string name="ai_roles_hint">Choisissez un modèle ci-dessus, puis appuyez sur « Mettre ici ». Sur l’écran d’enregistrement, un appui sur le modèle passe de l’un à l’autre.</string>
+    <string name="ai_role_empty">non choisi</string>
+    <string name="ai_role_pin">Mettre ici</string>
+    <string name="ai_role_free">Libérer %s</string>
+    <string name="ai_quota_left_short">Reste %1$d</string>
+    <string name="ai_model_switch">Modèle %s. Touchez pour changer</string>
+    <string name="ai_usage_short">%1$d req. · %2$d jet.</string>
+    <string name="ai_badge_recommended">Recommandé</string>
+    <string name="ai_badge_needs_key">Demande une clé</string>
+    <string name="ai_badge_audio_to_provider">Le son va au fournisseur</string>
+    <string name="ai_badge_free">Gratuit</string>
+    <string name="ai_badge_no_download">Sans téléchargement</string>
+    <string name="ai_badge_stops_on_pauses">S’arrête aux pauses</string>
+    <string name="ai_section_frog">Grenouille</string>
+    <string name="ai_frog_skin_pixel">Pixels</string>
+    <string name="ai_frog_skin_lines">Au trait</string>
+    <string name="ai_auto_finish">Terminer l’enregistrement tout seul</string>
+    <string name="ai_auto_finish_summary">Secondes de silence après lesquelles l’enregistrement part sans le bouton. La grenouille attend que vous commenciez à parler.</string>
+    <string name="ai_auto_finish_seconds">%d s</string>
+    <string name="ai_auto_finish_never">Bouton seulement</string>
+    <string name="ai_listening_hint_auto">Envoi après %d s de silence, ou appuyez sur OK</string>
+    <string name="ai_error_no_transcription">Ce fournisseur ne transcrit pas la voix. Dans les réglages IA, choisissez un autre fournisseur pour la voix, ou « Intégrée au téléphone »</string>
+    <string name="ai_voice_provider">Fournisseur pour la voix</string>
+    <string name="ai_voice_provider_same">Le même que pour le texte</string>
+    <string name="ai_voice_provider_cannot">Ce fournisseur ne transcrit pas la voix. Choisissez-en un autre pour la voix.</string>
+    <string name="ai_voice_base_url">Adresse de l’API pour la voix</string>
+    <string name="ai_voice_api_key">Clé API pour la voix</string>
+    <string name="ai_quiet_restarts">Son seulement au début de l’enregistrement</string>
+    <string name="ai_quiet_restarts_summary">Le téléphone bipe à chaque pause. Après le premier bip, le son multimédia est coupé jusqu’à la fin de l’enregistrement</string>
+    <string name="ai_tutorial_open">Mode d’emploi</string>
+    <string name="ai_tutorial_open_summary">Six étapes courtes</string>
+    <string name="ai_start_over">Recommencer</string>
+    <string name="ai_start_over_summary">Voir le clavier comme un nouvel utilisateur</string>
+    <string name="ai_replay_title">Revoir l’accueil</string>
+    <string name="ai_replay_summary">L’écran d’accueil et les six étapes. Rien n’est supprimé.</string>
+    <string name="ai_reset_title">Réinitialiser l’appli</string>
+    <string name="ai_reset_summary">Supprime les réglages, la clé API, les mots appris et les modèles téléchargés. L’appli se ferme.</string>
+    <string name="ai_reset_confirm_title">Tout supprimer ?</string>
+    <string name="ai_reset_confirm_text">Les réglages, la clé API, les mots appris et les modèles téléchargés disparaîtront. C’est irréversible.</string>
+    <string name="ai_reset_confirm_yes">Tout supprimer</string>
+    <string name="ai_tutorial_skip">Passer</string>
+    <string name="ai_tutorial_back">Retour</string>
+    <string name="ai_tutorial_next">Suivant</string>
+    <string name="ai_tutorial_done">Compris</string>
+    <string name="ai_tutorial_1_title">Touchez la grenouille et parlez</string>
+    <string name="ai_tutorial_1_text">Champ vide : la grenouille écrit ce que vous dites.</string>
+    <string name="ai_tutorial_2_title">Déjà du texte ? Dites quoi en faire</string>
+    <string name="ai_tutorial_2_text">« Traduis », « corrige les fautes », « raccourcis » : la grenouille modifie le texte.</string>
+    <string name="ai_tutorial_3_title">Appuyez sur OK, ou taisez-vous simplement</string>
+    <string name="ai_tutorial_3_text">Pas bon ? Appuyez sur « Dire plus » et corrigez à la voix. « Défaire » rend l’ancien texte.</string>
+    <string name="ai_tutorial_4_title">Un appui change de modèle</string>
+    <string name="ai_tutorial_4_text">Le nom du modèle est en bas de l’écran d’enregistrement. Touchez-le pour en prendre un autre.</string>
+    <string name="ai_tutorial_5_title">Le globe change de langue</string>
+    <string name="ai_tutorial_5_text">Il est à gauche de la barre d’espace. Maintenez la barre d’espace pour voir toutes les langues.\n\nEt un secret : dites « coâ » à la grenouille.</string>
+    <string name="ai_say_more">Dire plus</string>
+    <string name="ai_voice_provider_own">Adresse personnelle</string>
+    <string name="ai_stt_device">Sur le téléphone</string>
+    <string name="ai_stt_device_summary">Marche sans internet. Le texte apparaît pendant que vous parlez</string>
+    <string name="ai_stt_device_unsupported">Pas pour ce téléphone : il faut un processeur ARM 64 bits</string>
+    <string name="ai_badge_offline">Sans internet</string>
+    <string name="ai_badge_voice_stays">La voix reste sur le téléphone</string>
+    <string name="ai_badge_download_size">Téléchargement de %d Mo</string>
+    <string name="ai_model_download">Télécharger le modèle (%d Mo)</string>
+    <string name="ai_model_downloading">Téléchargement… %d%%</string>
+    <string name="ai_model_check">Tester</string>
+    <string name="ai_model_delete">Supprimer</string>
+    <string name="ai_model_checking">Test en cours…</string>
+    <string name="ai_model_check_ok">Ça marche. Entendu sur l’enregistrement d’essai : « %s »</string>
+    <string name="ai_model_check_failed">Ça ne marche pas : %s</string>
+    <string name="ai_model_bad_checksum">Le fichier ne correspond pas à celui publié. Il a été supprimé, le modèle n’est pas installé</string>
+    <string name="ai_model_download_failed">Téléchargement impossible. Vérifiez la connexion internet et réessayez</string>
+    <string name="ai_error_no_speech_model">Le modèle de reconnaissance sur le téléphone n’est pas téléchargé. Téléchargez-le dans les réglages IA</string>
+    <string name="ai_model_forget">Retirer %s de la liste</string>
+    <string name="ai_hold_needs_model">Pour dicter en maintenant l’appui, téléchargez le modèle : Réglages IA → Voix → « Sur le téléphone »</string>
+    <string name="ai_hold_failed">La dictée sur le téléphone n’a pas marché</string>
+    <string name="ai_tutorial_hold_title">Maintenez la grenouille et parlez</string>
+    <string name="ai_tutorial_hold_text">Elle enregistre tant que vous appuyez et s’arrête quand vous lâchez. Champ vide : dictée. Avec du texte : une demande.</string>
+    <string name="ai_speech_for_languages">Modèles pour les langues de votre clavier</string>
+    <string name="ai_badge_installed">Installé</string>
+    <string name="ai_badge_live">Texte pendant que vous parlez</string>
+    <string name="ai_speech_none_for">Pas encore de modèle sur le téléphone pour : %s. Pour ces langues, utilisez la reconnaissance intégrée au téléphone ou l’API du fournisseur.</string>
+    <string name="ai_section_network">Réseaux de neurones</string>
+    <string name="ai_llm_key">Votre propre clé</string>
+    <string name="ai_llm_key_summary">Modifie, traduit et complète le texte. Marche quand vous touchez la grenouille</string>
+    <string name="ai_llm_phone">Sur le téléphone (Qwen)</string>
+    <string name="ai_llm_phone_summary">Ajoute ponctuation et majuscules après une dictée en maintenant la grenouille. Ne change rien en cas de doute</string>
+    <string name="ai_llm_subscription">Abonnement</string>
+    <string name="ai_llm_subscription_summary">Précis et rapide, sans clé à vous</string>
+    <string name="ai_badge_accurate">Précis</string>
+    <string name="ai_badge_fast">Rapide</string>
+    <string name="ai_badge_pay_provider">Vous payez le fournisseur</string>
+    <string name="ai_badge_punctuation_only">Ponctuation seulement</string>
+    <string name="ai_badge_slow_heavy">Lent, gourmand en mémoire</string>
+    <string name="ai_badge_soon">Plus tard</string>
+    <string name="ai_llm_punctuate_hold">Ajouter la ponctuation après une dictée en maintenant l’appui</string>
+    <string name="ai_llm_download_paused">Le téléchargement s’est arrêté. Touchez encore pour reprendre au même endroit</string>
+    <string name="ai_llm_download_resume">Reprendre le téléchargement (%d%% fait)</string>
+    <string name="ai_compare_open">Comparez vous-même</string>
+    <string name="ai_compare_title">Comparez vous-même</string>
+    <string name="ai_compare_intro">Une phrase dictée, deux réseaux de neurones. Les mots qui n’ont pas été dits sont en rouge.</string>
+    <string name="ai_compare_example">Exemple %d</string>
+    <string name="ai_compare_run">Comparer</string>
+    <string name="ai_compare_busy">Au travail…</string>
+    <string name="ai_compare_phone">Sur le téléphone (Qwen)</string>
+    <string name="ai_compare_key">Avec votre clé</string>
+    <string name="ai_compare_thinking">Réflexion…</string>
+    <string name="ai_compare_seconds">%.1f s</string>
+    <string name="ai_compare_rejected">Il a changé les mots. Le clavier jette une telle réponse et garde votre texte tel qu’il a été dit.</string>
+    <string name="ai_compare_no_key">Pas encore de clé. Ajoutez-en une plus haut pour voir la seconde réponse.</string>
+    <string name="ai_compare_close">Fermer</string>
+    <string name="ai_llm_no_space">Pas assez d’espace libre : il faut environ %.1f Go (le modèle et sa copie préparée)</string>
+    <string name="ai_badge_disk_space">Occupe %.1f Go</string>
+    <string name="ai_tutorial_demo_say_1">salut comment ça va</string>
+    <string name="ai_tutorial_demo_text_1">Salut, comment ça va ?</string>
+    <string name="ai_tutorial_demo_say_2">traduis en anglais</string>
+    <string name="ai_tutorial_demo_text_2">Hi, how are you?</string>
+    <string name="ai_tutorial_demo_say_hold">acheter du lait et du pain</string>
+    <string name="ai_tutorial_demo_model_1">Rapide</string>
+    <string name="ai_tutorial_demo_model_2">Malin</string>
+    <string name="ai_tutorial_demo_model_3">Économe</string>
+    <string name="ai_welcome_title">Coâ ! Je suis KvaKlava</string>
+    <string name="ai_welcome_text">Un clavier qui écoute. Dites-le, et j’écris, je corrige ou je traduis.</string>
+    <string name="ai_welcome_start">Montre-moi</string>
+    <string name="kva_slogan">Clavier vocal open source avec une grenouille. Basé sur HeliBoard.</string>
+    <string name="kva_keys_input">Touches et saisie</string>
+    <string name="ai_network_intro">Chacun a sa tâche. Ils peuvent travailler ensemble.</string>
+    <string name="ai_badge_on">Actif</string>
+    <string name="ai_badge_off">Non configuré</string>
+    <string name="ai_privacy_backup">La sauvegarde Android, si elle est activée, enregistre les réglages du clavier et les mots appris dans votre compte Google. La clé, les réglages de la grenouille, les modèles téléchargés et le presse-papiers restent sur le téléphone.</string>
+    <string name="kva_licenses_title">Bibliothèques et modèles</string>
+    <string name="kva_licenses_summary">Le travail ouvert d’autres personnes dans le clavier, et ses licences</string>
+    <string name="kva_licenses_intro">KvaKlava est un logiciel libre sous licence GPL-3.0 : vous pouvez l’utiliser, l’étudier, le modifier et le partager. Il est fourni sans garantie.\n\nIl repose sur le travail ouvert d’autres personnes. Voici lequel.</string>
+    <string name="kva_licenses_group_speech">Reconnaissance vocale sur le téléphone</string>
+    <string name="kva_licenses_group_llm">Ponctuation par un modèle sur le téléphone</string>
+    <string name="kva_licenses_group_unpack">Décompression des modèles téléchargés</string>
+    <string name="kva_licenses_group_keyboard">Le clavier lui-même</string>
+    <string name="kva_licenses_group_models">Modèles que vous téléchargez vous-même</string>
+    <string name="kva_licenses_author_terms">conditions propres à l’auteur</string>
+    <string name="kva_licenses_inside">Ces bibliothèques contiennent d’autres bibliothèques ouvertes, chacune sous sa propre licence. Les listes complètes se trouvent dans leur code source.</string>
+    <string name="kva_licenses_texts">Textes des licences</string>
+    <string name="kva_licenses_texts_note">En anglais, tels que leurs auteurs les ont écrits.</string>
+    <string name="kva_licenses_notices">Mentions des auteurs</string>
+</resources>

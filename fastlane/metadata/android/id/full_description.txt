@@ -1,0 +1,33 @@
+KvaKlava adalah keyboard dengan satu tombol tambahan: seekor katak.
+
+<b>Ketuk katak dan bicaralah</b>
+<ul>
+<li>Kolom kosong: katak menuliskan ucapan Anda.</li>
+<li>Sudah ada teks: katakan mau diapakan. “Terjemahkan ke bahasa Inggris”, “perbaiki kesalahan”, “persingkat”.</li>
+<li>Tahan katak untuk mendikte selama ditahan; lepaskan untuk berhenti.</li>
+</ul>
+
+<b>Cara kerjanya</b>
+Dikte langsung berfungsi setelah pemasangan, dengan pengenalan suara bawaan ponsel. Anda juga bisa mengunduh model suara dan mendikte tanpa internet.
+
+Perbaikan dan terjemahan dikerjakan layanan AI yang Anda pilih sendiri (OpenAI, Groq, OpenRouter, Google Gemini, Anthropic, atau server Anda sendiri) dengan kunci API Anda sendiri. Kunci didapat dari layanan itu dan mungkin berbayar.
+
+<b>Privasi</b>
+<ul>
+<li>Selama Anda mengetik, tidak ada yang dikirim ke mana pun.</li>
+<li>Teks dan suara keluar dari ponsel hanya setelah Anda mengetuk katak, dan hanya ke layanan yang Anda pilih.</li>
+<li>Kami tidak punya server, iklan, maupun pelacakan.</li>
+<li>Kunci API Anda disimpan terenkripsi di ponsel.</li>
+<li>Katak dimatikan di kolom kata sandi.</li>
+</ul>
+
+<b>Juga keyboard yang lengkap</b>
+Saran kata dan pemeriksa ejaan, banyak bahasa dan tata letak, tema, baris angka, riwayat papan klip, mode satu tangan, geser di tombol spasi untuk memindahkan kursor.
+
+<b>Izin</b>
+<ul>
+<li>Mikrofon: untuk mendengarkan setelah Anda mengetuk katak. Perekaman selalu terlihat di layar.</li>
+<li>Internet: untuk mengirim permintaan Anda ke layanan AI yang Anda pilih.</li>
+</ul>
+
+KvaKlava bersumber terbuka (GPL-3.0) dan berbasis HeliBoard.

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AI-Klava: what Android's own backup leaves out (Android 11 and older; newer versions read
+    data_extraction_rules.xml, keep the two in step). The keyboard's settings and learned words are still copied.
+
+    Without rules everything was copied, and a backup may hold 25 MB: one downloaded model is far more,
+    and then Android backs up nothing of the app at all.
+-->
+<full-backup-content>
+    <!-- downloaded speech and language models: up to 1.6 GB that can be downloaded again -->
+    <exclude domain="file" path="speech" />
+    <exclude domain="file" path="llm" />
+    <!-- the frog's settings with the API key. The key is encrypted by this phone and cannot be read on another,
+         and the privacy policy says it is kept on the phone only -->
+    <exclude domain="sharedpref" path="ai_klava.xml" />
+    <exclude domain="sharedpref" path="kva_local_llm.xml" />
+    <!-- the clipboard history, text and pictures: whatever was copied, passwords included, stays on the phone.
+         The same database holds the swipes recorded for the gesture typing study, and the folder below it
+         the file of them made for sharing -->
+    <exclude domain="database" path="." />
+    <exclude domain="file" path="clipboard" />
+    <exclude domain="file" path="temp_clip" />
+    <exclude domain="file" path="gesture_data" />
+</full-backup-content>

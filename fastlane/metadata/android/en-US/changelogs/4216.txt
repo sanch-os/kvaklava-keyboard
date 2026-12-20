@@ -1,0 +1,1 @@
+AI settings are now a short list with a page for each part. The space bar croaks in the language of the layout. Store texts in ten languages.

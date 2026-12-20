@@ -1,0 +1,33 @@
+KvaKlava est un clavier avec un bouton en plus : une grenouille.
+
+<b>Touchez la grenouille et parlez</b>
+<ul>
+<li>Le champ est vide : la grenouille écrit ce que vous dites.</li>
+<li>Il y a déjà du texte : dites quoi en faire. « Traduis en anglais », « corrige les fautes », « raccourcis ».</li>
+<li>Maintenez la grenouille pour dicter tant que vous appuyez ; lâchez pour arrêter.</li>
+</ul>
+
+<b>Comment ça marche</b>
+La dictée marche dès l’installation, avec la reconnaissance vocale intégrée à votre téléphone. Vous pouvez aussi télécharger un modèle vocal et dicter sans internet.
+
+La correction et la traduction sont faites par un service d’IA que vous choisissez vous-même (OpenAI, Groq, OpenRouter, Google Gemini, Anthropic ou votre propre serveur) avec votre propre clé API. La clé vient de ce service ; elle peut être payante.
+
+<b>Confidentialité</b>
+<ul>
+<li>Pendant que vous tapez, rien n’est envoyé nulle part.</li>
+<li>Le texte et la voix quittent le téléphone seulement après un appui sur la grenouille, et seulement vers le service choisi.</li>
+<li>Nous n’avons ni serveur, ni publicité, ni pistage.</li>
+<li>Votre clé API est conservée chiffrée sur le téléphone.</li>
+<li>La grenouille est désactivée dans les champs de mot de passe.</li>
+</ul>
+
+<b>Et aussi un clavier complet</b>
+Suggestions et correcteur, nombreuses langues et dispositions, thèmes, rangée de chiffres, historique du presse-papiers, mode à une main, glissement sur la barre d’espace pour déplacer le curseur.
+
+<b>Autorisations</b>
+<ul>
+<li>Micro : pour écouter après votre appui sur la grenouille. L’enregistrement est toujours visible à l’écran.</li>
+<li>Internet : pour envoyer votre demande au service d’IA choisi.</li>
+</ul>
+
+KvaKlava est open source (GPL-3.0) et basé sur HeliBoard.

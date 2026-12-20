@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AI-Klava: what Android's own backup leaves out (Android 12 and newer; older versions read backup_rules.xml,
+    keep the two in step). The reasons are written there. The same things are left out of the backup in the
+    user's Google account and of a direct move to a new phone, so that one sentence in the privacy policy is true
+    for both.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="speech" />
+        <exclude domain="file" path="llm" />
+        <exclude domain="sharedpref" path="ai_klava.xml" />
+        <exclude domain="sharedpref" path="kva_local_llm.xml" />
+        <exclude domain="database" path="." />
+        <exclude domain="file" path="clipboard" />
+        <exclude domain="file" path="temp_clip" />
+        <exclude domain="file" path="gesture_data" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="speech" />
+        <exclude domain="file" path="llm" />
+        <exclude domain="sharedpref" path="ai_klava.xml" />
+        <exclude domain="sharedpref" path="kva_local_llm.xml" />
+        <exclude domain="database" path="." />
+        <exclude domain="file" path="clipboard" />
+        <exclude domain="file" path="temp_clip" />
+        <exclude domain="file" path="gesture_data" />
+    </device-transfer>
+</data-extraction-rules>

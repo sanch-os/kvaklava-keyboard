@@ -1,0 +1,33 @@
+KvaKlava is a keyboard with one extra button: a frog.
+
+<b>Tap the frog and speak</b>
+<ul>
+<li>The field is empty: the frog writes down what you say.</li>
+<li>There is text already: say what to do with it. "Translate into English", "fix the mistakes", "make it shorter".</li>
+<li>Hold the frog to dictate while you hold, let go to stop.</li>
+</ul>
+
+<b>How it works</b>
+Dictation works right after installation, with the speech recognition built into your phone. You can also download a speech model and dictate with no internet at all.
+
+Fixing and translating are done by an AI service that you choose yourself (OpenAI, Groq, OpenRouter, Google Gemini, Anthropic or your own server) with your own API key. You get the key from that service; it may be paid.
+
+<b>Privacy</b>
+<ul>
+<li>While you type, nothing is sent anywhere.</li>
+<li>Text and voice leave the phone only after you tap the frog, and only to the service you chose.</li>
+<li>We have no server of our own, no ads and no tracking.</li>
+<li>Your API key is stored encrypted on the phone.</li>
+<li>The frog is switched off in password fields.</li>
+</ul>
+
+<b>Also a full keyboard</b>
+Suggestions and spell check, many languages and layouts, themes, number row, clipboard history, one-handed mode, swipe on the space bar to move the cursor.
+
+<b>Permissions</b>
+<ul>
+<li>Microphone: to listen after you tap the frog. Recording is always shown on screen.</li>
+<li>Internet: to send your request to the AI service you chose.</li>
+</ul>
+
+KvaKlava is open source (GPL-3.0) and is based on HeliBoard.

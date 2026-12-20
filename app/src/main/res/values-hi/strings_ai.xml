@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="theme_name_kva_light">KvaKlava हल्का</string>
+    <string name="theme_name_kva_dark">KvaKlava गहरा</string>
+    <string name="ai">AI सहायक</string>
+
+    <string name="ai_settings_title">AI सहायक</string>
+    <string name="ai_settings_summary">प्रोवाइडर, API कुंजी, आवाज़</string>
+    <string name="ai_section_provider">प्रोवाइडर</string>
+    <string name="ai_section_voice">आवाज़</string>
+    <string name="ai_section_privacy">निजता</string>
+    <string name="ai_preset">प्रोवाइडर के हिसाब से भरें</string>
+    <string name="ai_base_url">API का पता</string>
+    <string name="ai_api_key">API कुंजी</string>
+    <string name="ai_api_key_hint">इस डिवाइस पर एन्क्रिप्ट होकर रखी जाती है</string>
+    <string name="ai_show_key">कुंजी दिखाएँ</string>
+    <string name="ai_hide_key">कुंजी छिपाएँ</string>
+    <string name="ai_key_hidden">जाँचकर छिपा दी गई: कुंजी को सिर्फ़ बदला या मिटाया जा सकता है</string>
+    <string name="ai_replace_key">बदलें</string>
+    <string name="ai_delete_key">मिटाएँ</string>
+    <string name="ai_model">मॉडल</string>
+    <string name="ai_models_empty">प्रोवाइडर ने कोई मॉडल नहीं भेजा</string>
+    <string name="ai_test">कनेक्शन जाँचें</string>
+    <string name="ai_test_running">जाँच हो रही है…</string>
+    <string name="ai_test_ok">कनेक्शन ठीक है</string>
+    <string name="ai_stt_mode">बोली की पहचान</string>
+    <string name="ai_stt_system">फ़ोन में पहले से मौजूद</string>
+    <string name="ai_stt_system_summary">बोलते ही लिखा दिखता है। आवाज़ फ़ोन की स्पीच सेवा को मिलती है</string>
+    <string name="ai_stt_api">प्रोवाइडर का API</string>
+    <string name="ai_stt_api_summary">एक लगातार रिकॉर्डिंग। Whisper और ऐसे ही मॉडल</string>
+    <string name="ai_stt_model">स्पीच मॉडल</string>
+    <string name="ai_target_language">अनुवाद की भाषा</string>
+    <string name="ai_auto_send">बोलने के तुरंत बाद भेजें</string>
+    <string name="ai_auto_send_summary">सिर्फ़ उन ऐप में चलता है जहाँ Enter से संदेश जाता है</string>
+    <string name="ai_frog_mode">मेंढक मोड</string>
+    <string name="ai_frog_mode_summary">मेंढक अनुवाद की भाषा में टर्राता है और काम करते हुए मज़ाक करता है</string>
+    <string name="ai_mic_permission">माइक्रोफ़ोन की अनुमति</string>
+    <string name="ai_mic_granted">अनुमति है</string>
+    <string name="ai_mic_grant">अनुमति देने के लिए टैप करें</string>
+    <string name="ai_privacy_summary">फ़ोन से क्या बाहर जाता है, और कब</string>
+    <string name="ai_privacy_full">जब आप टाइप करते हैं, कहीं कुछ नहीं भेजा जाता।\n\nलिखा हुआ और आवाज़ फ़ोन से तभी बाहर जाते हैं जब आप मेंढक पर टैप करते हैं, और सिर्फ़ उस सेवा को जिसे आपने AI सेटिंग में चुना है, आपकी अपनी कुंजी के साथ। आगे वह सेवा उन्हें अपने नियमों से सँभालती है।\n\nआवाज़: “फ़ोन पर” उसे कहीं नहीं भेजता। “फ़ोन में पहले से मौजूद” उसे फ़ोन की स्पीच सेवा (आम तौर पर Google) को देता है। “प्रोवाइडर का API” उसे आपकी AI सेवा को भेजता है।\n\nकुंजी इस फ़ोन पर एन्क्रिप्ट होकर रखी जाती है और सिर्फ़ आपकी सेवा को जाती है।\n\nहमारा कोई सर्वर नहीं है, न विज्ञापन, न ट्रैकिंग। पासवर्ड वाले खानों में मेंढक बंद रहता है।</string>
+    <string name="ai_privacy">टाइप करते समय कुछ नहीं भेजा जाता। लिखा हुआ और आवाज़ फ़ोन से तभी बाहर जाते हैं जब आप मेंढक पर टैप करते हैं। लिखा हुआ ऊपर दिए API पते पर जाता है। “प्रोवाइडर का API” चुनने पर आवाज़ भी वहीं जाती है; फ़ोन में मौजूद पहचान के साथ आवाज़ फ़ोन की स्पीच सेवा (आम तौर पर Google) को मिलती है; “फ़ोन पर” के साथ आवाज़ कहीं नहीं जाती। पासवर्ड वाले खानों में AI बंद रहता है।</string>
+    <string name="ai_unsupported">AI सुविधाओं के लिए Android 6 या नया चाहिए</string>
+
+    <string name="ai_mode_input">लिखना</string>
+    <string name="ai_mode_edit">बदलना</string>
+    <string name="ai_listening_input">बोलकर लिखवाएँ, या बताएँ क्या लिखना है</string>
+    <string name="ai_listening_edit">बताएँ कि लिखे हुए के साथ क्या करना है</string>
+    <string name="ai_listening_hint">रुक-रुककर बोल सकते हैं। पूरा होने पर “हो गया” दबाएँ</string>
+    <string name="ai_finish">रिकॉर्डिंग खत्म करें</string>
+    <string name="ai_cancel">रद्द करें</string>
+    <string name="ai_working_transcribing">बोली पहचानी जा रही है…</string>
+    <string name="ai_working_thinking">लिखे हुए पर काम हो रहा है…</string>
+    <string name="ai_done">हो गया</string>
+    <string name="ai_done_sent">भेज दिया</string>
+    <string name="ai_undo">वापस लें</string>
+    <string name="ai_open_settings">AI सेटिंग</string>
+    <string name="ai_done_plain">जैसा सुना वैसा लिखा। API कुंजी के साथ मेंढक सुधारता और अनुवाद भी करता है</string>
+    <string name="ai_sheet_models">मॉडल</string>
+    <string name="ai_sheet_all_models">सभी मॉडल। इस्तेमाल करने के लिए किसी एक पर टैप करें</string>
+    <string name="ai_sheet_loading">सूची लोड हो रही है…</string>
+    <string name="ai_sheet_usage">खपत</string>
+    <string name="ai_done_croak">%s! हो गया</string>
+    <string-array name="ai_frog_done">
+        <item>हो गया</item>
+        <item>टर्र! हो गया</item>
+        <item>हो गया, पकड़ लिया</item>
+        <item>सब तैयार</item>
+        <item>टर्र-टर्र, हो गया</item>
+        <item>यह लीजिए</item>
+        <item>हो गया। मक्खी स्वादिष्ट थी</item>
+        <item>किसी टैडपोल से तो बेहतर</item>
+        <item>हो गया। तालाब को गर्व है</item>
+    </string-array>
+    <string name="ai_frog_error_no_key">कुंजी के बिना मेंढक सिर्फ़ लिख लेता है। सेटिंग में API कुंजी जोड़ें</string>
+    <string name="ai_frog_error_network">कनेक्शन दलदल में डूब गया। अपना इंटरनेट जाँचें</string>
+    <string name="ai_frog_error_timeout">सेवा कमल के पत्ते पर ऊँघ गई। फिर कोशिश करें</string>
+    <string name="ai_frog_error_unauthorized">यह कुंजी इस तालाब की नहीं है। API कुंजी जाँचें</string>
+    <string name="ai_frog_error_rate_limited">मक्खियाँ खत्म: बहुत ज़्यादा अनुरोध, या प्रोवाइडर का खाता खाली है</string>
+    <string name="ai_frog_error_too_long">मेंढक के निगलने के लिए बहुत ज़्यादा है। लिखे हुए का एक हिस्सा चुनें</string>
+    <string name="ai_frog_error_nothing">यहाँ कुछ लिखा नहीं है, मेंढक के सुधारने को कुछ नहीं</string>
+    <string name="ai_frog_error_changed">इस बीच लिखा हुआ बदल गया, इसलिए मेंढक ने उसे नहीं छुआ</string>
+    <string name="ai_frog_error_no_speech">टर्र? मुझे कुछ सुनाई नहीं दिया। फिर से बोलें</string>
+    <string name="ai_allow_mic">माइक्रोफ़ोन की अनुमति दें</string>
+    <string name="ai_password_field">पासवर्ड वाले खानों में AI बंद है</string>
+
+    <string name="ai_error_no_key">AI सेटिंग में API कुंजी जोड़ें</string>
+    <string name="ai_error_network">AI सेवा से कनेक्शन नहीं है</string>
+    <string name="ai_error_timeout">AI सेवा ने समय पर जवाब नहीं दिया</string>
+    <string name="ai_error_unauthorized">API कुंजी अस्वीकार हो गई</string>
+    <string name="ai_error_rate_limited">बहुत ज़्यादा अनुरोध, या खाते में बैलेंस नहीं है</string>
+    <string name="ai_error_server">AI सेवा की त्रुटि %1$d: %2$s</string>
+    <string name="ai_error_bad_response">AI सेवा से अनपेक्षित जवाब मिला</string>
+    <string name="ai_error_unexpected">कुछ गड़बड़ हो गई। फिर कोशिश करें</string>
+    <string name="ai_error_too_long">लिखा हुआ बहुत लंबा है। जो हिस्सा बदलना है उसे चुनें</string>
+    <string name="ai_error_nothing">काम करने के लिए कुछ लिखा नहीं है</string>
+    <string name="ai_error_changed">लिखा हुआ बदल गया है, इसलिए कुछ नहीं बदला गया</string>
+    <string name="ai_error_no_speech">कुछ सुनाई नहीं दिया</string>
+    <string name="ai_error_speech">बोली की पहचान नहीं हो पाई: %s</string>
+    <string name="ai_error_mic">मेंढक तभी सुनता है जब आप उस पर टैप करते हैं। शुरू करने के लिए माइक्रोफ़ोन की अनुमति दें</string>
+    <string-array name="ai_frog_verbs_listening">
+        <item>सरकंडों के बीच से सुन रहा हूँ…</item>
+        <item>कान और कान के पर्दे दोनों खोल दिए…</item>
+        <item>हर टर्र पकड़ रहा हूँ…</item>
+        <item>कान के पर्दे ठीक कर रहा हूँ…</item>
+        <item>आपकी टर्र समझ रहा हूँ…</item>
+        <item>तालाब की तली से सुन रहा हूँ…</item>
+        <item>आवाज़ को अक्षरों में बदल रहा हूँ…</item>
+        <item>शब्द हवा में ही लपक रहा हूँ…</item>
+        <item>कान पानी से लगाए हूँ…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_input">
+        <item>टर्रा रहा हूँ…</item>
+        <item>गला फुला रहा हूँ…</item>
+        <item>कमल के पत्ते पर लिख रहा हूँ…</item>
+        <item>जीभ से शब्द पकड़ रहा हूँ…</item>
+        <item>टर्र-टर्र करके निकाल रहा हूँ…</item>
+        <item>पैर से अक्षर बना रहा हूँ…</item>
+        <item>शब्दों के लिए गोता लगा रहा हूँ…</item>
+        <item>हरे सिर से सोच रहा हूँ…</item>
+        <item>शब्दों का ढेर लगा रहा हूँ…</item>
+        <item>काई से लिख रहा हूँ…</item>
+        <item>एक वाक्य से रहा हूँ…</item>
+        <item>अक्षरों पर फुदक रहा हूँ…</item>
+        <item>लिखे हुए पर बुलबुले छोड़ रहा हूँ…</item>
+        <item>सरकंडों से शब्द बुला रहा हूँ…</item>
+        <item>विचारों के अंडे जमा कर रहा हूँ…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_edit">
+        <item>दोबारा टर्रा रहा हूँ…</item>
+        <item>ग़लतियाँ मक्खियों की तरह लपक रहा हूँ…</item>
+        <item>अपने मस्से चमका रहा हूँ…</item>
+        <item>काई में कंघी कर रहा हूँ…</item>
+        <item>लिखे हुए को तालाब में डुबो रहा हूँ…</item>
+        <item>टीले से टीले पर फुदक रहा हूँ…</item>
+        <item>लिखे हुए को जलकुंभी से छान रहा हूँ…</item>
+        <item>टेढ़े वाक्य सीधे कर रहा हूँ…</item>
+        <item>टैडपोल की जगह मेंढक ला रहा हूँ…</item>
+        <item>फ़ालतू शब्द फूँककर उड़ा रहा हूँ…</item>
+        <item>कमल का पत्ता चमका रहा हूँ…</item>
+        <item>कमल के पत्ते फिर से सजा रहा हूँ…</item>
+        <item>जीभ से अल्पविराम पकड़ रहा हूँ…</item>
+        <item>तालाब से ग़लतियाँ साफ़ कर रहा हूँ…</item>
+        <item>लिखे हुए को हरा रंग रहा हूँ…</item>
+    </string-array>
+    <string name="kva_advanced_settings">उन्नत सेटिंग</string>
+    <string name="kva_advanced_settings_summary">कीबोर्ड की सारी सेटिंग दिखाएँ। ज़्यादातर लोगों को इनकी ज़रूरत नहीं पड़ती</string>
+    <string name="kva_choose_language">भाषा चुनें</string>
+    <string name="kva_add_language">＋ भाषा जोड़ें</string>
+    <string name="ai_done_button">हो गया</string>
+    <string name="ai_section_usage">खपत</string>
+    <string name="ai_quota_demo">डेमो</string>
+    <string name="ai_quota_left">बची हुई टर्र: %1$d</string>
+    <string name="ai_quota_parts">आज मुफ़्त: %2$d में से %1$d · कमाई हुई: %3$d</string>
+    <string name="ai_quota_ad">विज्ञापन देखें: +%1$d</string>
+    <string name="ai_quota_ad_done">कोई विज्ञापन नहीं दिखाया गया, यह डेमो है। +%1$d जोड़ दिए गए।</string>
+    <string name="ai_quota_note">यह सिर्फ़ दिखाता है कि मुफ़्त संस्करण कैसे गिनेगा। कोई विज्ञापन नहीं है, और शून्य पर भी मेंढक आपकी अपनी कुंजी से काम करता रहता है। मुफ़्त टर्र हर सुबह लौट आती हैं।</string>
+    <string name="ai_quota_reset">दिन फिर से शुरू करें</string>
+    <string name="ai_usage_summary">अनुरोध: %1$d · टोकन: %2$d</string>
+    <string name="ai_usage_note">पिछले रीसेट से इस फ़ोन पर गिना गया, जैसा प्रोवाइडर बताता है। कीमत मॉडल पर निर्भर है: प्रोवाइडर की मूल्य सूची देखें।</string>
+    <string name="ai_usage_reset">गिनती रीसेट करें</string>
+    <string name="ai_load_models">मॉडल चुनें</string>
+    <string name="ai_role_fast">तेज़</string>
+    <string name="ai_role_smart">समझदार</string>
+    <string name="ai_role_cheap">सस्ता</string>
+    <string name="ai_roles_title">एक टैप की दूरी पर तीन मॉडल</string>
+    <string name="ai_roles_hint">ऊपर एक मॉडल चुनें, फिर “यहाँ रखें” दबाएँ। रिकॉर्डिंग स्क्रीन पर मॉडल के नाम पर टैप करने से वे बदलते हैं।</string>
+    <string name="ai_role_empty">चुना नहीं गया</string>
+    <string name="ai_role_pin">यहाँ रखें</string>
+    <string name="ai_role_free">“%s” खाली करें</string>
+    <string name="ai_quota_left_short">%1$d बचे</string>
+    <string name="ai_model_switch">मॉडल %s। बदलने के लिए टैप करें</string>
+    <string name="ai_usage_short">%1$d अनु. · %2$d टोकन</string>
+    <string name="ai_badge_recommended">सुझाया गया</string>
+    <string name="ai_badge_needs_key">कुंजी चाहिए</string>
+    <string name="ai_badge_audio_to_provider">आवाज़ प्रोवाइडर को जाती है</string>
+    <string name="ai_badge_free">मुफ़्त</string>
+    <string name="ai_badge_no_download">डाउनलोड नहीं चाहिए</string>
+    <string name="ai_badge_stops_on_pauses">रुकने पर बंद हो जाता है</string>
+    <string name="ai_section_frog">मेंढक</string>
+    <string name="ai_frog_skin_pixel">पिक्सेल</string>
+    <string name="ai_frog_skin_lines">रेखाचित्र</string>
+    <string name="ai_auto_finish">रिकॉर्डिंग अपने आप खत्म करें</string>
+    <string name="ai_auto_finish_summary">इतने सेकंड की चुप्पी के बाद रिकॉर्डिंग बिना बटन के भेज दी जाती है। मेंढक आपके बोलना शुरू करने तक इंतज़ार करता है।</string>
+    <string name="ai_auto_finish_seconds">%d से.</string>
+    <string name="ai_auto_finish_never">सिर्फ़ बटन से</string>
+    <string name="ai_listening_hint_auto">%d से. की चुप्पी के बाद भेजता है, या “हो गया” दबाएँ</string>
+    <string name="ai_error_no_transcription">यह प्रोवाइडर बोली को लिखे में नहीं बदलता। AI सेटिंग में आवाज़ के लिए दूसरा प्रोवाइडर चुनें, या “फ़ोन में पहले से मौजूद”</string>
+    <string name="ai_voice_provider">आवाज़ के लिए प्रोवाइडर</string>
+    <string name="ai_voice_provider_same">वही जो लिखे हुए के लिए है</string>
+    <string name="ai_voice_provider_cannot">यह प्रोवाइडर बोली को लिखे में नहीं बदलता। आवाज़ के लिए दूसरा चुनें।</string>
+    <string name="ai_voice_base_url">आवाज़ के लिए API का पता</string>
+    <string name="ai_voice_api_key">आवाज़ के लिए API कुंजी</string>
+    <string name="ai_quiet_restarts">आवाज़ सिर्फ़ रिकॉर्डिंग शुरू होने पर</string>
+    <string name="ai_quiet_restarts_summary">फ़ोन हर ठहराव पर बीप करता है। पहली बीप के बाद रिकॉर्डिंग खत्म होने तक मीडिया की आवाज़ बंद रहती है</string>
+    <string name="ai_tutorial_open">इस्तेमाल कैसे करें</string>
+    <string name="ai_tutorial_open_summary">छह छोटे कदम</string>
+    <string name="ai_start_over">फिर से शुरू करें</string>
+    <string name="ai_start_over_summary">कीबोर्ड को नए उपयोगकर्ता की तरह देखें</string>
+    <string name="ai_replay_title">स्वागत फिर दिखाएँ</string>
+    <string name="ai_replay_summary">स्वागत स्क्रीन और छह कदम। कुछ नहीं मिटता।</string>
+    <string name="ai_reset_title">ऐप रीसेट करें</string>
+    <string name="ai_reset_summary">सेटिंग, API कुंजी, सीखे हुए शब्द और डाउनलोड किए मॉडल मिटा देता है। ऐप बंद हो जाता है।</string>
+    <string name="ai_reset_confirm_title">सब कुछ मिटाएँ?</string>
+    <string name="ai_reset_confirm_text">सेटिंग, API कुंजी, सीखे हुए शब्द और डाउनलोड किए मॉडल चले जाएँगे। इसे वापस नहीं लिया जा सकता।</string>
+    <string name="ai_reset_confirm_yes">सब कुछ मिटाएँ</string>
+    <string name="ai_tutorial_skip">छोड़ें</string>
+    <string name="ai_tutorial_back">पीछे</string>
+    <string name="ai_tutorial_next">आगे</string>
+    <string name="ai_tutorial_done">समझ गया</string>
+    <string name="ai_tutorial_1_title">मेंढक पर टैप करें और बोलें</string>
+    <string name="ai_tutorial_1_text">खाना खाली है: मेंढक आपकी बात लिख देता है।</string>
+    <string name="ai_tutorial_2_title">पहले से कुछ लिखा है? बताएँ क्या करना है</string>
+    <string name="ai_tutorial_2_text">“अनुवाद करो”, “ग़लतियाँ सुधारो”, “छोटा करो”: मेंढक लिखा हुआ बदल देता है।</string>
+    <string name="ai_tutorial_3_title">“हो गया” दबाएँ, या बस चुप हो जाएँ</string>
+    <string name="ai_tutorial_3_text">ठीक नहीं लगा? “और बोलें” दबाएँ और बोलकर सुधारें। “वापस लें” पुराना लिखा लौटा देता है।</string>
+    <string name="ai_tutorial_4_title">एक टैप से मॉडल बदलता है</string>
+    <string name="ai_tutorial_4_text">मॉडल का नाम रिकॉर्डिंग स्क्रीन में सबसे नीचे है। दूसरा लेने के लिए उस पर टैप करें।</string>
+    <string name="ai_tutorial_5_title">ग्लोब से भाषा बदलती है</string>
+    <string name="ai_tutorial_5_text">यह स्पेस बार के बाईं ओर है। सारी भाषाएँ देखने के लिए स्पेस बार दबाए रखें।\n\nऔर एक राज़: मेंढक से “टर्र” कहें।</string>
+    <string name="ai_say_more">और बोलें</string>
+    <string name="ai_voice_provider_own">अपना पता</string>
+    <string name="ai_stt_device">फ़ोन पर</string>
+    <string name="ai_stt_device_summary">बिना इंटरनेट चलता है। बोलते ही लिखा दिखता है</string>
+    <string name="ai_stt_device_unsupported">इस फ़ोन के लिए नहीं: 64-बिट ARM प्रोसेसर चाहिए</string>
+    <string name="ai_badge_offline">इंटरनेट नहीं चाहिए</string>
+    <string name="ai_badge_voice_stays">आवाज़ फ़ोन में ही रहती है</string>
+    <string name="ai_badge_download_size">%d MB डाउनलोड</string>
+    <string name="ai_model_download">मॉडल डाउनलोड करें (%d MB)</string>
+    <string name="ai_model_downloading">डाउनलोड हो रहा है… %d%%</string>
+    <string name="ai_model_check">जाँचें</string>
+    <string name="ai_model_delete">मिटाएँ</string>
+    <string name="ai_model_checking">जाँच हो रही है…</string>
+    <string name="ai_model_check_ok">चल रहा है। नमूना रिकॉर्डिंग में सुना गया: “%s”</string>
+    <string name="ai_model_check_failed">नहीं चल रहा: %s</string>
+    <string name="ai_model_bad_checksum">फ़ाइल प्रकाशित फ़ाइल से मेल नहीं खाती। उसे मिटा दिया गया, मॉडल इंस्टॉल नहीं है</string>
+    <string name="ai_model_download_failed">डाउनलोड नहीं हो सका। इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें</string>
+    <string name="ai_error_no_speech_model">फ़ोन पर पहचान का मॉडल डाउनलोड नहीं है। उसे AI सेटिंग में डाउनलोड करें</string>
+    <string name="ai_model_forget">%s को सूची से हटाएँ</string>
+    <string name="ai_hold_needs_model">दबाए रखकर बोलने के लिए मॉडल डाउनलोड करें: AI सेटिंग → आवाज़ → “फ़ोन पर”</string>
+    <string name="ai_hold_failed">फ़ोन पर बोलकर लिखना नहीं हो पाया</string>
+    <string name="ai_tutorial_hold_title">मेंढक को दबाए रखें और बोलें</string>
+    <string name="ai_tutorial_hold_text">जब तक दबाए रखते हैं रिकॉर्ड होता है, छोड़ते ही खत्म। खाना खाली: बोलकर लिखना। कुछ लिखा है: अनुरोध।</string>
+    <string name="ai_speech_for_languages">आपके कीबोर्ड की भाषाओं के लिए मॉडल</string>
+    <string name="ai_badge_installed">इंस्टॉल है</string>
+    <string name="ai_badge_live">बोलते ही लिखा</string>
+    <string name="ai_speech_none_for">इनके लिए अभी फ़ोन पर चलने वाला मॉडल नहीं है: %s। इन भाषाओं के लिए फ़ोन की अपनी पहचान या प्रोवाइडर का API इस्तेमाल करें।</string>
+    <string name="ai_section_network">न्यूरल नेटवर्क</string>
+    <string name="ai_llm_key">आपकी अपनी कुंजी</string>
+    <string name="ai_llm_key_summary">लिखा हुआ बदलता, अनुवाद करता और जोड़ता है। मेंढक पर टैप करने से चलता है</string>
+    <string name="ai_llm_phone">फ़ोन पर (Qwen)</string>
+    <string name="ai_llm_phone_summary">मेंढक को दबाए रखकर बोलने के बाद विराम चिह्न लगाता है। पक्का न हो तो कुछ नहीं बदलता</string>
+    <string name="ai_llm_subscription">सब्सक्रिप्शन</string>
+    <string name="ai_llm_subscription_summary">अपनी कुंजी के बिना सटीक और तेज़</string>
+    <string name="ai_badge_accurate">सटीक</string>
+    <string name="ai_badge_fast">तेज़</string>
+    <string name="ai_badge_pay_provider">भुगतान प्रोवाइडर को</string>
+    <string name="ai_badge_punctuation_only">सिर्फ़ विराम चिह्न</string>
+    <string name="ai_badge_slow_heavy">धीमा, ज़्यादा मेमोरी लेता है</string>
+    <string name="ai_badge_soon">बाद में आएगा</string>
+    <string name="ai_llm_punctuate_hold">दबाए रखकर बोलने के बाद विराम चिह्न लगाएँ</string>
+    <string name="ai_llm_download_paused">डाउनलोड रुक गया। वहीं से जारी रखने के लिए फिर टैप करें</string>
+    <string name="ai_llm_download_resume">डाउनलोड जारी रखें (%d%% पूरा)</string>
+    <string name="ai_compare_open">ख़ुद तुलना करें</string>
+    <string name="ai_compare_title">ख़ुद तुलना करें</string>
+    <string name="ai_compare_intro">एक बोला हुआ वाक्य, दो न्यूरल नेटवर्क। जो शब्द नहीं बोले गए वे लाल दिखते हैं।</string>
+    <string name="ai_compare_example">उदाहरण %d</string>
+    <string name="ai_compare_run">तुलना करें</string>
+    <string name="ai_compare_busy">काम चल रहा है…</string>
+    <string name="ai_compare_phone">फ़ोन पर (Qwen)</string>
+    <string name="ai_compare_key">आपकी कुंजी से</string>
+    <string name="ai_compare_thinking">सोच रहा है…</string>
+    <string name="ai_compare_seconds">%.1f से.</string>
+    <string name="ai_compare_rejected">इसने शब्द बदल दिए। कीबोर्ड ऐसा जवाब फेंक देता है और आपका लिखा वैसा ही रखता है जैसा बोला गया था।</string>
+    <string name="ai_compare_no_key">अभी कुंजी नहीं है। दूसरा जवाब देखने के लिए ऊपर एक जोड़ें।</string>
+    <string name="ai_compare_close">बंद करें</string>
+    <string name="ai_llm_no_space">खाली जगह कम है: लगभग %.1f GB चाहिए (मॉडल और उसकी तैयार कॉपी)</string>
+    <string name="ai_badge_disk_space">%.1f GB स्टोरेज लेता है</string>
+    <string name="ai_tutorial_demo_say_1">नमस्ते आप कैसे हैं</string>
+    <string name="ai_tutorial_demo_text_1">नमस्ते, आप कैसे हैं?</string>
+    <string name="ai_tutorial_demo_say_2">अंग्रेज़ी में अनुवाद करो</string>
+    <string name="ai_tutorial_demo_text_2">Hi, how are you?</string>
+    <string name="ai_tutorial_demo_say_hold">दूध और ब्रेड ख़रीदना</string>
+    <string name="ai_tutorial_demo_model_1">तेज़</string>
+    <string name="ai_tutorial_demo_model_2">समझदार</string>
+    <string name="ai_tutorial_demo_model_3">सस्ता</string>
+    <string name="ai_welcome_title">टर्र! मैं KvaKlava हूँ</string>
+    <string name="ai_welcome_text">एक कीबोर्ड जो सुनता है। बोलिए, और मैं लिखूँगा, सुधारूँगा या अनुवाद करूँगा।</string>
+    <string name="ai_welcome_start">दिखाओ कैसे</string>
+    <string name="kva_slogan">मेंढक वाला ओपन-सोर्स वॉइस कीबोर्ड। HeliBoard पर आधारित।</string>
+    <string name="kva_keys_input">कुंजियाँ और टाइपिंग</string>
+    <string name="ai_network_intro">हर एक का अपना काम है। ये साथ काम कर सकते हैं।</string>
+    <string name="ai_badge_on">चालू है</string>
+    <string name="ai_badge_off">सेट नहीं है</string>
+    <string name="ai_privacy_backup">Android का बैकअप चालू हो तो कीबोर्ड की सेटिंग और सीखे हुए शब्द आपके Google खाते में सहेजे जाते हैं। कुंजी, मेंढक की सेटिंग, डाउनलोड किए गए मॉडल और क्लिपबोर्ड फ़ोन पर ही रहते हैं।</string>
+    <string name="kva_licenses_title">लाइब्रेरी और मॉडल</string>
+    <string name="kva_licenses_summary">कीबोर्ड के अंदर दूसरों का खुला काम और उसके लाइसेंस</string>
+    <string name="kva_licenses_intro">KvaKlava GPL-3.0 लाइसेंस वाला मुक्त सॉफ़्टवेयर है: आप इसे इस्तेमाल कर सकते हैं, समझ सकते हैं, बदल सकते हैं और दूसरों को दे सकते हैं। इसकी कोई वारंटी नहीं है।\n\nयह दूसरों के खुले काम पर टिका है। यह रहा किन-किन के।</string>
+    <string name="kva_licenses_group_speech">फ़ोन पर आवाज़ की पहचान</string>
+    <string name="kva_licenses_group_llm">फ़ोन पर मॉडल से विराम चिह्न</string>
+    <string name="kva_licenses_group_unpack">डाउनलोड किए गए मॉडल खोलना</string>
+    <string name="kva_licenses_group_keyboard">ख़ुद कीबोर्ड</string>
+    <string name="kva_licenses_group_models">मॉडल जिन्हें आप ख़ुद डाउनलोड करते हैं</string>
+    <string name="kva_licenses_author_terms">लेखक की अपनी शर्तें</string>
+    <string name="kva_licenses_inside">इन लाइब्रेरी के अंदर और भी खुली लाइब्रेरी हैं, हर एक का अपना लाइसेंस है। पूरी सूचियाँ उनके सोर्स कोड में हैं।</string>
+    <string name="kva_licenses_texts">लाइसेंस के पूरे पाठ</string>
+    <string name="kva_licenses_texts_note">अंग्रेज़ी में, जैसा उनके लेखकों ने लिखा है।</string>
+    <string name="kva_licenses_notices">लेखकों की सूचनाएँ</string>
+</resources>

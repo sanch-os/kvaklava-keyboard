@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- The fly, drawn after the user's own sketch: a round body for the word, two looped wings. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="150dp" android:height="99dp"
+    android:viewportWidth="100" android:viewportHeight="66">
+    <path android:pathData="M24.7,39.1 a25.3,25.3 0 1,0 50.6,0 a25.3,25.3 0 1,0 -50.6,0"
+        android:fillColor="@color/ai_fly_body" android:strokeColor="@color/ai_fly_line" android:strokeWidth="1.1" />
+    <path android:pathData="M36.8,27 C22,25 2,20 1,10 C0.5,3 5,0.5 10,1.5 C20,4 32,15 39.1,23.4"
+        android:fillColor="@color/ai_fly_body" android:strokeColor="@color/ai_fly_line" android:strokeWidth="1.1"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M63.2,27 C78,25 98,20 99,10 C99.5,3 95,0.5 90,1.5 C80,4 68,15 60.9,23.4"
+        android:fillColor="@color/ai_fly_body" android:strokeColor="@color/ai_fly_line" android:strokeWidth="1.1"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

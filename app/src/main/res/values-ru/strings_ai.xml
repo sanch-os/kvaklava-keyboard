@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ai">ИИ-помощник</string>
+    <string name="theme_name_kva_light">КваКлава светлая</string>
+    <string name="theme_name_kva_dark">КваКлава тёмная</string>
+
+    <string name="ai_settings_title">ИИ-помощник</string>
+    <string name="ai_settings_summary">Провайдер, ключ API, голос</string>
+    <string name="ai_section_provider">Провайдер</string>
+    <string name="ai_section_voice">Голос</string>
+    <string name="ai_section_privacy">Приватность</string>
+    <string name="ai_preset">Быстрый выбор провайдера</string>
+    <string name="ai_base_url">Адрес API</string>
+    <string name="ai_api_key">Ключ API</string>
+    <string name="ai_api_key_hint">Хранится зашифрованным на этом устройстве</string>
+    <string name="ai_show_key">Показать ключ</string>
+    <string name="ai_hide_key">Скрыть ключ</string>
+    <string name="ai_key_hidden">Ключ проверен и скрыт. Его можно заменить или удалить</string>
+    <string name="ai_replace_key">Заменить</string>
+    <string name="ai_delete_key">Удалить</string>
+    <string name="ai_model">Модель</string>
+    <string name="ai_models_empty">Провайдер не вернул ни одной модели</string>
+    <string name="ai_test">Проверить соединение</string>
+    <string name="ai_test_running">Проверяю…</string>
+    <string name="ai_test_ok">Соединение работает</string>
+    <string name="ai_stt_mode">Распознавание речи</string>
+    <string name="ai_stt_system">Встроенное в телефон</string>
+    <string name="ai_stt_system_summary">Текст появляется, пока вы говорите. Звук идёт в службу речи телефона</string>
+    <string name="ai_stt_api">API провайдера</string>
+    <string name="ai_stt_api_summary">Одна запись без обрывов. Текст появится после остановки</string>
+    <string name="ai_stt_model">Модель распознавания</string>
+    <string name="ai_target_language">Язык перевода</string>
+    <string name="ai_auto_send">Отправлять сразу</string>
+    <string name="ai_auto_send_summary">Только там, где Enter отправляет сообщение</string>
+    <string name="ai_frog_mode">Жабий режим</string>
+    <string name="ai_frog_mode_summary">Шутки и кваканье. Выключите, если мешают</string>
+    <string name="ai_mic_permission">Доступ к микрофону</string>
+    <string name="ai_mic_granted">Разрешён</string>
+    <string name="ai_mic_grant">Нажмите, чтобы разрешить</string>
+    <string name="ai_privacy_summary">Что уходит с телефона и когда</string>
+    <string name="ai_privacy_full">Пока вы печатаете, ничего никуда не отправляется.\n\nТекст и голос уходят с телефона только после нажатия на жабку, и только сервису, который вы сами выбрали в настройках ИИ, с вашим ключом. Дальше сервис обращается с ними по своим правилам.\n\nГолос: «На телефоне» — никуда не уходит. «Встроенное в телефон» — получает служба речи телефона (обычно Google). «API провайдера» — получает ваш сервис ИИ.\n\nКлюч хранится на телефоне в зашифрованном виде и уходит только вашему сервису.\n\nУ нас нет своего сервера, рекламы и слежки. В полях паролей жабка выключена.</string>
+    <string name="ai_privacy">Пока вы печатаете, ничего не отправляется. Текст и голос покидают телефон только по нажатию жабки. Текст уходит на указанный выше адрес API. Голос — туда же, если выбрано «API провайдера»; при распознавании, встроенном в телефон, звук получает служба речи телефона (обычно Google); при способе «На телефоне» голос никуда не уходит. В полях паролей ИИ отключён.</string>
+    <string name="ai_unsupported">Для ИИ-функций нужен Android 6 или новее</string>
+
+    <string name="ai_mode_input">Ввод</string>
+    <string name="ai_mode_edit">Редакция</string>
+    <string name="ai_listening_input">Диктуйте или скажите, что написать</string>
+    <string name="ai_listening_edit">Скажите, что сделать с текстом</string>
+    <string name="ai_listening_hint">Паузы не страшны. Нажмите «Готово», когда закончите</string>
+    <string name="ai_finish">Закончить запись</string>
+    <string name="ai_cancel">Отмена</string>
+    <string name="ai_working_transcribing">Распознаю речь…</string>
+    <string name="ai_working_thinking">Работаю над текстом…</string>
+    <string name="ai_done">Готово</string>
+    <string name="ai_done_sent">Отправлено</string>
+    <string name="ai_undo">Отменить</string>
+    <string name="ai_open_settings">Настройки ИИ</string>
+    <string name="ai_done_plain">Записала как услышала. С ключом жабка ещё правит и переводит</string>
+    <string name="ai_sheet_models">Модели</string>
+    <string name="ai_sheet_all_models">Все модели. Нажмите, чтобы выбрать</string>
+    <string name="ai_sheet_loading">Загружаю список…</string>
+    <string name="ai_sheet_usage">Расход</string>
+    <string name="ai_done_croak">%s! Готово</string>
+    <string-array name="ai_frog_done">
+        <item>Готово</item>
+        <item>Ква! Готово</item>
+        <item>Готово, поймала</item>
+        <item>Сделано</item>
+        <item>Ква-ква, готово</item>
+        <item>Вот, держите</item>
+        <item>Готово. Муха была вкусная</item>
+        <item>Вышло лучше, чем у головастика</item>
+        <item>Готово. Пруд гордится</item>
+    </string-array>
+    <string name="ai_frog_error_no_key">Без ключа жабка только записывает. Добавьте ключ API в настройках</string>
+    <string name="ai_frog_error_network">Связь утонула в болоте. Проверьте интернет</string>
+    <string name="ai_frog_error_timeout">Сервис уснул на кувшинке. Попробуйте ещё раз</string>
+    <string name="ai_frog_error_unauthorized">Ключ не подошёл к этому болоту. Проверьте ключ API</string>
+    <string name="ai_frog_error_rate_limited">Мухи кончились: слишком много запросов или пуст счёт у провайдера</string>
+    <string name="ai_frog_error_too_long">Столько жабке не проглотить. Выделите часть текста</string>
+    <string name="ai_frog_error_nothing">Здесь нет текста, жабке нечего править</string>
+    <string name="ai_frog_error_changed">Текст успел измениться, жабка ничего не тронула</string>
+    <string name="ai_frog_error_no_speech">Ква? Ничего не расслышала. Скажите ещё раз</string>
+    <string name="ai_allow_mic">Разрешить микрофон</string>
+    <string name="ai_password_field">В полях паролей ИИ отключён</string>
+
+    <string name="ai_error_no_key">Укажите ключ API в настройках ИИ</string>
+    <string name="ai_error_network">Нет связи с ИИ-сервисом</string>
+    <string name="ai_error_timeout">ИИ-сервис не ответил вовремя</string>
+    <string name="ai_error_unauthorized">Ключ API отклонён</string>
+    <string name="ai_error_rate_limited">Слишком много запросов или на счёте закончились средства</string>
+    <string name="ai_error_server">Ошибка ИИ-сервиса %1$d: %2$s</string>
+    <string name="ai_error_bad_response">Неожиданный ответ ИИ-сервиса</string>
+    <string name="ai_error_unexpected">Что-то пошло не так. Попробуйте ещё раз</string>
+    <string name="ai_error_too_long">Текст слишком длинный. Выделите часть, которую нужно изменить</string>
+    <string name="ai_error_nothing">Нет текста для обработки</string>
+    <string name="ai_error_changed">Текст изменился, поэтому ничего не заменено</string>
+    <string name="ai_error_no_speech">Ничего не расслышано</string>
+    <string name="ai_error_speech">Не удалось распознать речь: %s</string>
+    <string name="ai_error_mic">Жабка слушает только после нажатия. Разрешите микрофон, чтобы начать</string>
+    <string-array name="ai_frog_verbs_listening">
+        <item>Прислушиваюсь из камышей…</item>
+        <item>Слушаю перепонками…</item>
+        <item>Ловлю каждое ква…</item>
+        <item>Навострила перепонки…</item>
+        <item>Разбираю ваше ква…</item>
+        <item>Слушаю со дна пруда…</item>
+        <item>Перевожу звук в буквы…</item>
+        <item>Ловлю слова на лету…</item>
+        <item>Прикладываю ухо к воде…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_input">
+        <item>Квакаю…</item>
+        <item>Раздуваю горло…</item>
+        <item>Сочиняю на кувшинке…</item>
+        <item>Ловлю слова языком…</item>
+        <item>Квакописую…</item>
+        <item>Вывожу буквы лапкой…</item>
+        <item>Ныряю за словами…</item>
+        <item>Думаю зелёной головой…</item>
+        <item>Складываю слова в кучку…</item>
+        <item>Пишу тиной по воде…</item>
+        <item>Высиживаю фразу…</item>
+        <item>Прыгаю по буквам…</item>
+        <item>Булькаю над текстом…</item>
+        <item>Зову слова из камышей…</item>
+        <item>Собираю икринки мыслей…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_edit">
+        <item>Переквакиваю…</item>
+        <item>Вылавливаю опечатки, как мух…</item>
+        <item>Шлифую бородавки…</item>
+        <item>Причёсываю тину…</item>
+        <item>Окунаю текст в пруд…</item>
+        <item>Перепрыгиваю с кочки на кочку…</item>
+        <item>Процеживаю текст сквозь ряску…</item>
+        <item>Выпрямляю кривые фразы…</item>
+        <item>Меняю головастика на лягушку…</item>
+        <item>Сдуваю лишние слова…</item>
+        <item>Полирую кувшинку…</item>
+        <item>Переставляю кочки местами…</item>
+        <item>Ловлю запятые языком…</item>
+        <item>Чищу пруд от ошибок…</item>
+        <item>Перекрашиваю текст в зелёный…</item>
+    </string-array>
+    <string name="kva_advanced_settings">Расширенные настройки</string>
+    <string name="kva_advanced_settings_summary">Показать все настройки клавиатуры. Большинству они не нужны</string>
+    <string name="kva_choose_language">Выберите язык</string>
+    <string name="kva_add_language">＋ Добавить язык</string>
+    <string name="ai_done_button">Готово</string>
+    <string name="ai_section_usage">Расход</string>
+    <string name="ai_quota_demo">Демо</string>
+    <string name="ai_quota_left">Осталось квов: %1$d</string>
+    <string name="ai_quota_parts">Бесплатных сегодня: %1$d из %2$d · заработано: %3$d</string>
+    <string name="ai_quota_ad">Посмотреть рекламу: +%1$d</string>
+    <string name="ai_quota_ad_done">Рекламы не было, это демо. Добавлено +%1$d.</string>
+    <string name="ai_quota_note">Это только показывает, как будет считать бесплатная версия. Рекламы нет, и на нуле жабка продолжит работать с вашим ключом. Бесплатные квы возвращаются каждое утро.</string>
+    <string name="ai_quota_reset">Начать день заново</string>
+    <string name="ai_usage_summary">Запросов: %1$d · токенов: %2$d</string>
+    <string name="ai_usage_note">Считает этот телефон, с последнего сброса. Цену смотрите у провайдера.</string>
+    <string name="ai_usage_reset">Сбросить счётчик</string>
+    <string name="ai_load_models">Выбрать модель</string>
+    <string name="ai_role_fast">Быстрая</string>
+    <string name="ai_role_smart">Умная</string>
+    <string name="ai_role_cheap">Недорогая</string>
+    <string name="ai_roles_title">Три модели в одно касание</string>
+    <string name="ai_roles_hint">Выберите модель выше и нажмите «Сюда». Потом переключайте их на экране записи.</string>
+    <string name="ai_role_empty">не выбрана</string>
+    <string name="ai_role_pin">Сюда</string>
+    <string name="ai_role_free">Освободить: %s</string>
+    <string name="ai_quota_left_short">Осталось %1$d</string>
+    <string name="ai_model_switch">Модель %s. Нажмите, чтобы сменить</string>
+    <string name="ai_usage_short">%1$d запр. · %2$d ток.</string>
+    <string name="ai_badge_recommended">Рекомендуем</string>
+    <string name="ai_badge_needs_key">Нужен ключ</string>
+    <string name="ai_badge_audio_to_provider">Звук уходит провайдеру</string>
+    <string name="ai_badge_free">Бесплатно</string>
+    <string name="ai_badge_no_download">Без скачивания</string>
+    <string name="ai_badge_stops_on_pauses">Обрывается на паузах</string>
+    <string name="ai_section_frog">Жабка</string>
+    <string name="ai_frog_skin_pixel">Пиксельная</string>
+    <string name="ai_frog_skin_lines">Линиями</string>
+    <string name="ai_auto_finish">Отправлять после тишины</string>
+    <string name="ai_auto_finish_summary">Сколько секунд тишины ждать</string>
+    <string name="ai_auto_finish_seconds">%d с</string>
+    <string name="ai_auto_finish_never">Только кнопкой</string>
+    <string name="ai_listening_hint_auto">Отправлю после %d с тишины или по «Готово»</string>
+    <string name="ai_error_no_transcription">Этот провайдер не распознаёт речь. В настройках ИИ выберите для голоса другого провайдера или «Встроенное в телефон»</string>
+    <string name="ai_voice_provider">Провайдер для голоса</string>
+    <string name="ai_voice_provider_same">Тот же, что для текста</string>
+    <string name="ai_voice_provider_cannot">Этот провайдер не распознаёт речь. Выберите для голоса другого.</string>
+    <string name="ai_voice_base_url">Адрес API для голоса</string>
+    <string name="ai_voice_api_key">Ключ API для голоса</string>
+    <string name="ai_quiet_restarts">Один сигнал вместо многих</string>
+    <string name="ai_quiet_restarts_summary">Телефон пищит на каждой паузе. Останется только первый сигнал</string>
+    <string name="ai_tutorial_open">Как пользоваться</string>
+    <string name="ai_tutorial_open_summary">Шесть коротких шагов</string>
+    <string name="ai_start_over">Начать заново</string>
+    <string name="ai_start_over_summary">Посмотреть, как видит клавиатуру новый пользователь</string>
+    <string name="ai_replay_title">Показать приветствие ещё раз</string>
+    <string name="ai_replay_summary">Приветствие и шесть шагов. Ничего не удаляется.</string>
+    <string name="ai_reset_title">Обнулить приложение</string>
+    <string name="ai_reset_summary">Удалит настройки, ключ API, выученные слова и скачанные модели. Приложение закроется.</string>
+    <string name="ai_reset_confirm_title">Удалить всё?</string>
+    <string name="ai_reset_confirm_text">Настройки, ключ API, выученные слова и скачанные модели пропадут. Вернуть их будет нельзя.</string>
+    <string name="ai_reset_confirm_yes">Удалить всё</string>
+    <string name="ai_tutorial_skip">Пропустить</string>
+    <string name="ai_tutorial_back">Назад</string>
+    <string name="ai_tutorial_next">Дальше</string>
+    <string name="ai_tutorial_done">Понятно</string>
+    <string name="ai_tutorial_1_title">Коснитесь жабки и говорите</string>
+    <string name="ai_tutorial_1_text">Поле пустое — жабка запишет ваши слова текстом.</string>
+    <string name="ai_tutorial_2_title">Есть текст? Скажите, что сделать</string>
+    <string name="ai_tutorial_2_text">«Переведи», «исправь ошибки», «сделай короче» — жабка изменит текст.</string>
+    <string name="ai_tutorial_3_title">«Готово» — или просто помолчите</string>
+    <string name="ai_tutorial_3_text">Не то? Нажмите «Сказать ещё» и поправьте голосом. «Отменить» вернёт как было.</string>
+    <string name="ai_tutorial_4_title">Модель меняется касанием</string>
+    <string name="ai_tutorial_4_text">Название модели — внизу экрана записи. Коснитесь, чтобы взять другую.</string>
+    <string name="ai_tutorial_5_title">Глобус меняет язык</string>
+    <string name="ai_tutorial_5_text">Он слева от пробела. Зажмите пробел, чтобы увидеть все языки.\n\nИ секрет: скажите жабке «ква-ква» или «лягушка».</string>
+    <string name="ai_say_more">Сказать ещё</string>
+    <string name="ai_voice_provider_own">Свой адрес</string>
+    <string name="ai_stt_device">На телефоне</string>
+    <string name="ai_stt_device_summary">Работает без интернета. Текст виден по мере речи</string>
+    <string name="ai_stt_device_unsupported">Этот телефон не подходит: нужен 64-битный процессор ARM</string>
+    <string name="ai_badge_offline">Без интернета</string>
+    <string name="ai_badge_voice_stays">Голос не уходит с телефона</string>
+    <string name="ai_badge_download_size">Скачать %d МБ</string>
+    <string name="ai_model_download">Скачать модель (%d МБ)</string>
+    <string name="ai_model_downloading">Скачиваю… %d%%</string>
+    <string name="ai_model_check">Проверить</string>
+    <string name="ai_model_delete">Удалить</string>
+    <string name="ai_model_checking">Проверяю…</string>
+    <string name="ai_model_check_ok">Работает. На пробной записи услышано: «%s»</string>
+    <string name="ai_model_check_failed">Не работает: %s</string>
+    <string name="ai_model_bad_checksum">Файл не совпал с опубликованным. Он удалён, модель не установлена</string>
+    <string name="ai_model_download_failed">Не удалось скачать. Проверьте интернет и попробуйте ещё раз</string>
+    <string name="ai_error_no_speech_model">Модель для распознавания на телефоне не скачана. Скачайте её в настройках ИИ</string>
+    <string name="ai_model_forget">Убрать %s из списка</string>
+    <string name="ai_hold_needs_model">Для диктовки зажатием скачайте модель: Настройки ИИ → Голос → «На телефоне»</string>
+    <string name="ai_hold_failed">Диктовка на телефоне не сработала</string>
+    <string name="ai_tutorial_hold_title">Зажмите жабку и говорите</string>
+    <string name="ai_tutorial_hold_text">Пока держите — идёт запись. Отпустили — готово. Пустое поле — диктовка, есть текст — просьба.</string>
+    <string name="ai_speech_for_languages">Модели для языков вашей клавиатуры</string>
+    <string name="ai_badge_installed">Установлена</string>
+    <string name="ai_badge_live">Текст по мере речи</string>
+    <string name="ai_speech_none_for">Для этих языков модели на телефоне пока нет: %s. Выберите «Встроенное в телефон» или «API провайдера».</string>
+    <string name="ai_section_network">Нейросети</string>
+    <string name="ai_llm_key">Свой ключ</string>
+    <string name="ai_llm_key_summary">По нажатию на жабку: меняет, переводит, дописывает</string>
+    <string name="ai_llm_phone">На телефоне (Qwen)</string>
+    <string name="ai_llm_phone_summary">После диктовки зажатием: ставит знаки и заглавные буквы</string>
+    <string name="ai_llm_subscription">Подписка</string>
+    <string name="ai_llm_subscription_summary">Точно и быстро, без своего ключа</string>
+    <string name="ai_badge_accurate">Точно</string>
+    <string name="ai_badge_fast">Быстро</string>
+    <string name="ai_badge_pay_provider">Платите провайдеру</string>
+    <string name="ai_badge_punctuation_only">Только знаки</string>
+    <string name="ai_badge_slow_heavy">Медленно</string>
+    <string name="ai_badge_soon">Появится позже</string>
+    <string name="ai_llm_punctuate_hold">Ставить знаки после диктовки</string>
+    <string name="ai_llm_download_paused">Скачивание остановилось. Нажмите ещё раз — продолжится с того же места</string>
+    <string name="ai_llm_download_resume">Продолжить скачивание (готово %d%%)</string>
+    <string name="ai_compare_open">Сравните сами</string>
+    <string name="ai_compare_title">Сравните сами</string>
+    <string name="ai_compare_intro">Одна продиктованная фраза, две нейросети. Слова, которых не было, выделены красным.</string>
+    <string name="ai_compare_example">Пример %d</string>
+    <string name="ai_compare_run">Сравнить</string>
+    <string name="ai_compare_busy">Работаю…</string>
+    <string name="ai_compare_phone">На телефоне (Qwen)</string>
+    <string name="ai_compare_key">По вашему ключу</string>
+    <string name="ai_compare_thinking">Думает…</string>
+    <string name="ai_compare_seconds">%.1f с</string>
+    <string name="ai_compare_rejected">Она изменила слова. Клавиатура такой ответ выбрасывает и оставляет ваш текст как был.</string>
+    <string name="ai_compare_no_key">Ключа пока нет. Добавьте его выше, чтобы увидеть второй ответ.</string>
+    <string name="ai_compare_close">Закрыть</string>
+    <string name="ai_llm_no_space">Мало свободного места: нужно около %.1f ГБ (модель и её подготовленная копия)</string>
+    <string name="ai_badge_disk_space">Займёт %.1f ГБ</string>
+    <string name="ai_tutorial_demo_say_1">привет как дела</string>
+    <string name="ai_tutorial_demo_text_1">Привет, как дела?</string>
+    <string name="ai_tutorial_demo_say_2">переведи на английский</string>
+    <string name="ai_tutorial_demo_text_2">Hi, how are you?</string>
+    <string name="ai_tutorial_demo_say_hold">купить молоко и хлеб</string>
+    <string name="ai_tutorial_demo_model_1">Быстрая</string>
+    <string name="ai_tutorial_demo_model_2">Умная</string>
+    <string name="ai_tutorial_demo_model_3">Недорогая</string>
+    <string name="ai_welcome_title">Ква! Я КваКлава</string>
+    <string name="ai_welcome_text">Клавиатура, которая слушает. Скажите — и я напишу, исправлю или переведу.</string>
+    <string name="ai_welcome_start">Показать, как</string>
+    <string name="kva_slogan">Открытая голосовая клавиатура с жабкой. На основе HeliBoard.</string>
+    <string name="kva_keys_input">Клавиши и ввод</string>
+    <string name="english_ime_name" tools:ignore="ExtraTranslation">КваКлава</string>
+    <string name="ai_network_intro">У каждой своя работа. Они могут работать вместе.</string>
+    <string name="ai_badge_on">Работает</string>
+    <string name="ai_badge_off">Не настроено</string>
+    <string name="ai_privacy_backup">Резервная копия Android, если она включена, сохраняет настройки клавиатуры и выученные слова в ваш аккаунт Google. Ключ, настройки жабки, скачанные модели и буфер обмена остаются на телефоне.</string>
+    <string name="kva_licenses_title">Библиотеки и модели</string>
+    <string name="kva_licenses_summary">Чужая открытая работа внутри клавиатуры и её лицензии</string>
+    <string name="kva_licenses_intro">КваКлава — свободная программа под лицензией GPL-3.0: её можно использовать, изучать, менять и передавать другим. Гарантий на неё нет.\n\nОна стоит на чужой открытой работе. Вот на чьей.</string>
+    <string name="kva_licenses_group_speech">Распознавание речи на телефоне</string>
+    <string name="kva_licenses_group_llm">Знаки препинания нейросетью на телефоне</string>
+    <string name="kva_licenses_group_unpack">Распаковка скачанных моделей</string>
+    <string name="kva_licenses_group_keyboard">Сама клавиатура</string>
+    <string name="kva_licenses_group_models">Модели, которые вы скачиваете сами</string>
+    <string name="kva_licenses_author_terms">условия автора</string>
+    <string name="kva_licenses_inside">Внутри этих библиотек есть другие открытые библиотеки, у каждой своя лицензия. Полные списки — в их исходном коде.</string>
+    <string name="kva_licenses_texts">Тексты лицензий</string>
+    <string name="kva_licenses_texts_note">На английском, как их написали авторы.</string>
+    <string name="kva_licenses_notices">Уведомления авторов</string>
+</resources>

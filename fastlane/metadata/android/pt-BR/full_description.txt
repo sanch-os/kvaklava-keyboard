@@ -1,0 +1,33 @@
+KvaKlava é um teclado com um botão a mais: um sapo.
+
+<b>Toque no sapo e fale</b>
+<ul>
+<li>O campo está vazio: o sapo escreve o que você diz.</li>
+<li>Já tem texto: diga o que fazer com ele. “Traduza para o inglês”, “corrija os erros”, “deixe mais curto”.</li>
+<li>Segure o sapo para ditar enquanto segura; solte para parar.</li>
+</ul>
+
+<b>Como funciona</b>
+O ditado funciona logo depois de instalar, com o reconhecimento de voz embutido no celular. Você também pode baixar um modelo de voz e ditar sem internet.
+
+Corrigir e traduzir fica por conta de um serviço de IA que você mesmo escolhe (OpenAI, Groq, OpenRouter, Google Gemini, Anthropic ou seu próprio servidor) com a sua própria chave de API. A chave vem desse serviço e pode ser paga.
+
+<b>Privacidade</b>
+<ul>
+<li>Enquanto você digita, nada é enviado a lugar nenhum.</li>
+<li>Texto e voz saem do celular só depois que você toca no sapo, e só para o serviço que você escolheu.</li>
+<li>Não temos servidor próprio, nem anúncios, nem rastreamento.</li>
+<li>Sua chave de API fica guardada com criptografia no celular.</li>
+<li>O sapo fica desligado em campos de senha.</li>
+</ul>
+
+<b>E também um teclado completo</b>
+Sugestões e corretor, muitos idiomas e layouts, temas, linha de números, histórico da área de transferência, modo de uma mão, deslizar na barra de espaço para mover o cursor.
+
+<b>Permissões</b>
+<ul>
+<li>Microfone: para ouvir depois que você toca no sapo. A gravação sempre aparece na tela.</li>
+<li>Internet: para enviar seu pedido ao serviço de IA que você escolheu.</li>
+</ul>
+
+KvaKlava é de código aberto (GPL-3.0) e é baseado no HeliBoard.

@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="theme_name_kva_light">KvaKlava فاتح</string>
+    <string name="theme_name_kva_dark">KvaKlava داكن</string>
+    <string name="ai">مساعد الذكاء الاصطناعي</string>
+
+    <string name="ai_settings_title">مساعد الذكاء الاصطناعي</string>
+    <string name="ai_settings_summary">المزوّد، مفتاح API، الصوت</string>
+    <string name="ai_section_provider">المزوّد</string>
+    <string name="ai_section_voice">الصوت</string>
+    <string name="ai_section_privacy">الخصوصية</string>
+    <string name="ai_preset">تعبئة تلقائية حسب المزوّد</string>
+    <string name="ai_base_url">عنوان API</string>
+    <string name="ai_api_key">مفتاح API</string>
+    <string name="ai_api_key_hint">يُحفظ مشفّرًا على هذا الجهاز</string>
+    <string name="ai_show_key">إظهار المفتاح</string>
+    <string name="ai_hide_key">إخفاء المفتاح</string>
+    <string name="ai_key_hidden">تم التحقق منه وإخفاؤه: يمكن فقط استبدال المفتاح أو حذفه</string>
+    <string name="ai_replace_key">استبدال</string>
+    <string name="ai_delete_key">حذف</string>
+    <string name="ai_model">النموذج</string>
+    <string name="ai_models_empty">لم يُرجع المزوّد أي نموذج</string>
+    <string name="ai_test">فحص الاتصال</string>
+    <string name="ai_test_running">جارٍ الفحص…</string>
+    <string name="ai_test_ok">الاتصال يعمل</string>
+    <string name="ai_stt_mode">التعرّف على الكلام</string>
+    <string name="ai_stt_system">المدمج في الهاتف</string>
+    <string name="ai_stt_system_summary">يظهر النص وأنت تتكلم. خدمة الكلام في الهاتف تستقبل الصوت</string>
+    <string name="ai_stt_api">API المزوّد</string>
+    <string name="ai_stt_api_summary">تسجيل واحد متصل. Whisper والنماذج المشابهة</string>
+    <string name="ai_stt_model">نموذج الكلام</string>
+    <string name="ai_target_language">لغة الترجمة</string>
+    <string name="ai_auto_send">الإرسال فور انتهاء الإملاء</string>
+    <string name="ai_auto_send_summary">يعمل فقط في التطبيقات التي يُرسل فيها زر الإدخال الرسالة</string>
+    <string name="ai_frog_mode">وضع الضفدع</string>
+    <string name="ai_frog_mode_summary">ينقّ الضفدع بلغة الترجمة ويمزح أثناء العمل</string>
+    <string name="ai_mic_permission">الوصول إلى الميكروفون</string>
+    <string name="ai_mic_granted">مسموح</string>
+    <string name="ai_mic_grant">انقر للسماح</string>
+    <string name="ai_privacy_summary">ما الذي يغادر الهاتف ومتى</string>
+    <string name="ai_privacy_full">أثناء الكتابة لا يُرسل شيء إلى أي مكان.\n\nالنص والصوت يغادران الهاتف فقط بعد أن تنقر على الضفدع، وفقط إلى الخدمة التي اخترتها في إعدادات الذكاء الاصطناعي، بمفتاحك أنت. بعد ذلك تتعامل تلك الخدمة معهما وفق قواعدها.\n\nالصوت: «على الهاتف» لا يرسله إلى أي مكان. «المدمج في الهاتف» يسلّمه إلى خدمة الكلام في الهاتف (غالبًا Google). «API المزوّد» يرسله إلى خدمة الذكاء الاصطناعي الخاصة بك.\n\nالمفتاح محفوظ مشفّرًا على هذا الهاتف ويذهب فقط إلى خدمتك.\n\nليس لدينا خادم ولا إعلانات ولا تتبّع. الضفدع متوقف في حقول كلمات المرور.</string>
+    <string name="ai_privacy">لا يُرسل شيء أثناء الكتابة. النص والصوت يغادران الهاتف فقط عندما تنقر على الضفدع. النص يذهب إلى عنوان API أعلاه. الصوت يذهب إليه أيضًا مع «API المزوّد»؛ ومع التعرّف المدمج في الهاتف تستقبل الصوتَ خدمةُ الكلام في الهاتف (غالبًا Google)؛ ومع «على الهاتف» لا يذهب الصوت إلى أي مكان. الذكاء الاصطناعي متوقف في حقول كلمات المرور.</string>
+    <string name="ai_unsupported">ميزات الذكاء الاصطناعي تحتاج Android 6 أو أحدث</string>
+
+    <string name="ai_mode_input">إدخال</string>
+    <string name="ai_mode_edit">تعديل</string>
+    <string name="ai_listening_input">أمْلِ، أو قل ماذا أكتب</string>
+    <string name="ai_listening_edit">قل ماذا أفعل بالنص</string>
+    <string name="ai_listening_hint">لا بأس بالتوقف. اضغط «تم» عند الانتهاء</string>
+    <string name="ai_finish">إنهاء التسجيل</string>
+    <string name="ai_cancel">إلغاء</string>
+    <string name="ai_working_transcribing">جارٍ التعرّف على الكلام…</string>
+    <string name="ai_working_thinking">جارٍ العمل على النص…</string>
+    <string name="ai_done">تم</string>
+    <string name="ai_done_sent">أُرسل</string>
+    <string name="ai_undo">تراجع</string>
+    <string name="ai_open_settings">إعدادات الذكاء الاصطناعي</string>
+    <string name="ai_done_plain">كُتب كما سُمع. مع مفتاح API يصحّح الضفدع ويترجم أيضًا</string>
+    <string name="ai_sheet_models">النماذج</string>
+    <string name="ai_sheet_all_models">كل النماذج. انقر على واحد لاستخدامه</string>
+    <string name="ai_sheet_loading">جارٍ تحميل القائمة…</string>
+    <string name="ai_sheet_usage">الاستهلاك</string>
+    <string name="ai_done_croak">%s! تم</string>
+    <string-array name="ai_frog_done">
+        <item>تم</item>
+        <item>نق! تم</item>
+        <item>تم، التقطتُها</item>
+        <item>كل شيء جاهز</item>
+        <item>نق نق، تم</item>
+        <item>تفضّل</item>
+        <item>تم. كانت الذبابة لذيذة</item>
+        <item>أفضل مما يفعله شرغوف</item>
+        <item>تم. البركة فخورة</item>
+    </string-array>
+    <string name="ai_frog_error_no_key">بلا مفتاح يكتفي الضفدع بتدوين ما يسمع. أضف مفتاح API في الإعدادات</string>
+    <string name="ai_frog_error_network">غرق الاتصال في المستنقع. تحقّق من الإنترنت</string>
+    <string name="ai_frog_error_timeout">غفت الخدمة على ورقة زنبق. حاول مرة أخرى</string>
+    <string name="ai_frog_error_unauthorized">هذا المفتاح لا يناسب هذه البركة. تحقّق من مفتاح API</string>
+    <string name="ai_frog_error_rate_limited">نفد الذباب: طلبات كثيرة جدًا، أو حساب المزوّد فارغ</string>
+    <string name="ai_frog_error_too_long">أكبر من أن يبتلعه ضفدع. حدّد جزءًا من النص</string>
+    <string name="ai_frog_error_nothing">لا نص هنا، ولا شيء يصحّحه الضفدع</string>
+    <string name="ai_frog_error_changed">تغيّر النص في هذه الأثناء، فتركه الضفدع كما هو</string>
+    <string name="ai_frog_error_no_speech">نق؟ لم أسمع شيئًا. قلها مرة أخرى</string>
+    <string name="ai_allow_mic">السماح بالميكروفون</string>
+    <string name="ai_password_field">الذكاء الاصطناعي متوقف في حقول كلمات المرور</string>
+
+    <string name="ai_error_no_key">أضف مفتاح API في إعدادات الذكاء الاصطناعي</string>
+    <string name="ai_error_network">لا اتصال بخدمة الذكاء الاصطناعي</string>
+    <string name="ai_error_timeout">لم تُجب خدمة الذكاء الاصطناعي في الوقت المحدد</string>
+    <string name="ai_error_unauthorized">رُفض مفتاح API</string>
+    <string name="ai_error_rate_limited">طلبات كثيرة جدًا، أو نفد رصيد الحساب</string>
+    <string name="ai_error_server">خطأ %1$d من خدمة الذكاء الاصطناعي: %2$s</string>
+    <string name="ai_error_bad_response">رد غير متوقع من خدمة الذكاء الاصطناعي</string>
+    <string name="ai_error_unexpected">حدث خطأ ما. حاول مرة أخرى</string>
+    <string name="ai_error_too_long">النص طويل جدًا. حدّد الجزء المراد تغييره</string>
+    <string name="ai_error_nothing">لا يوجد نص للعمل عليه</string>
+    <string name="ai_error_changed">تغيّر النص، لذلك لم يُستبدل شيء</string>
+    <string name="ai_error_no_speech">لم يُسمع شيء</string>
+    <string name="ai_error_speech">فشل التعرّف على الكلام: %s</string>
+    <string name="ai_error_mic">الضفدع يستمع فقط بعد أن تنقر عليه. اسمح بالميكروفون للبدء</string>
+    <string-array name="ai_frog_verbs_listening">
+        <item>أستمع من بين القصب…</item>
+        <item>كلّي آذان وطبلات…</item>
+        <item>ألتقط كل نقّة…</item>
+        <item>أضبط طبلتَي أذنيّ…</item>
+        <item>أفكّ رموز نقيقك…</item>
+        <item>أستمع من قاع البركة…</item>
+        <item>أحوّل الصوت إلى حروف…</item>
+        <item>ألتقط الكلمات في الهواء…</item>
+        <item>أذني على الماء…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_input">
+        <item>أنقّ…</item>
+        <item>أنفخ حنجرتي…</item>
+        <item>أكتب على ورقة زنبق…</item>
+        <item>ألتقط الكلمات بلساني…</item>
+        <item>أُخرجها نقيقًا…</item>
+        <item>أرسم الحروف بقدمي…</item>
+        <item>أغوص بحثًا عن الكلمات…</item>
+        <item>أفكّر برأسي الأخضر…</item>
+        <item>أرصّ الكلمات…</item>
+        <item>أكتب بالطحالب…</item>
+        <item>أفقّس عبارة…</item>
+        <item>أقفز فوق الحروف…</item>
+        <item>أُطلق الفقاعات فوق النص…</item>
+        <item>أنادي الكلمات من بين القصب…</item>
+        <item>أجمع بيض الأفكار…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_edit">
+        <item>أعيد النقيق…</item>
+        <item>ألتهم الأخطاء كالذباب…</item>
+        <item>ألمّع ثآليلي…</item>
+        <item>أمشّط الطحالب…</item>
+        <item>أغمس النص في البركة…</item>
+        <item>أقفز من ربوة إلى ربوة…</item>
+        <item>أصفّي النص بعدس الماء…</item>
+        <item>أقوّم العبارات المعوجّة…</item>
+        <item>أستبدل الشرغوف بضفدع…</item>
+        <item>أنفخ الكلمات الزائدة بعيدًا…</item>
+        <item>ألمّع ورقة الزنبق…</item>
+        <item>أعيد ترتيب أوراق الزنبق…</item>
+        <item>ألتقط الفواصل بلساني…</item>
+        <item>أنظّف البركة من الأخطاء…</item>
+        <item>أصبغ النص بالأخضر…</item>
+    </string-array>
+    <string name="kva_advanced_settings">إعدادات متقدمة</string>
+    <string name="kva_advanced_settings_summary">إظهار كل إعدادات لوحة المفاتيح. معظم الناس لا يحتاجون إليها</string>
+    <string name="kva_choose_language">اختر اللغة</string>
+    <string name="kva_add_language">＋ إضافة لغة</string>
+    <string name="ai_done_button">تم</string>
+    <string name="ai_section_usage">الاستهلاك</string>
+    <string name="ai_quota_demo">تجريبي</string>
+    <string name="ai_quota_left">النقّات المتبقية: %1$d</string>
+    <string name="ai_quota_parts">مجانًا اليوم: %1$d من %2$d · مكتسبة: %3$d</string>
+    <string name="ai_quota_ad">شاهد إعلانًا: +%1$d</string>
+    <string name="ai_quota_ad_done">لم يُعرض أي إعلان، هذا عرض تجريبي. أُضيف +%1$d.</string>
+    <string name="ai_quota_note">هذا يوضّح فقط كيف ستحسب النسخة المجانية. لا توجد إعلانات، وعند الصفر يواصل الضفدع العمل بمفتاحك. النقّات المجانية تعود كل صباح.</string>
+    <string name="ai_quota_reset">بدء اليوم من جديد</string>
+    <string name="ai_usage_summary">الطلبات: %1$d · الرموز: %2$d</string>
+    <string name="ai_usage_note">محسوبة على هذا الهاتف منذ آخر تصفير، كما يبلّغ بها المزوّد. السعر يعتمد على النموذج: راجع قائمة أسعار المزوّد.</string>
+    <string name="ai_usage_reset">تصفير العدّاد</string>
+    <string name="ai_load_models">اختيار نموذج</string>
+    <string name="ai_role_fast">سريع</string>
+    <string name="ai_role_smart">ذكي</string>
+    <string name="ai_role_cheap">رخيص</string>
+    <string name="ai_roles_title">ثلاثة نماذج بنقرة واحدة</string>
+    <string name="ai_roles_hint">اختر نموذجًا في الأعلى ثم اضغط «ضع هنا». في شاشة التسجيل، النقر على اسم النموذج يبدّل بينها.</string>
+    <string name="ai_role_empty">غير محدد</string>
+    <string name="ai_role_pin">ضع هنا</string>
+    <string name="ai_role_free">إفراغ «%s»</string>
+    <string name="ai_quota_left_short">بقي %1$d</string>
+    <string name="ai_model_switch">النموذج %s. انقر للتبديل</string>
+    <string name="ai_usage_short">%1$d طلب · %2$d رمز</string>
+    <string name="ai_badge_recommended">موصى به</string>
+    <string name="ai_badge_needs_key">يحتاج مفتاحًا</string>
+    <string name="ai_badge_audio_to_provider">الصوت يذهب إلى المزوّد</string>
+    <string name="ai_badge_free">مجاني</string>
+    <string name="ai_badge_no_download">بلا تنزيل</string>
+    <string name="ai_badge_stops_on_pauses">يتوقف عند السكتات</string>
+    <string name="ai_section_frog">الضفدع</string>
+    <string name="ai_frog_skin_pixel">بكسل</string>
+    <string name="ai_frog_skin_lines">خطوط</string>
+    <string name="ai_auto_finish">إنهاء التسجيل تلقائيًا</string>
+    <string name="ai_auto_finish_summary">عدد ثواني الصمت التي يُرسل بعدها التسجيل دون الزر. ينتظر الضفدع حتى تبدأ الكلام.</string>
+    <string name="ai_auto_finish_seconds">%d ث</string>
+    <string name="ai_auto_finish_never">بالزر فقط</string>
+    <string name="ai_listening_hint_auto">يُرسل بعد %d ث من الصمت، أو اضغط «تم»</string>
+    <string name="ai_error_no_transcription">هذا المزوّد لا يحوّل الكلام إلى نص. في إعدادات الذكاء الاصطناعي اختر مزوّدًا آخر للصوت، أو «المدمج في الهاتف»</string>
+    <string name="ai_voice_provider">مزوّد الصوت</string>
+    <string name="ai_voice_provider_same">نفس مزوّد النص</string>
+    <string name="ai_voice_provider_cannot">هذا المزوّد لا يحوّل الكلام إلى نص. اختر غيره للصوت.</string>
+    <string name="ai_voice_base_url">عنوان API للصوت</string>
+    <string name="ai_voice_api_key">مفتاح API للصوت</string>
+    <string name="ai_quiet_restarts">صوت عند بدء التسجيل فقط</string>
+    <string name="ai_quiet_restarts_summary">يُصدر الهاتف صفيرًا عند كل توقف. بعد الصفير الأول يُكتم صوت الوسائط حتى ينتهي التسجيل</string>
+    <string name="ai_tutorial_open">طريقة الاستخدام</string>
+    <string name="ai_tutorial_open_summary">ست خطوات قصيرة</string>
+    <string name="ai_start_over">البدء من جديد</string>
+    <string name="ai_start_over_summary">شاهد لوحة المفاتيح كما يراها مستخدم جديد</string>
+    <string name="ai_replay_title">عرض الترحيب مرة أخرى</string>
+    <string name="ai_replay_summary">شاشة الترحيب والخطوات الست. لا يُحذف شيء.</string>
+    <string name="ai_reset_title">إعادة ضبط التطبيق</string>
+    <string name="ai_reset_summary">يحذف الإعدادات ومفتاح API والكلمات المتعلَّمة والنماذج المنزَّلة. سيُغلق التطبيق.</string>
+    <string name="ai_reset_confirm_title">حذف كل شيء؟</string>
+    <string name="ai_reset_confirm_text">ستختفي الإعدادات ومفتاح API والكلمات المتعلَّمة والنماذج المنزَّلة. لا يمكن التراجع عن ذلك.</string>
+    <string name="ai_reset_confirm_yes">حذف كل شيء</string>
+    <string name="ai_tutorial_skip">تخطٍّ</string>
+    <string name="ai_tutorial_back">رجوع</string>
+    <string name="ai_tutorial_next">التالي</string>
+    <string name="ai_tutorial_done">فهمت</string>
+    <string name="ai_tutorial_1_title">انقر على الضفدع وتكلّم</string>
+    <string name="ai_tutorial_1_text">الحقل فارغ: يكتب الضفدع ما تقوله.</string>
+    <string name="ai_tutorial_2_title">يوجد نص بالفعل؟ قل ما المطلوب</string>
+    <string name="ai_tutorial_2_text">«ترجم»، «صحّح الأخطاء»، «اختصر»: يغيّر الضفدع النص.</string>
+    <string name="ai_tutorial_3_title">اضغط «تم»، أو اصمت فحسب</string>
+    <string name="ai_tutorial_3_text">ليس كما تريد؟ اضغط «قل المزيد» وصحّحه بصوتك. «تراجع» يعيد النص القديم.</string>
+    <string name="ai_tutorial_4_title">نقرة واحدة تغيّر النموذج</string>
+    <string name="ai_tutorial_4_text">اسم النموذج في أسفل شاشة التسجيل. انقر عليه لاستخدام نموذج آخر.</string>
+    <string name="ai_tutorial_5_title">الكرة الأرضية تغيّر اللغة</string>
+    <string name="ai_tutorial_5_text">تجدها بجانب مفتاح المسافة. اضغط مطولًا على مفتاح المسافة لرؤية كل اللغات.\n\nوسرّ صغير: قل للضفدع «نق نق».</string>
+    <string name="ai_say_more">قل المزيد</string>
+    <string name="ai_voice_provider_own">عنوان خاص</string>
+    <string name="ai_stt_device">على الهاتف</string>
+    <string name="ai_stt_device_summary">يعمل بلا إنترنت. يظهر النص وأنت تتكلم</string>
+    <string name="ai_stt_device_unsupported">لا يناسب هذا الهاتف: يحتاج معالج ARM بنظام 64 بت</string>
+    <string name="ai_badge_offline">بلا إنترنت</string>
+    <string name="ai_badge_voice_stays">الصوت يبقى على الهاتف</string>
+    <string name="ai_badge_download_size">تنزيل %d م.ب</string>
+    <string name="ai_model_download">تنزيل النموذج (%d م.ب)</string>
+    <string name="ai_model_downloading">جارٍ التنزيل… %d%%</string>
+    <string name="ai_model_check">اختبار</string>
+    <string name="ai_model_delete">حذف</string>
+    <string name="ai_model_checking">جارٍ الاختبار…</string>
+    <string name="ai_model_check_ok">يعمل. سُمع في التسجيل التجريبي: «%s»</string>
+    <string name="ai_model_check_failed">لا يعمل: %s</string>
+    <string name="ai_model_bad_checksum">الملف لا يطابق المنشور. حُذف، والنموذج غير مثبّت</string>
+    <string name="ai_model_download_failed">تعذّر التنزيل. تحقّق من اتصال الإنترنت وحاول مرة أخرى</string>
+    <string name="ai_error_no_speech_model">نموذج التعرّف على الهاتف غير منزَّل. نزّله من إعدادات الذكاء الاصطناعي</string>
+    <string name="ai_model_forget">إزالة %s من القائمة</string>
+    <string name="ai_hold_needs_model">للإملاء بالضغط المطوّل نزّل النموذج: إعدادات الذكاء الاصطناعي ← الصوت ← «على الهاتف»</string>
+    <string name="ai_hold_failed">لم ينجح الإملاء على الهاتف</string>
+    <string name="ai_tutorial_hold_title">اضغط مطولًا على الضفدع وتكلّم</string>
+    <string name="ai_tutorial_hold_text">يسجّل ما دمت ضاغطًا وينتهي عند رفع إصبعك. الحقل فارغ: إملاء. في الحقل نص: طلب.</string>
+    <string name="ai_speech_for_languages">نماذج للغات لوحة مفاتيحك</string>
+    <string name="ai_badge_installed">مثبّت</string>
+    <string name="ai_badge_live">النص وأنت تتكلم</string>
+    <string name="ai_speech_none_for">لا يوجد بعد نموذج على الهاتف لـ: %s. لهذه اللغات استخدم التعرّف المدمج في الهاتف أو API المزوّد.</string>
+    <string name="ai_section_network">الشبكات العصبية</string>
+    <string name="ai_llm_key">مفتاحك الخاص</string>
+    <string name="ai_llm_key_summary">يغيّر النص ويترجمه ويضيف إليه. يعمل عند النقر على الضفدع</string>
+    <string name="ai_llm_phone">على الهاتف (Qwen)</string>
+    <string name="ai_llm_phone_summary">يضيف علامات الترقيم بعد الإملاء بالضغط المطوّل على الضفدع. لا يغيّر شيئًا إن لم يكن متأكدًا</string>
+    <string name="ai_llm_subscription">اشتراك</string>
+    <string name="ai_llm_subscription_summary">دقيق وسريع دون مفتاح خاص بك</string>
+    <string name="ai_badge_accurate">دقيق</string>
+    <string name="ai_badge_fast">سريع</string>
+    <string name="ai_badge_pay_provider">تدفع للمزوّد</string>
+    <string name="ai_badge_punctuation_only">ترقيم فقط</string>
+    <string name="ai_badge_slow_heavy">بطيء ويحتاج ذاكرة كبيرة</string>
+    <string name="ai_badge_soon">قريبًا</string>
+    <string name="ai_llm_punctuate_hold">إضافة الترقيم بعد الإملاء بالضغط المطوّل</string>
+    <string name="ai_llm_download_paused">توقف التنزيل. انقر مرة أخرى للمتابعة من النقطة نفسها</string>
+    <string name="ai_llm_download_resume">متابعة التنزيل (اكتمل %d%%)</string>
+    <string name="ai_compare_open">قارن بنفسك</string>
+    <string name="ai_compare_title">قارن بنفسك</string>
+    <string name="ai_compare_intro">عبارة مُملاة واحدة وشبكتان عصبيتان. الكلمات التي لم تُقل تُعلَّم بالأحمر.</string>
+    <string name="ai_compare_example">مثال %d</string>
+    <string name="ai_compare_run">قارن</string>
+    <string name="ai_compare_busy">جارٍ العمل…</string>
+    <string name="ai_compare_phone">على الهاتف (Qwen)</string>
+    <string name="ai_compare_key">بمفتاحك</string>
+    <string name="ai_compare_thinking">يفكّر…</string>
+    <string name="ai_compare_seconds">%.1f ث</string>
+    <string name="ai_compare_rejected">غيّر الكلمات. لوحة المفاتيح ترمي إجابة كهذه وتُبقي نصك كما قيل.</string>
+    <string name="ai_compare_no_key">لا مفتاح بعد. أضف واحدًا في الأعلى لترى الإجابة الثانية.</string>
+    <string name="ai_compare_close">إغلاق</string>
+    <string name="ai_llm_no_space">المساحة الحرة لا تكفي: يلزم نحو %.1f غ.ب (النموذج ونسخته المجهّزة)</string>
+    <string name="ai_badge_disk_space">يشغل %.1f غ.ب من التخزين</string>
+    <string name="ai_tutorial_demo_say_1">مرحبا كيف حالك</string>
+    <string name="ai_tutorial_demo_text_1">مرحبًا، كيف حالك؟</string>
+    <string name="ai_tutorial_demo_say_2">ترجم إلى الإنجليزية</string>
+    <string name="ai_tutorial_demo_text_2">Hi, how are you?</string>
+    <string name="ai_tutorial_demo_say_hold">شراء حليب وخبز</string>
+    <string name="ai_tutorial_demo_model_1">سريع</string>
+    <string name="ai_tutorial_demo_model_2">ذكي</string>
+    <string name="ai_tutorial_demo_model_3">رخيص</string>
+    <string name="ai_welcome_title">نق! أنا KvaKlava</string>
+    <string name="ai_welcome_text">لوحة مفاتيح تستمع. قلها، وأنا أكتب وأصحّح وأترجم.</string>
+    <string name="ai_welcome_start">أرِني كيف</string>
+    <string name="kva_slogan">لوحة مفاتيح صوتية مفتوحة المصدر مع ضفدع. مبنية على HeliBoard.</string>
+    <string name="kva_keys_input">المفاتيح والإدخال</string>
+    <string name="ai_network_intro">لكل واحدة مهمتها. يمكن أن تعمل معًا.</string>
+    <string name="ai_badge_on">تعمل</string>
+    <string name="ai_badge_off">غير مهيّأة</string>
+    <string name="ai_privacy_backup">النسخ الاحتياطي في Android، إذا كان مفعّلًا، يحفظ إعدادات لوحة المفاتيح والكلمات المتعلَّمة في حسابك على Google. المفتاح وإعدادات الضفدع والنماذج المنزّلة والحافظة تبقى على الهاتف.</string>
+    <string name="kva_licenses_title">المكتبات والنماذج</string>
+    <string name="kva_licenses_summary">أعمال الآخرين المفتوحة داخل لوحة المفاتيح وتراخيصها</string>
+    <string name="kva_licenses_intro">KvaKlava برنامج حر بترخيص GPL-3.0: يمكنك استخدامه ودراسته وتعديله ومشاركته. وهو يأتي بلا أي ضمان.\n\nوهو يقوم على أعمال مفتوحة لآخرين. هذه هي.</string>
+    <string name="kva_licenses_group_speech">التعرّف على الكلام على الهاتف</string>
+    <string name="kva_licenses_group_llm">علامات الترقيم بنموذج على الهاتف</string>
+    <string name="kva_licenses_group_unpack">فكّ ضغط النماذج المنزّلة</string>
+    <string name="kva_licenses_group_keyboard">لوحة المفاتيح نفسها</string>
+    <string name="kva_licenses_group_models">نماذج تنزّلها بنفسك</string>
+    <string name="kva_licenses_author_terms">شروط المؤلف الخاصة</string>
+    <string name="kva_licenses_inside">هذه المكتبات تحتوي بداخلها مكتبات مفتوحة أخرى، ولكل منها ترخيصها. القوائم الكاملة موجودة في شيفرتها المصدرية.</string>
+    <string name="kva_licenses_texts">نصوص التراخيص</string>
+    <string name="kva_licenses_texts_note">بالإنجليزية، كما كتبها مؤلفوها.</string>
+    <string name="kva_licenses_notices">إشعارات المؤلفين</string>
+</resources>

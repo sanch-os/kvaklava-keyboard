@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="theme_name_kva_light">KvaKlava terang</string>
+    <string name="theme_name_kva_dark">KvaKlava gelap</string>
+    <string name="ai">Asisten AI</string>
+
+    <string name="ai_settings_title">Asisten AI</string>
+    <string name="ai_settings_summary">Penyedia, kunci API, suara</string>
+    <string name="ai_section_provider">Penyedia</string>
+    <string name="ai_section_voice">Suara</string>
+    <string name="ai_section_privacy">Privasi</string>
+    <string name="ai_preset">Isi untuk penyedia</string>
+    <string name="ai_base_url">Alamat API</string>
+    <string name="ai_api_key">Kunci API</string>
+    <string name="ai_api_key_hint">Disimpan terenkripsi di perangkat ini</string>
+    <string name="ai_show_key">Tampilkan kunci</string>
+    <string name="ai_hide_key">Sembunyikan kunci</string>
+    <string name="ai_key_hidden">Sudah diperiksa dan disembunyikan: kunci hanya bisa diganti atau dihapus</string>
+    <string name="ai_replace_key">Ganti</string>
+    <string name="ai_delete_key">Hapus</string>
+    <string name="ai_model">Model</string>
+    <string name="ai_models_empty">Penyedia tidak mengirim model apa pun</string>
+    <string name="ai_test">Periksa koneksi</string>
+    <string name="ai_test_running">Memeriksa…</string>
+    <string name="ai_test_ok">Koneksi berfungsi</string>
+    <string name="ai_stt_mode">Pengenalan suara</string>
+    <string name="ai_stt_system">Bawaan ponsel</string>
+    <string name="ai_stt_system_summary">Teks muncul saat Anda bicara. Layanan suara ponsel menerima audionya</string>
+    <string name="ai_stt_api">API penyedia</string>
+    <string name="ai_stt_api_summary">Satu rekaman tanpa terputus. Whisper dan model sejenis</string>
+    <string name="ai_stt_model">Model suara</string>
+    <string name="ai_target_language">Bahasa terjemahan</string>
+    <string name="ai_auto_send">Kirim langsung setelah dikte</string>
+    <string name="ai_auto_send_summary">Hanya di aplikasi yang mengirim pesan dengan Enter</string>
+    <string name="ai_frog_mode">Mode katak</string>
+    <string name="ai_frog_mode_summary">Katak bersuara dalam bahasa tujuan dan bercanda sambil bekerja</string>
+    <string name="ai_mic_permission">Akses mikrofon</string>
+    <string name="ai_mic_granted">Diizinkan</string>
+    <string name="ai_mic_grant">Ketuk untuk mengizinkan</string>
+    <string name="ai_privacy_summary">Apa yang keluar dari ponsel, dan kapan</string>
+    <string name="ai_privacy_full">Selama Anda mengetik, tidak ada yang dikirim ke mana pun.\n\nTeks dan suara keluar dari ponsel hanya setelah Anda mengetuk katak, dan hanya ke layanan yang Anda pilih di setelan AI, dengan kunci Anda sendiri. Layanan itu lalu mengolahnya menurut aturannya sendiri.\n\nSuara: “Di ponsel” tidak mengirimnya ke mana pun. “Bawaan ponsel” memberikannya ke layanan suara ponsel (biasanya Google). “API penyedia” mengirimnya ke layanan AI Anda.\n\nKunci disimpan terenkripsi di ponsel ini dan hanya dikirim ke layanan Anda.\n\nKami tidak punya server, iklan, maupun pelacakan. Katak dimatikan di kolom kata sandi.</string>
+    <string name="ai_privacy">Tidak ada yang dikirim selama Anda mengetik. Teks dan suara keluar dari ponsel hanya saat Anda mengetuk katak. Teks dikirim ke alamat API di atas. Suara juga ke sana dengan “API penyedia”; dengan pengenalan bawaan ponsel, audionya diterima layanan suara ponsel (biasanya Google); dengan “Di ponsel” suara tidak ke mana-mana. AI dimatikan di kolom kata sandi.</string>
+    <string name="ai_unsupported">Fitur AI memerlukan Android 6 atau lebih baru</string>
+
+    <string name="ai_mode_input">Tulis</string>
+    <string name="ai_mode_edit">Ubah</string>
+    <string name="ai_listening_input">Diktekan, atau katakan apa yang harus ditulis</string>
+    <string name="ai_listening_edit">Katakan apa yang harus dilakukan pada teks</string>
+    <string name="ai_listening_hint">Boleh berhenti sejenak. Tekan Selesai kalau sudah</string>
+    <string name="ai_finish">Akhiri rekaman</string>
+    <string name="ai_cancel">Batal</string>
+    <string name="ai_working_transcribing">Mengenali ucapan…</string>
+    <string name="ai_working_thinking">Mengolah teks…</string>
+    <string name="ai_done">Selesai</string>
+    <string name="ai_done_sent">Terkirim</string>
+    <string name="ai_undo">Urungkan</string>
+    <string name="ai_open_settings">Setelan AI</string>
+    <string name="ai_done_plain">Ditulis seperti yang terdengar. Dengan kunci API, katak juga memperbaiki dan menerjemahkan</string>
+    <string name="ai_sheet_models">Model</string>
+    <string name="ai_sheet_all_models">Semua model. Ketuk satu untuk memakainya</string>
+    <string name="ai_sheet_loading">Memuat daftar…</string>
+    <string name="ai_sheet_usage">Pemakaian</string>
+    <string name="ai_done_croak">%s! Selesai</string>
+    <string-array name="ai_frog_done">
+        <item>Selesai</item>
+        <item>Kwok! Selesai</item>
+        <item>Selesai, tertangkap</item>
+        <item>Beres</item>
+        <item>Kwok-kwok, selesai</item>
+        <item>Ini dia</item>
+        <item>Selesai. Lalatnya enak</item>
+        <item>Lebih baik dari buatan kecebong</item>
+        <item>Selesai. Kolam ikut bangga</item>
+    </string-array>
+    <string name="ai_frog_error_no_key">Tanpa kunci, katak hanya mencatat. Tambahkan kunci API di setelan</string>
+    <string name="ai_frog_error_network">Koneksinya tenggelam di rawa. Periksa internet Anda</string>
+    <string name="ai_frog_error_timeout">Layanannya ketiduran di daun teratai. Coba lagi</string>
+    <string name="ai_frog_error_unauthorized">Kuncinya tidak cocok untuk kolam ini. Periksa kunci API</string>
+    <string name="ai_frog_error_rate_limited">Lalatnya habis: terlalu banyak permintaan, atau saldo penyedia kosong</string>
+    <string name="ai_frog_error_too_long">Terlalu banyak untuk ditelan katak. Pilih sebagian teks</string>
+    <string name="ai_frog_error_nothing">Tidak ada teks di sini, tidak ada yang bisa diperbaiki katak</string>
+    <string name="ai_frog_error_changed">Teksnya berubah sementara itu, jadi katak tidak menyentuhnya</string>
+    <string name="ai_frog_error_no_speech">Kwok? Tidak terdengar apa-apa. Ucapkan lagi</string>
+    <string name="ai_allow_mic">Izinkan mikrofon</string>
+    <string name="ai_password_field">AI dimatikan di kolom kata sandi</string>
+
+    <string name="ai_error_no_key">Tambahkan kunci API di setelan AI</string>
+    <string name="ai_error_network">Tidak ada koneksi ke layanan AI</string>
+    <string name="ai_error_timeout">Layanan AI tidak menjawab tepat waktu</string>
+    <string name="ai_error_unauthorized">Kunci API ditolak</string>
+    <string name="ai_error_rate_limited">Terlalu banyak permintaan, atau saldo akun habis</string>
+    <string name="ai_error_server">Galat layanan AI %1$d: %2$s</string>
+    <string name="ai_error_bad_response">Jawaban tak terduga dari layanan AI</string>
+    <string name="ai_error_unexpected">Terjadi kesalahan. Coba lagi</string>
+    <string name="ai_error_too_long">Teks terlalu panjang. Pilih bagian yang ingin diubah</string>
+    <string name="ai_error_nothing">Tidak ada teks untuk diolah</string>
+    <string name="ai_error_changed">Teks sudah berubah, jadi tidak ada yang diganti</string>
+    <string name="ai_error_no_speech">Tidak terdengar apa-apa</string>
+    <string name="ai_error_speech">Pengenalan suara gagal: %s</string>
+    <string name="ai_error_mic">Katak hanya mendengarkan setelah Anda mengetuknya. Izinkan mikrofon untuk mulai</string>
+    <string-array name="ai_frog_verbs_listening">
+        <item>Mendengarkan dari balik ilalang…</item>
+        <item>Memasang telinga lebar-lebar…</item>
+        <item>Menangkap setiap kwok…</item>
+        <item>Menyetel gendang telinga…</item>
+        <item>Mengurai suara Anda…</item>
+        <item>Mendengarkan dari dasar kolam…</item>
+        <item>Mengubah suara jadi huruf…</item>
+        <item>Menangkap kata di udara…</item>
+        <item>Menempelkan telinga ke air…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_input">
+        <item>Mengorek…</item>
+        <item>Menggembungkan leher…</item>
+        <item>Menulis di daun teratai…</item>
+        <item>Menangkap kata dengan lidah…</item>
+        <item>Berkwok-kwok…</item>
+        <item>Menggambar huruf dengan kaki…</item>
+        <item>Menyelam mencari kata…</item>
+        <item>Berpikir dengan kepala hijau…</item>
+        <item>Menumpuk kata-kata…</item>
+        <item>Menulis dengan ganggang…</item>
+        <item>Mengerami sebuah kalimat…</item>
+        <item>Melompat dari huruf ke huruf…</item>
+        <item>Bergelembung di atas teks…</item>
+        <item>Memanggil kata dari ilalang…</item>
+        <item>Mengumpulkan telur-telur gagasan…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_edit">
+        <item>Mengorek ulang…</item>
+        <item>Menyambar salah ketik seperti lalat…</item>
+        <item>Menggosok kutil…</item>
+        <item>Menyisir ganggang…</item>
+        <item>Mencelupkan teks ke kolam…</item>
+        <item>Melompat dari gundukan ke gundukan…</item>
+        <item>Menyaring teks dengan kiambang…</item>
+        <item>Meluruskan kalimat bengkok…</item>
+        <item>Menukar kecebong dengan katak…</item>
+        <item>Meniup kata yang berlebih…</item>
+        <item>Mengilapkan daun teratai…</item>
+        <item>Menata ulang daun teratai…</item>
+        <item>Menangkap koma dengan lidah…</item>
+        <item>Membersihkan kolam dari kesalahan…</item>
+        <item>Mengecat teks jadi hijau…</item>
+    </string-array>
+    <string name="kva_advanced_settings">Setelan lanjutan</string>
+    <string name="kva_advanced_settings_summary">Tampilkan semua setelan keyboard. Kebanyakan orang tidak memerlukannya</string>
+    <string name="kva_choose_language">Pilih bahasa</string>
+    <string name="kva_add_language">＋ Tambah bahasa</string>
+    <string name="ai_done_button">Selesai</string>
+    <string name="ai_section_usage">Pemakaian</string>
+    <string name="ai_quota_demo">Demo</string>
+    <string name="ai_quota_left">Sisa kwok: %1$d</string>
+    <string name="ai_quota_parts">Gratis hari ini: %1$d dari %2$d · didapat: %3$d</string>
+    <string name="ai_quota_ad">Tonton iklan: +%1$d</string>
+    <string name="ai_quota_ad_done">Tidak ada iklan yang ditampilkan, ini demo. +%1$d ditambahkan.</string>
+    <string name="ai_quota_note">Ini hanya menunjukkan cara versi gratis menghitung. Tidak ada iklan, dan saat nol katak tetap bekerja dengan kunci Anda sendiri. Kwok gratis kembali setiap pagi.</string>
+    <string name="ai_quota_reset">Mulai hari dari awal</string>
+    <string name="ai_usage_summary">Permintaan: %1$d · token: %2$d</string>
+    <string name="ai_usage_note">Dihitung di ponsel ini sejak reset terakhir, sesuai laporan penyedia. Harga bergantung pada model: lihat daftar harga penyedia.</string>
+    <string name="ai_usage_reset">Reset penghitung</string>
+    <string name="ai_load_models">Pilih model</string>
+    <string name="ai_role_fast">Cepat</string>
+    <string name="ai_role_smart">Pintar</string>
+    <string name="ai_role_cheap">Murah</string>
+    <string name="ai_roles_title">Tiga model dalam satu ketukan</string>
+    <string name="ai_roles_hint">Pilih model di atas, lalu tekan “Taruh di sini”. Di layar rekaman, ketuk nama model untuk berpindah di antaranya.</string>
+    <string name="ai_role_empty">belum dipilih</string>
+    <string name="ai_role_pin">Taruh di sini</string>
+    <string name="ai_role_free">Kosongkan %s</string>
+    <string name="ai_quota_left_short">Sisa %1$d</string>
+    <string name="ai_model_switch">Model %s. Ketuk untuk ganti</string>
+    <string name="ai_usage_short">%1$d perm. · %2$d tok.</string>
+    <string name="ai_badge_recommended">Disarankan</string>
+    <string name="ai_badge_needs_key">Perlu kunci</string>
+    <string name="ai_badge_audio_to_provider">Audio dikirim ke penyedia</string>
+    <string name="ai_badge_free">Gratis</string>
+    <string name="ai_badge_no_download">Tanpa unduhan</string>
+    <string name="ai_badge_stops_on_pauses">Berhenti saat jeda</string>
+    <string name="ai_section_frog">Katak</string>
+    <string name="ai_frog_skin_pixel">Piksel</string>
+    <string name="ai_frog_skin_lines">Garis</string>
+    <string name="ai_auto_finish">Akhiri rekaman otomatis</string>
+    <string name="ai_auto_finish_summary">Lama hening dalam detik sebelum rekaman dikirim tanpa tombol. Katak menunggu sampai Anda mulai bicara.</string>
+    <string name="ai_auto_finish_seconds">%d dtk</string>
+    <string name="ai_auto_finish_never">Hanya tombol</string>
+    <string name="ai_listening_hint_auto">Terkirim setelah hening %d dtk, atau tekan Selesai</string>
+    <string name="ai_error_no_transcription">Penyedia ini tidak mentranskripsi ucapan. Di setelan AI pilih penyedia lain untuk suara, atau “Bawaan ponsel”</string>
+    <string name="ai_voice_provider">Penyedia untuk suara</string>
+    <string name="ai_voice_provider_same">Sama seperti untuk teks</string>
+    <string name="ai_voice_provider_cannot">Penyedia ini tidak mentranskripsi ucapan. Pilih yang lain untuk suara.</string>
+    <string name="ai_voice_base_url">Alamat API untuk suara</string>
+    <string name="ai_voice_api_key">Kunci API untuk suara</string>
+    <string name="ai_quiet_restarts">Bunyi hanya saat rekaman dimulai</string>
+    <string name="ai_quiet_restarts_summary">Ponsel berbunyi di setiap jeda. Setelah bunyi pertama, suara media dibisukan sampai rekaman selesai</string>
+    <string name="ai_tutorial_open">Cara memakainya</string>
+    <string name="ai_tutorial_open_summary">Enam langkah singkat</string>
+    <string name="ai_start_over">Mulai dari awal</string>
+    <string name="ai_start_over_summary">Lihat keyboard seperti pengguna baru</string>
+    <string name="ai_replay_title">Tampilkan sambutan lagi</string>
+    <string name="ai_replay_summary">Layar sambutan dan enam langkah. Tidak ada yang dihapus.</string>
+    <string name="ai_reset_title">Reset aplikasi</string>
+    <string name="ai_reset_summary">Menghapus setelan, kunci API, kata yang dipelajari, dan model yang diunduh. Aplikasi akan tertutup.</string>
+    <string name="ai_reset_confirm_title">Hapus semuanya?</string>
+    <string name="ai_reset_confirm_text">Setelan, kunci API, kata yang dipelajari, dan model yang diunduh akan hilang. Ini tidak bisa diurungkan.</string>
+    <string name="ai_reset_confirm_yes">Hapus semuanya</string>
+    <string name="ai_tutorial_skip">Lewati</string>
+    <string name="ai_tutorial_back">Kembali</string>
+    <string name="ai_tutorial_next">Lanjut</string>
+    <string name="ai_tutorial_done">Mengerti</string>
+    <string name="ai_tutorial_1_title">Ketuk katak dan bicaralah</string>
+    <string name="ai_tutorial_1_text">Kolom kosong: katak menuliskan ucapan Anda.</string>
+    <string name="ai_tutorial_2_title">Sudah ada teks? Katakan mau diapakan</string>
+    <string name="ai_tutorial_2_text">“Terjemahkan”, “perbaiki kesalahan”, “persingkat”: katak mengubah teksnya.</string>
+    <string name="ai_tutorial_3_title">Tekan Selesai, atau diam saja</string>
+    <string name="ai_tutorial_3_text">Belum pas? Tekan “Tambah ucapan” dan perbaiki dengan suara. Urungkan mengembalikan teks lama.</string>
+    <string name="ai_tutorial_4_title">Satu ketukan mengganti model</string>
+    <string name="ai_tutorial_4_text">Nama model ada di bagian bawah layar rekaman. Ketuk untuk memakai yang lain.</string>
+    <string name="ai_tutorial_5_title">Bola dunia mengganti bahasa</string>
+    <string name="ai_tutorial_5_text">Letaknya di kiri tombol spasi. Tahan tombol spasi untuk melihat semua bahasa.\n\nDan satu rahasia: ucapkan “kwok” ke katak.</string>
+    <string name="ai_say_more">Tambah ucapan</string>
+    <string name="ai_voice_provider_own">Alamat sendiri</string>
+    <string name="ai_stt_device">Di ponsel</string>
+    <string name="ai_stt_device_summary">Bekerja tanpa internet. Teks muncul saat Anda bicara</string>
+    <string name="ai_stt_device_unsupported">Tidak untuk ponsel ini: perlu prosesor ARM 64-bit</string>
+    <string name="ai_badge_offline">Tanpa internet</string>
+    <string name="ai_badge_voice_stays">Suara tetap di ponsel</string>
+    <string name="ai_badge_download_size">Unduh %d MB</string>
+    <string name="ai_model_download">Unduh model (%d MB)</string>
+    <string name="ai_model_downloading">Mengunduh… %d%%</string>
+    <string name="ai_model_check">Uji</string>
+    <string name="ai_model_delete">Hapus</string>
+    <string name="ai_model_checking">Menguji…</string>
+    <string name="ai_model_check_ok">Berfungsi. Terdengar pada rekaman contoh: “%s”</string>
+    <string name="ai_model_check_failed">Tidak berfungsi: %s</string>
+    <string name="ai_model_bad_checksum">Berkas tidak cocok dengan yang diterbitkan. Berkas dihapus, model tidak terpasang</string>
+    <string name="ai_model_download_failed">Gagal mengunduh. Periksa koneksi internet lalu coba lagi</string>
+    <string name="ai_error_no_speech_model">Model pengenalan di ponsel belum diunduh. Unduh di setelan AI</string>
+    <string name="ai_model_forget">Hapus %s dari daftar</string>
+    <string name="ai_hold_needs_model">Untuk dikte dengan menahan, unduh modelnya: Setelan AI → Suara → “Di ponsel”</string>
+    <string name="ai_hold_failed">Dikte di ponsel tidak berhasil</string>
+    <string name="ai_tutorial_hold_title">Tahan katak dan bicaralah</string>
+    <string name="ai_tutorial_hold_text">Merekam selama ditahan dan selesai saat dilepas. Kolom kosong: dikte. Ada teks: permintaan.</string>
+    <string name="ai_speech_for_languages">Model untuk bahasa keyboard Anda</string>
+    <string name="ai_badge_installed">Terpasang</string>
+    <string name="ai_badge_live">Teks saat Anda bicara</string>
+    <string name="ai_speech_none_for">Belum ada model di ponsel untuk: %s. Untuk bahasa ini pakai pengenalan bawaan ponsel atau API penyedia.</string>
+    <string name="ai_section_network">Jaringan saraf</string>
+    <string name="ai_llm_key">Kunci Anda sendiri</string>
+    <string name="ai_llm_key_summary">Mengubah, menerjemahkan, dan menambah teks. Bekerja saat Anda mengetuk katak</string>
+    <string name="ai_llm_phone">Di ponsel (Qwen)</string>
+    <string name="ai_llm_phone_summary">Menambah tanda baca dan huruf besar setelah dikte dengan menahan katak. Tidak mengubah apa pun kalau ragu</string>
+    <string name="ai_llm_subscription">Langganan</string>
+    <string name="ai_llm_subscription_summary">Akurat dan cepat tanpa kunci sendiri</string>
+    <string name="ai_badge_accurate">Akurat</string>
+    <string name="ai_badge_fast">Cepat</string>
+    <string name="ai_badge_pay_provider">Anda membayar penyedia</string>
+    <string name="ai_badge_punctuation_only">Hanya tanda baca</string>
+    <string name="ai_badge_slow_heavy">Lambat, butuh banyak memori</string>
+    <string name="ai_badge_soon">Segera hadir</string>
+    <string name="ai_llm_punctuate_hold">Tambah tanda baca setelah dikte dengan menahan</string>
+    <string name="ai_llm_download_paused">Unduhan berhenti. Ketuk lagi untuk melanjutkan dari tempat yang sama</string>
+    <string name="ai_llm_download_resume">Lanjutkan unduhan (%d%% selesai)</string>
+    <string name="ai_compare_open">Bandingkan sendiri</string>
+    <string name="ai_compare_title">Bandingkan sendiri</string>
+    <string name="ai_compare_intro">Satu kalimat dikte, dua jaringan saraf. Kata yang tidak diucapkan ditandai merah.</string>
+    <string name="ai_compare_example">Contoh %d</string>
+    <string name="ai_compare_run">Bandingkan</string>
+    <string name="ai_compare_busy">Bekerja…</string>
+    <string name="ai_compare_phone">Di ponsel (Qwen)</string>
+    <string name="ai_compare_key">Dengan kunci Anda</string>
+    <string name="ai_compare_thinking">Berpikir…</string>
+    <string name="ai_compare_seconds">%.1f dtk</string>
+    <string name="ai_compare_rejected">Ia mengubah kata-katanya. Keyboard membuang jawaban seperti itu dan mempertahankan teks Anda apa adanya.</string>
+    <string name="ai_compare_no_key">Belum ada kunci. Tambahkan di atas untuk melihat jawaban kedua.</string>
+    <string name="ai_compare_close">Tutup</string>
+    <string name="ai_llm_no_space">Ruang kosong kurang: perlu sekitar %.1f GB (model dan salinan siap pakainya)</string>
+    <string name="ai_badge_disk_space">Memakai %.1f GB penyimpanan</string>
+    <string name="ai_tutorial_demo_say_1">hai apa kabar</string>
+    <string name="ai_tutorial_demo_text_1">Hai, apa kabar?</string>
+    <string name="ai_tutorial_demo_say_2">terjemahkan ke bahasa Inggris</string>
+    <string name="ai_tutorial_demo_text_2">Hi, how are you?</string>
+    <string name="ai_tutorial_demo_say_hold">beli susu dan roti</string>
+    <string name="ai_tutorial_demo_model_1">Cepat</string>
+    <string name="ai_tutorial_demo_model_2">Pintar</string>
+    <string name="ai_tutorial_demo_model_3">Murah</string>
+    <string name="ai_welcome_title">Kwok! Aku KvaKlava</string>
+    <string name="ai_welcome_text">Keyboard yang mendengarkan. Ucapkan, dan aku menulis, memperbaiki, atau menerjemahkan.</string>
+    <string name="ai_welcome_start">Tunjukkan caranya</string>
+    <string name="kva_slogan">Keyboard suara sumber terbuka dengan seekor katak. Berbasis HeliBoard.</string>
+    <string name="kva_keys_input">Tombol dan pengetikan</string>
+    <string name="ai_network_intro">Masing-masing punya tugasnya. Keduanya bisa bekerja bersama.</string>
+    <string name="ai_badge_on">Aktif</string>
+    <string name="ai_badge_off">Belum disiapkan</string>
+    <string name="ai_privacy_backup">Pencadangan Android, jika aktif, menyimpan setelan keyboard dan kata yang dipelajari ke akun Google Anda. Kunci, setelan katak, model yang diunduh, dan papan klip tetap di ponsel.</string>
+    <string name="kva_licenses_title">Pustaka dan model</string>
+    <string name="kva_licenses_summary">Karya terbuka orang lain di dalam keyboard, beserta lisensinya</string>
+    <string name="kva_licenses_intro">KvaKlava adalah perangkat lunak bebas berlisensi GPL-3.0: Anda boleh memakainya, mempelajarinya, mengubahnya, dan membagikannya. Tanpa jaminan apa pun.\n\nKvaKlava berdiri di atas karya terbuka orang lain. Inilah karya siapa saja.</string>
+    <string name="kva_licenses_group_speech">Pengenalan suara di ponsel</string>
+    <string name="kva_licenses_group_llm">Tanda baca oleh model di ponsel</string>
+    <string name="kva_licenses_group_unpack">Membuka arsip model yang diunduh</string>
+    <string name="kva_licenses_group_keyboard">Keyboard itu sendiri</string>
+    <string name="kva_licenses_group_models">Model yang Anda unduh sendiri</string>
+    <string name="kva_licenses_author_terms">ketentuan pembuatnya sendiri</string>
+    <string name="kva_licenses_inside">Di dalam pustaka-pustaka ini ada pustaka terbuka lain, masing-masing dengan lisensinya sendiri. Daftar lengkapnya ada di kode sumbernya.</string>
+    <string name="kva_licenses_texts">Teks lisensi</string>
+    <string name="kva_licenses_texts_note">Dalam bahasa Inggris, seperti yang ditulis pembuatnya.</string>
+    <string name="kva_licenses_notices">Pemberitahuan dari pembuat</string>
+</resources>

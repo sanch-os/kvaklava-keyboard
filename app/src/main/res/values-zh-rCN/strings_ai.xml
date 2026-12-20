@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="theme_name_kva_light">KvaKlava 浅色</string>
+    <string name="theme_name_kva_dark">KvaKlava 深色</string>
+    <string name="ai">AI 助手</string>
+
+    <string name="ai_settings_title">AI 助手</string>
+    <string name="ai_settings_summary">服务商、API 密钥、语音</string>
+    <string name="ai_section_provider">服务商</string>
+    <string name="ai_section_voice">语音</string>
+    <string name="ai_section_privacy">隐私</string>
+    <string name="ai_preset">按服务商自动填写</string>
+    <string name="ai_base_url">API 地址</string>
+    <string name="ai_api_key">API 密钥</string>
+    <string name="ai_api_key_hint">加密保存在本设备上</string>
+    <string name="ai_show_key">显示密钥</string>
+    <string name="ai_hide_key">隐藏密钥</string>
+    <string name="ai_key_hidden">已验证并隐藏：密钥只能更换或删除</string>
+    <string name="ai_replace_key">更换</string>
+    <string name="ai_delete_key">删除</string>
+    <string name="ai_model">模型</string>
+    <string name="ai_models_empty">服务商没有返回任何模型</string>
+    <string name="ai_test">检查连接</string>
+    <string name="ai_test_running">正在检查…</string>
+    <string name="ai_test_ok">连接正常</string>
+    <string name="ai_stt_mode">语音识别</string>
+    <string name="ai_stt_system">手机自带</string>
+    <string name="ai_stt_system_summary">边说边出字。音频会交给手机的语音服务</string>
+    <string name="ai_stt_api">服务商 API</string>
+    <string name="ai_stt_api_summary">一段不中断的录音。Whisper 及同类模型</string>
+    <string name="ai_stt_model">语音模型</string>
+    <string name="ai_target_language">翻译语言</string>
+    <string name="ai_auto_send">语音输入后立即发送</string>
+    <string name="ai_auto_send_summary">只在按回车即发送消息的应用里有效</string>
+    <string name="ai_frog_mode">青蛙模式</string>
+    <string name="ai_frog_mode_summary">青蛙会用目标语言叫一声，干活时还会开玩笑</string>
+    <string name="ai_mic_permission">麦克风权限</string>
+    <string name="ai_mic_granted">已允许</string>
+    <string name="ai_mic_grant">点按以允许</string>
+    <string name="ai_privacy_summary">什么内容会离开手机，在什么时候</string>
+    <string name="ai_privacy_full">打字时，不会向任何地方发送任何内容。\n\n只有在你点了青蛙之后，文字和语音才会离开手机，并且只发给你在 AI 设置里选择的服务，使用你自己的密钥。之后由该服务按它自己的规则处理。\n\n语音：“在手机上”不会发送到任何地方。“手机自带”会交给手机的语音服务（通常是 Google）。“服务商 API”会发送给你的 AI 服务。\n\n密钥加密保存在这部手机上，只会发给你的服务。\n\n我们没有自己的服务器，没有广告，也不追踪。在密码框里青蛙是关闭的。</string>
+    <string name="ai_privacy">打字时不会发送任何内容。只有点按青蛙时，文字和语音才会离开手机。文字会发到上面的 API 地址。选择“服务商 API”时语音也发到那里；使用手机自带识别时，音频交给手机的语音服务（通常是 Google）；选择“在手机上”时语音哪里也不去。在密码框里 AI 是关闭的。</string>
+    <string name="ai_unsupported">AI 功能需要 Android 6 或更高版本</string>
+
+    <string name="ai_mode_input">输入</string>
+    <string name="ai_mode_edit">修改</string>
+    <string name="ai_listening_input">直接口述，或者说出要写什么</string>
+    <string name="ai_listening_edit">说出要对文字做什么</string>
+    <string name="ai_listening_hint">可以停顿。说完后按“完成”</string>
+    <string name="ai_finish">结束录音</string>
+    <string name="ai_cancel">取消</string>
+    <string name="ai_working_transcribing">正在识别语音…</string>
+    <string name="ai_working_thinking">正在处理文字…</string>
+    <string name="ai_done">完成</string>
+    <string name="ai_done_sent">已发送</string>
+    <string name="ai_undo">撤销</string>
+    <string name="ai_open_settings">AI 设置</string>
+    <string name="ai_done_plain">已按听到的内容写下。有了 API 密钥，青蛙还能纠错和翻译</string>
+    <string name="ai_sheet_models">模型</string>
+    <string name="ai_sheet_all_models">全部模型。点一个即可使用</string>
+    <string name="ai_sheet_loading">正在加载列表…</string>
+    <string name="ai_sheet_usage">用量</string>
+    <string name="ai_done_croak">%s！完成</string>
+    <string-array name="ai_frog_done">
+        <item>完成</item>
+        <item>呱！完成</item>
+        <item>完成，接住了</item>
+        <item>都好了</item>
+        <item>呱呱，完成</item>
+        <item>给你</item>
+        <item>完成。那只苍蝇真好吃</item>
+        <item>比小蝌蚪写得好</item>
+        <item>完成。池塘为你骄傲</item>
+    </string-array>
+    <string name="ai_frog_error_no_key">没有密钥，青蛙只能照着记下来。请在设置里添加 API 密钥</string>
+    <string name="ai_frog_error_network">连接沉进沼泽了。请检查网络</string>
+    <string name="ai_frog_error_timeout">服务在荷叶上打盹了。请再试一次</string>
+    <string name="ai_frog_error_unauthorized">这把钥匙开不了这个池塘。请检查 API 密钥</string>
+    <string name="ai_frog_error_rate_limited">苍蝇吃完了：请求太多，或服务商账户余额不足</string>
+    <string name="ai_frog_error_too_long">太多了，青蛙吞不下。请选中一部分文字</string>
+    <string name="ai_frog_error_nothing">这里没有文字，青蛙没什么可改的</string>
+    <string name="ai_frog_error_changed">文字在这期间变了，青蛙就没动它</string>
+    <string name="ai_frog_error_no_speech">呱？我什么也没听到。请再说一遍</string>
+    <string name="ai_allow_mic">允许使用麦克风</string>
+    <string name="ai_password_field">在密码框里 AI 是关闭的</string>
+
+    <string name="ai_error_no_key">请在 AI 设置里添加 API 密钥</string>
+    <string name="ai_error_network">无法连接 AI 服务</string>
+    <string name="ai_error_timeout">AI 服务没有及时响应</string>
+    <string name="ai_error_unauthorized">API 密钥被拒绝</string>
+    <string name="ai_error_rate_limited">请求太多，或账户余额不足</string>
+    <string name="ai_error_server">AI 服务错误 %1$d：%2$s</string>
+    <string name="ai_error_bad_response">AI 服务返回了意外的结果</string>
+    <string name="ai_error_unexpected">出了点问题。请重试</string>
+    <string name="ai_error_too_long">文字太长。请选中要修改的部分</string>
+    <string name="ai_error_nothing">没有可处理的文字</string>
+    <string name="ai_error_changed">文字已改变，所以没有替换任何内容</string>
+    <string name="ai_error_no_speech">什么也没听到</string>
+    <string name="ai_error_speech">语音识别失败：%s</string>
+    <string name="ai_error_mic">青蛙只在你点按之后才听。请允许麦克风以开始</string>
+    <string-array name="ai_frog_verbs_listening">
+        <item>在芦苇丛里听着…</item>
+        <item>竖起耳朵和鼓膜…</item>
+        <item>接住每一声呱…</item>
+        <item>正在调鼓膜…</item>
+        <item>正在分辨你的呱呱…</item>
+        <item>在池塘底下听着…</item>
+        <item>把声音变成字…</item>
+        <item>在半空中接话…</item>
+        <item>耳朵贴着水面…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_input">
+        <item>呱呱中…</item>
+        <item>鼓起喉咙…</item>
+        <item>在荷叶上写字…</item>
+        <item>用舌头接字…</item>
+        <item>正在呱出来…</item>
+        <item>用脚蹼画字…</item>
+        <item>潜水捞词…</item>
+        <item>用绿脑袋想一想…</item>
+        <item>把词垒起来…</item>
+        <item>用水草写字…</item>
+        <item>正在孵一句话…</item>
+        <item>在字上跳来跳去…</item>
+        <item>对着文字冒泡泡…</item>
+        <item>把词从芦苇里叫出来…</item>
+        <item>收集想法的卵…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_edit">
+        <item>重新呱一遍…</item>
+        <item>像吃苍蝇一样吃掉错字…</item>
+        <item>正在擦亮疙瘩…</item>
+        <item>梳理水草…</item>
+        <item>把文字在池塘里涮一涮…</item>
+        <item>从一个草墩跳到另一个…</item>
+        <item>用浮萍过滤文字…</item>
+        <item>把歪句子捋直…</item>
+        <item>把蝌蚪换成青蛙…</item>
+        <item>吹走多余的字…</item>
+        <item>擦亮荷叶…</item>
+        <item>重新摆好荷叶…</item>
+        <item>用舌头接逗号…</item>
+        <item>清理池塘里的错误…</item>
+        <item>把文字染成绿色…</item>
+    </string-array>
+    <string name="kva_advanced_settings">高级设置</string>
+    <string name="kva_advanced_settings_summary">显示键盘的全部设置。大多数人用不到</string>
+    <string name="kva_choose_language">选择语言</string>
+    <string name="kva_add_language">＋ 添加语言</string>
+    <string name="ai_done_button">完成</string>
+    <string name="ai_section_usage">用量</string>
+    <string name="ai_quota_demo">演示</string>
+    <string name="ai_quota_left">剩余呱数：%1$d</string>
+    <string name="ai_quota_parts">今日免费：%1$d / %2$d · 已赚取：%3$d</string>
+    <string name="ai_quota_ad">看一个广告：+%1$d</string>
+    <string name="ai_quota_ad_done">没有播放广告，这只是演示。已增加 +%1$d。</string>
+    <string name="ai_quota_note">这里只是演示免费版将如何计数。没有广告，到零之后青蛙仍可用你自己的密钥工作。免费的呱数每天早上恢复。</string>
+    <string name="ai_quota_reset">重新开始这一天</string>
+    <string name="ai_usage_summary">请求：%1$d · 令牌：%2$d</string>
+    <string name="ai_usage_note">自上次重置起在本机统计，数字来自服务商。价格取决于模型：请查看服务商的价目表。</string>
+    <string name="ai_usage_reset">重置计数</string>
+    <string name="ai_load_models">选择模型</string>
+    <string name="ai_role_fast">快速</string>
+    <string name="ai_role_smart">聪明</string>
+    <string name="ai_role_cheap">便宜</string>
+    <string name="ai_roles_title">三个模型，一点即换</string>
+    <string name="ai_roles_hint">在上面选一个模型，然后按“放到这里”。在录音界面点模型名称即可在它们之间切换。</string>
+    <string name="ai_role_empty">未选择</string>
+    <string name="ai_role_pin">放到这里</string>
+    <string name="ai_role_free">清空“%s”</string>
+    <string name="ai_quota_left_short">剩 %1$d</string>
+    <string name="ai_model_switch">模型 %s。点按切换</string>
+    <string name="ai_usage_short">%1$d 次 · %2$d 令牌</string>
+    <string name="ai_badge_recommended">推荐</string>
+    <string name="ai_badge_needs_key">需要密钥</string>
+    <string name="ai_badge_audio_to_provider">音频发给服务商</string>
+    <string name="ai_badge_free">免费</string>
+    <string name="ai_badge_no_download">无需下载</string>
+    <string name="ai_badge_stops_on_pauses">停顿时会中断</string>
+    <string name="ai_section_frog">青蛙</string>
+    <string name="ai_frog_skin_pixel">像素</string>
+    <string name="ai_frog_skin_lines">线条</string>
+    <string name="ai_auto_finish">自动结束录音</string>
+    <string name="ai_auto_finish_summary">静音多少秒后不按按钮就发送录音。青蛙会等你开口再开始计时。</string>
+    <string name="ai_auto_finish_seconds">%d 秒</string>
+    <string name="ai_auto_finish_never">只用按钮</string>
+    <string name="ai_listening_hint_auto">静音 %d 秒后发送，或按“完成”</string>
+    <string name="ai_error_no_transcription">这个服务商不能转写语音。请在 AI 设置里为语音另选服务商，或选“手机自带”</string>
+    <string name="ai_voice_provider">语音服务商</string>
+    <string name="ai_voice_provider_same">与文字相同</string>
+    <string name="ai_voice_provider_cannot">这个服务商不能转写语音。请为语音另选一个。</string>
+    <string name="ai_voice_base_url">语音的 API 地址</string>
+    <string name="ai_voice_api_key">语音的 API 密钥</string>
+    <string name="ai_quiet_restarts">只在开始录音时响一声</string>
+    <string name="ai_quiet_restarts_summary">手机在每次停顿时都会“嘀”一声。第一声之后媒体音量会静音，直到录音结束</string>
+    <string name="ai_tutorial_open">使用方法</string>
+    <string name="ai_tutorial_open_summary">六个简短步骤</string>
+    <string name="ai_start_over">重新开始</string>
+    <string name="ai_start_over_summary">像新用户一样看看这个键盘</string>
+    <string name="ai_replay_title">再看一次欢迎页</string>
+    <string name="ai_replay_summary">欢迎页和六个步骤。不会删除任何东西。</string>
+    <string name="ai_reset_title">重置应用</string>
+    <string name="ai_reset_summary">删除设置、API 密钥、学到的词和已下载的模型。应用会关闭。</string>
+    <string name="ai_reset_confirm_title">全部删除？</string>
+    <string name="ai_reset_confirm_text">设置、API 密钥、学到的词和已下载的模型都会消失。此操作无法撤销。</string>
+    <string name="ai_reset_confirm_yes">全部删除</string>
+    <string name="ai_tutorial_skip">跳过</string>
+    <string name="ai_tutorial_back">上一步</string>
+    <string name="ai_tutorial_next">下一步</string>
+    <string name="ai_tutorial_done">知道了</string>
+    <string name="ai_tutorial_1_title">点青蛙，然后说话</string>
+    <string name="ai_tutorial_1_text">输入框是空的：青蛙把你说的话写下来。</string>
+    <string name="ai_tutorial_2_title">已经有文字？说出要怎么改</string>
+    <string name="ai_tutorial_2_text">“翻译”“改正错误”“写短一点”：青蛙会修改文字。</string>
+    <string name="ai_tutorial_3_title">按“完成”，或者安静下来就行</string>
+    <string name="ai_tutorial_3_text">不满意？按“再说一句”，用语音纠正。“撤销”能恢复原来的文字。</string>
+    <string name="ai_tutorial_4_title">点一下就换模型</string>
+    <string name="ai_tutorial_4_text">模型名称在录音界面底部。点它就能换另一个。</string>
+    <string name="ai_tutorial_5_title">地球键切换语言</string>
+    <string name="ai_tutorial_5_text">它在空格键左边。按住空格键可以看到所有语言。\n\n还有个秘密：对青蛙说“呱呱”。</string>
+    <string name="ai_say_more">再说一句</string>
+    <string name="ai_voice_provider_own">自定义地址</string>
+    <string name="ai_stt_device">在手机上</string>
+    <string name="ai_stt_device_summary">不需要网络。边说边出字</string>
+    <string name="ai_stt_device_unsupported">这部手机不支持：需要 64 位 ARM 处理器</string>
+    <string name="ai_badge_offline">无需网络</string>
+    <string name="ai_badge_voice_stays">语音留在手机上</string>
+    <string name="ai_badge_download_size">下载 %d MB</string>
+    <string name="ai_model_download">下载模型（%d MB）</string>
+    <string name="ai_model_downloading">正在下载… %d%%</string>
+    <string name="ai_model_check">测试</string>
+    <string name="ai_model_delete">删除</string>
+    <string name="ai_model_checking">正在测试…</string>
+    <string name="ai_model_check_ok">可以用。在示例录音里听到：“%s”</string>
+    <string name="ai_model_check_failed">不能用：%s</string>
+    <string name="ai_model_bad_checksum">文件与发布的不一致。已删除，模型没有安装</string>
+    <string name="ai_model_download_failed">下载失败。请检查网络后重试</string>
+    <string name="ai_error_no_speech_model">还没有下载在手机上识别用的模型。请在 AI 设置里下载</string>
+    <string name="ai_model_forget">把 %s 从列表中移除</string>
+    <string name="ai_hold_needs_model">要按住口述，请先下载模型：AI 设置 → 语音 → “在手机上”</string>
+    <string name="ai_hold_failed">在手机上口述没有成功</string>
+    <string name="ai_tutorial_hold_title">按住青蛙说话</string>
+    <string name="ai_tutorial_hold_text">按住时录音，松开就结束。输入框是空的：口述。有文字：提出要求。</string>
+    <string name="ai_speech_for_languages">适用于你的键盘语言的模型</string>
+    <string name="ai_badge_installed">已安装</string>
+    <string name="ai_badge_live">边说边出字</string>
+    <string name="ai_speech_none_for">这些语言暂时没有手机端模型：%s。请使用手机自带识别或服务商 API。</string>
+    <string name="ai_section_network">神经网络</string>
+    <string name="ai_llm_key">你自己的密钥</string>
+    <string name="ai_llm_key_summary">修改、翻译和补充文字。点青蛙时工作</string>
+    <string name="ai_llm_phone">在手机上（Qwen）</string>
+    <string name="ai_llm_phone_summary">按住青蛙口述后补上标点和大写。没把握就什么也不改</string>
+    <string name="ai_llm_subscription">订阅</string>
+    <string name="ai_llm_subscription_summary">准确又快速，不需要自己的密钥</string>
+    <string name="ai_badge_accurate">准确</string>
+    <string name="ai_badge_fast">快速</string>
+    <string name="ai_badge_pay_provider">费用付给服务商</string>
+    <string name="ai_badge_punctuation_only">只加标点</string>
+    <string name="ai_badge_slow_heavy">较慢，占用内存多</string>
+    <string name="ai_badge_soon">以后推出</string>
+    <string name="ai_llm_punctuate_hold">按住口述后补上标点</string>
+    <string name="ai_llm_download_paused">下载停止了。再点一次可从原处继续</string>
+    <string name="ai_llm_download_resume">继续下载（已完成 %d%%）</string>
+    <string name="ai_compare_open">自己比一比</string>
+    <string name="ai_compare_title">自己比一比</string>
+    <string name="ai_compare_intro">同一句口述，两个神经网络。没说过的词会标成红色。</string>
+    <string name="ai_compare_example">示例 %d</string>
+    <string name="ai_compare_run">比较</string>
+    <string name="ai_compare_busy">处理中…</string>
+    <string name="ai_compare_phone">在手机上（Qwen）</string>
+    <string name="ai_compare_key">用你的密钥</string>
+    <string name="ai_compare_thinking">思考中…</string>
+    <string name="ai_compare_seconds">%.1f 秒</string>
+    <string name="ai_compare_rejected">它改了词。键盘会丢掉这样的回答，保留你原本说的文字。</string>
+    <string name="ai_compare_no_key">还没有密钥。在上面添加后才能看到第二个回答。</string>
+    <string name="ai_compare_close">关闭</string>
+    <string name="ai_llm_no_space">可用空间不足：大约需要 %.1f GB（模型及其预处理副本）</string>
+    <string name="ai_badge_disk_space">占用 %.1f GB 存储空间</string>
+    <string name="ai_tutorial_demo_say_1">你好最近怎么样</string>
+    <string name="ai_tutorial_demo_text_1">你好，最近怎么样？</string>
+    <string name="ai_tutorial_demo_say_2">翻译成英语</string>
+    <string name="ai_tutorial_demo_text_2">Hi, how are you?</string>
+    <string name="ai_tutorial_demo_say_hold">买牛奶和面包</string>
+    <string name="ai_tutorial_demo_model_1">快速</string>
+    <string name="ai_tutorial_demo_model_2">聪明</string>
+    <string name="ai_tutorial_demo_model_3">便宜</string>
+    <string name="ai_welcome_title">呱！我是 KvaKlava</string>
+    <string name="ai_welcome_text">一个会听的键盘。你说出来，我来写、来改、来翻译。</string>
+    <string name="ai_welcome_start">教我怎么用</string>
+    <string name="kva_slogan">带一只青蛙的开源语音键盘。基于 HeliBoard。</string>
+    <string name="kva_keys_input">按键与输入</string>
+    <string name="ai_network_intro">各有各的任务，可以同时工作。</string>
+    <string name="ai_badge_on">工作中</string>
+    <string name="ai_badge_off">未设置</string>
+    <string name="ai_privacy_backup">如果开启了 Android 备份，键盘设置和学到的词会保存到你的 Google 账号。密钥、青蛙的设置、下载的模型和剪贴板留在手机上。</string>
+    <string name="kva_licenses_title">开源库和模型</string>
+    <string name="kva_licenses_summary">键盘里用到的他人开源成果及其许可证</string>
+    <string name="kva_licenses_intro">KvaKlava 是采用 GPL-3.0 许可证的自由软件：你可以使用、研究、修改和分享它。它不提供任何担保。\n\n它建立在他人的开源成果之上。下面列出这些成果。</string>
+    <string name="kva_licenses_group_speech">手机上的语音识别</string>
+    <string name="kva_licenses_group_llm">由手机上的模型添加标点</string>
+    <string name="kva_licenses_group_unpack">解压下载的模型</string>
+    <string name="kva_licenses_group_keyboard">键盘本身</string>
+    <string name="kva_licenses_group_models">由你自己下载的模型</string>
+    <string name="kva_licenses_author_terms">作者自己的条款</string>
+    <string name="kva_licenses_inside">这些库内部还包含其他开源库，各有各的许可证。完整列表见它们的源代码。</string>
+    <string name="kva_licenses_texts">许可证全文</string>
+    <string name="kva_licenses_texts_note">英文原文，保持作者所写的样子。</string>
+    <string name="kva_licenses_notices">作者的声明</string>
+</resources>

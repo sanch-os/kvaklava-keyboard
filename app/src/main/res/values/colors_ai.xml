@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <!-- the frog keeps its own colour in every keyboard theme; mid green reads on light and dark backgrounds -->
+    <color name="ai_frog">#43A047</color>
+    <color name="ai_fly_body">#EEF1F4</color>
+    <color name="ai_fly_line">#8A939E</color>
+    <color name="ai_fly_body_active">#E3F1E4</color>
+    <color name="ai_fly_text">#2E3338</color>
+</resources>

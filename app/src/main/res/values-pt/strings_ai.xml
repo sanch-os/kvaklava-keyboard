@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="theme_name_kva_light">KvaKlava clara</string>
+    <string name="theme_name_kva_dark">KvaKlava escura</string>
+    <string name="ai">Assistente de IA</string>
+
+    <string name="ai_settings_title">Assistente de IA</string>
+    <string name="ai_settings_summary">Provedor, chave de API, voz</string>
+    <string name="ai_section_provider">Provedor</string>
+    <string name="ai_section_voice">Voz</string>
+    <string name="ai_section_privacy">Privacidade</string>
+    <string name="ai_preset">Preencher para um provedor</string>
+    <string name="ai_base_url">Endereço da API</string>
+    <string name="ai_api_key">Chave de API</string>
+    <string name="ai_api_key_hint">Fica guardada com criptografia neste aparelho</string>
+    <string name="ai_show_key">Mostrar chave</string>
+    <string name="ai_hide_key">Ocultar chave</string>
+    <string name="ai_key_hidden">Verificada e oculta: a chave só pode ser trocada ou apagada</string>
+    <string name="ai_replace_key">Trocar</string>
+    <string name="ai_delete_key">Apagar</string>
+    <string name="ai_model">Modelo</string>
+    <string name="ai_models_empty">O provedor não devolveu nenhum modelo</string>
+    <string name="ai_test">Testar conexão</string>
+    <string name="ai_test_running">Testando…</string>
+    <string name="ai_test_ok">A conexão funciona</string>
+    <string name="ai_stt_mode">Reconhecimento de voz</string>
+    <string name="ai_stt_system">Embutido no celular</string>
+    <string name="ai_stt_system_summary">O texto aparece enquanto você fala. O serviço de voz do celular recebe o áudio</string>
+    <string name="ai_stt_api">API do provedor</string>
+    <string name="ai_stt_api_summary">Uma gravação só, sem cortes. Whisper e modelos parecidos</string>
+    <string name="ai_stt_model">Modelo de voz</string>
+    <string name="ai_target_language">Idioma da tradução</string>
+    <string name="ai_auto_send">Enviar logo depois de ditar</string>
+    <string name="ai_auto_send_summary">Só funciona em apps onde Enter envia a mensagem</string>
+    <string name="ai_frog_mode">Modo sapo</string>
+    <string name="ai_frog_mode_summary">O sapo coaxa no idioma de destino e brinca enquanto trabalha</string>
+    <string name="ai_mic_permission">Acesso ao microfone</string>
+    <string name="ai_mic_granted">Permitido</string>
+    <string name="ai_mic_grant">Toque para permitir</string>
+    <string name="ai_privacy_summary">O que sai do celular e quando</string>
+    <string name="ai_privacy_full">Enquanto você digita, nada é enviado a lugar nenhum.\n\nTexto e voz saem do celular só depois que você toca no sapo, e só para o serviço que você escolheu nas configurações de IA, com a sua própria chave. Esse serviço trata os dados pelas regras dele.\n\nVoz: “No celular” não envia para lugar nenhum. “Embutido no celular” entrega ao serviço de voz do celular (em geral o Google). “API do provedor” envia ao seu serviço de IA.\n\nA chave fica guardada com criptografia neste celular e vai só para o seu serviço.\n\nNão temos servidor próprio, nem anúncios, nem rastreamento. O sapo fica desligado em campos de senha.</string>
+    <string name="ai_privacy">Nada é enviado enquanto você digita. Texto e voz saem do celular só quando você toca no sapo. O texto vai para o endereço da API acima. A voz também vai para lá com “API do provedor”; com o reconhecimento embutido, o áudio vai para o serviço de voz do celular (em geral o Google); com “No celular” a voz não vai a lugar nenhum. A IA fica desligada em campos de senha.</string>
+    <string name="ai_unsupported">Os recursos de IA precisam do Android 6 ou mais novo</string>
+
+    <string name="ai_mode_input">Escrever</string>
+    <string name="ai_mode_edit">Editar</string>
+    <string name="ai_listening_input">Dite ou diga o que escrever</string>
+    <string name="ai_listening_edit">Diga o que fazer com o texto</string>
+    <string name="ai_listening_hint">Pode fazer pausas. Toque em Pronto ao terminar</string>
+    <string name="ai_finish">Terminar a gravação</string>
+    <string name="ai_cancel">Cancelar</string>
+    <string name="ai_working_transcribing">Reconhecendo a fala…</string>
+    <string name="ai_working_thinking">Trabalhando no texto…</string>
+    <string name="ai_done">Pronto</string>
+    <string name="ai_done_sent">Enviado</string>
+    <string name="ai_undo">Desfazer</string>
+    <string name="ai_open_settings">Configurações de IA</string>
+    <string name="ai_done_plain">Escrito como foi ouvido. Com uma chave de API o sapo também corrige e traduz</string>
+    <string name="ai_sheet_models">Modelos</string>
+    <string name="ai_sheet_all_models">Todos os modelos. Toque em um para usar</string>
+    <string name="ai_sheet_loading">Carregando a lista…</string>
+    <string name="ai_sheet_usage">Consumo</string>
+    <string name="ai_done_croak">%s! Pronto</string>
+    <string-array name="ai_frog_done">
+        <item>Pronto</item>
+        <item>Croac! Pronto</item>
+        <item>Pronto, peguei</item>
+        <item>Tudo certo</item>
+        <item>Croac-croac, pronto</item>
+        <item>Aqui está</item>
+        <item>Pronto. A mosca estava gostosa</item>
+        <item>Melhor que um girino faria</item>
+        <item>Pronto. A lagoa está orgulhosa</item>
+    </string-array>
+    <string name="ai_frog_error_no_key">Sem chave o sapo só anota. Adicione uma chave de API nas configurações</string>
+    <string name="ai_frog_error_network">A conexão afundou no brejo. Confira sua internet</string>
+    <string name="ai_frog_error_timeout">O serviço cochilou numa vitória-régia. Tente de novo</string>
+    <string name="ai_frog_error_unauthorized">A chave não serve nesta lagoa. Confira a chave de API</string>
+    <string name="ai_frog_error_rate_limited">Acabaram as moscas: pedidos demais ou a conta do provedor está vazia</string>
+    <string name="ai_frog_error_too_long">É demais para um sapo engolir. Selecione uma parte do texto</string>
+    <string name="ai_frog_error_nothing">Não há texto aqui, o sapo não tem o que corrigir</string>
+    <string name="ai_frog_error_changed">O texto mudou nesse meio-tempo, então o sapo não mexeu</string>
+    <string name="ai_frog_error_no_speech">Croac? Não ouvi nada. Fale de novo</string>
+    <string name="ai_allow_mic">Permitir microfone</string>
+    <string name="ai_password_field">A IA fica desligada em campos de senha</string>
+
+    <string name="ai_error_no_key">Adicione uma chave de API nas configurações de IA</string>
+    <string name="ai_error_network">Sem conexão com o serviço de IA</string>
+    <string name="ai_error_timeout">O serviço de IA não respondeu a tempo</string>
+    <string name="ai_error_unauthorized">A chave de API foi recusada</string>
+    <string name="ai_error_rate_limited">Pedidos demais ou a conta está sem crédito</string>
+    <string name="ai_error_server">Erro %1$d do serviço de IA: %2$s</string>
+    <string name="ai_error_bad_response">Resposta inesperada do serviço de IA</string>
+    <string name="ai_error_unexpected">Algo deu errado. Tente de novo</string>
+    <string name="ai_error_too_long">O texto é longo demais. Selecione a parte que quer mudar</string>
+    <string name="ai_error_nothing">Não há texto para trabalhar</string>
+    <string name="ai_error_changed">O texto mudou, então nada foi substituído</string>
+    <string name="ai_error_no_speech">Nada foi ouvido</string>
+    <string name="ai_error_speech">O reconhecimento de voz falhou: %s</string>
+    <string name="ai_error_mic">O sapo só escuta depois que você toca nele. Permita o microfone para começar</string>
+    <string-array name="ai_frog_verbs_listening">
+        <item>Ouvindo lá dos juncos…</item>
+        <item>Sou todo ouvidos e tímpanos…</item>
+        <item>Pegando cada coaxo…</item>
+        <item>Afinando os tímpanos…</item>
+        <item>Decifrando o seu coaxar…</item>
+        <item>Ouvindo do fundo da lagoa…</item>
+        <item>Transformando som em letras…</item>
+        <item>Pegando palavras no ar…</item>
+        <item>Com o ouvido na água…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_input">
+        <item>Coaxando…</item>
+        <item>Enchendo o papo…</item>
+        <item>Escrevendo numa vitória-régia…</item>
+        <item>Pegando palavras com a língua…</item>
+        <item>Soltando um croac…</item>
+        <item>Desenhando letras com a pata…</item>
+        <item>Mergulhando atrás de palavras…</item>
+        <item>Pensando com a cabeça verde…</item>
+        <item>Empilhando as palavras…</item>
+        <item>Escrevendo com algas…</item>
+        <item>Chocando uma frase…</item>
+        <item>Pulando de letra em letra…</item>
+        <item>Borbulhando sobre o texto…</item>
+        <item>Chamando palavras dos juncos…</item>
+        <item>Juntando ovas de ideias…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_edit">
+        <item>Recoaxando…</item>
+        <item>Caçando erros como moscas…</item>
+        <item>Polindo minhas verrugas…</item>
+        <item>Penteando as algas…</item>
+        <item>Molhando o texto na lagoa…</item>
+        <item>Pulando de moita em moita…</item>
+        <item>Coando o texto na lentilha-d’água…</item>
+        <item>Endireitando frases tortas…</item>
+        <item>Trocando um girino por um sapo…</item>
+        <item>Soprando as palavras que sobram…</item>
+        <item>Lustrando a vitória-régia…</item>
+        <item>Arrumando as moitas…</item>
+        <item>Pegando vírgulas com a língua…</item>
+        <item>Limpando a lagoa dos erros…</item>
+        <item>Pintando o texto de verde…</item>
+    </string-array>
+    <string name="kva_advanced_settings">Configurações avançadas</string>
+    <string name="kva_advanced_settings_summary">Mostra todas as configurações do teclado. Quase ninguém precisa delas</string>
+    <string name="kva_choose_language">Escolha o idioma</string>
+    <string name="kva_add_language">＋ Adicionar um idioma</string>
+    <string name="ai_done_button">Pronto</string>
+    <string name="ai_section_usage">Consumo</string>
+    <string name="ai_quota_demo">Demo</string>
+    <string name="ai_quota_left">Croacs restantes: %1$d</string>
+    <string name="ai_quota_parts">Grátis hoje: %1$d de %2$d · ganhos: %3$d</string>
+    <string name="ai_quota_ad">Ver um anúncio: +%1$d</string>
+    <string name="ai_quota_ad_done">Nenhum anúncio foi mostrado, isto é uma demo. +%1$d adicionados.</string>
+    <string name="ai_quota_note">Isto só mostra como a versão gratuita vai contar. Não há anúncios, e no zero o sapo continua funcionando com a sua própria chave. Os croacs grátis voltam toda manhã.</string>
+    <string name="ai_quota_reset">Começar o dia de novo</string>
+    <string name="ai_usage_summary">Pedidos: %1$d · tokens: %2$d</string>
+    <string name="ai_usage_note">Contado neste celular desde a última vez que foi zerado, conforme o provedor informa. O preço depende do modelo: veja a tabela de preços do provedor.</string>
+    <string name="ai_usage_reset">Zerar o contador</string>
+    <string name="ai_load_models">Escolher um modelo</string>
+    <string name="ai_role_fast">Rápido</string>
+    <string name="ai_role_smart">Inteligente</string>
+    <string name="ai_role_cheap">Barato</string>
+    <string name="ai_roles_title">Três modelos a um toque</string>
+    <string name="ai_roles_hint">Escolha um modelo acima e toque em “Pôr aqui”. Na tela de gravação, um toque no modelo alterna entre eles.</string>
+    <string name="ai_role_empty">não escolhido</string>
+    <string name="ai_role_pin">Pôr aqui</string>
+    <string name="ai_role_free">Liberar %s</string>
+    <string name="ai_quota_left_short">Restam %1$d</string>
+    <string name="ai_model_switch">Modelo %s. Toque para trocar</string>
+    <string name="ai_usage_short">%1$d ped. · %2$d tok.</string>
+    <string name="ai_badge_recommended">Recomendado</string>
+    <string name="ai_badge_needs_key">Precisa de chave</string>
+    <string name="ai_badge_audio_to_provider">O áudio vai para o provedor</string>
+    <string name="ai_badge_free">Grátis</string>
+    <string name="ai_badge_no_download">Sem download</string>
+    <string name="ai_badge_stops_on_pauses">Para nas pausas</string>
+    <string name="ai_section_frog">Sapo</string>
+    <string name="ai_frog_skin_pixel">Pixels</string>
+    <string name="ai_frog_skin_lines">Traços</string>
+    <string name="ai_auto_finish">Terminar a gravação sozinho</string>
+    <string name="ai_auto_finish_summary">Segundos de silêncio depois dos quais a gravação é enviada sem o botão. O sapo espera você começar a falar.</string>
+    <string name="ai_auto_finish_seconds">%d s</string>
+    <string name="ai_auto_finish_never">Só pelo botão</string>
+    <string name="ai_listening_hint_auto">Envia depois de %d s de silêncio, ou toque em Pronto</string>
+    <string name="ai_error_no_transcription">Este provedor não transcreve fala. Nas configurações de IA escolha outro provedor para a voz, ou “Embutido no celular”</string>
+    <string name="ai_voice_provider">Provedor para a voz</string>
+    <string name="ai_voice_provider_same">O mesmo do texto</string>
+    <string name="ai_voice_provider_cannot">Este provedor não transcreve fala. Escolha outro para a voz.</string>
+    <string name="ai_voice_base_url">Endereço da API para a voz</string>
+    <string name="ai_voice_api_key">Chave de API para a voz</string>
+    <string name="ai_quiet_restarts">Som só quando a gravação começa</string>
+    <string name="ai_quiet_restarts_summary">O celular apita a cada pausa. Depois do primeiro apito, o som de mídia fica mudo até a gravação terminar</string>
+    <string name="ai_tutorial_open">Como usar</string>
+    <string name="ai_tutorial_open_summary">Seis passos curtos</string>
+    <string name="ai_start_over">Começar de novo</string>
+    <string name="ai_start_over_summary">Ver o teclado como um usuário novo</string>
+    <string name="ai_replay_title">Mostrar as boas-vindas de novo</string>
+    <string name="ai_replay_summary">A tela de boas-vindas e os seis passos. Nada é apagado.</string>
+    <string name="ai_reset_title">Redefinir o app</string>
+    <string name="ai_reset_summary">Apaga as configurações, a chave de API, as palavras aprendidas e os modelos baixados. O app fecha.</string>
+    <string name="ai_reset_confirm_title">Apagar tudo?</string>
+    <string name="ai_reset_confirm_text">As configurações, a chave de API, as palavras aprendidas e os modelos baixados vão sumir. Não dá para desfazer.</string>
+    <string name="ai_reset_confirm_yes">Apagar tudo</string>
+    <string name="ai_tutorial_skip">Pular</string>
+    <string name="ai_tutorial_back">Voltar</string>
+    <string name="ai_tutorial_next">Avançar</string>
+    <string name="ai_tutorial_done">Entendi</string>
+    <string name="ai_tutorial_1_title">Toque no sapo e fale</string>
+    <string name="ai_tutorial_1_text">Campo vazio: o sapo escreve o que você diz.</string>
+    <string name="ai_tutorial_2_title">Já tem texto? Diga o que fazer</string>
+    <string name="ai_tutorial_2_text">“Traduza”, “corrija os erros”, “deixe mais curto”: o sapo muda o texto.</string>
+    <string name="ai_tutorial_3_title">Toque em Pronto ou só fique em silêncio</string>
+    <string name="ai_tutorial_3_text">Não ficou bom? Toque em “Falar mais” e corrija pela voz. Desfazer traz o texto antigo de volta.</string>
+    <string name="ai_tutorial_4_title">Um toque troca o modelo</string>
+    <string name="ai_tutorial_4_text">O nome do modelo fica embaixo na tela de gravação. Toque nele para usar outro.</string>
+    <string name="ai_tutorial_5_title">O globo troca o idioma</string>
+    <string name="ai_tutorial_5_text">Ele fica à esquerda da barra de espaço. Segure a barra para ver todos os idiomas.\n\nE um segredo: diga “croac” para o sapo.</string>
+    <string name="ai_say_more">Falar mais</string>
+    <string name="ai_voice_provider_own">Endereço próprio</string>
+    <string name="ai_stt_device">No celular</string>
+    <string name="ai_stt_device_summary">Funciona sem internet. O texto aparece enquanto você fala</string>
+    <string name="ai_stt_device_unsupported">Não serve para este celular: precisa de um processador ARM de 64 bits</string>
+    <string name="ai_badge_offline">Sem internet</string>
+    <string name="ai_badge_voice_stays">A voz fica no celular</string>
+    <string name="ai_badge_download_size">Download de %d MB</string>
+    <string name="ai_model_download">Baixar o modelo (%d MB)</string>
+    <string name="ai_model_downloading">Baixando… %d%%</string>
+    <string name="ai_model_check">Testar</string>
+    <string name="ai_model_delete">Apagar</string>
+    <string name="ai_model_checking">Testando…</string>
+    <string name="ai_model_check_ok">Funciona. Na gravação de teste foi ouvido: “%s”</string>
+    <string name="ai_model_check_failed">Não funciona: %s</string>
+    <string name="ai_model_bad_checksum">O arquivo não bate com o publicado. Foi apagado e o modelo não está instalado</string>
+    <string name="ai_model_download_failed">Não deu para baixar. Confira a internet e tente de novo</string>
+    <string name="ai_error_no_speech_model">O modelo para reconhecer voz no celular não foi baixado. Baixe nas configurações de IA</string>
+    <string name="ai_model_forget">Tirar %s da lista</string>
+    <string name="ai_hold_needs_model">Para ditar segurando, baixe o modelo: Configurações de IA → Voz → “No celular”</string>
+    <string name="ai_hold_failed">O ditado no celular não funcionou</string>
+    <string name="ai_tutorial_hold_title">Segure o sapo e fale</string>
+    <string name="ai_tutorial_hold_text">Grava enquanto você segura e termina quando solta. Campo vazio: ditado. Com texto: um pedido.</string>
+    <string name="ai_speech_for_languages">Modelos para os idiomas do seu teclado</string>
+    <string name="ai_badge_installed">Instalado</string>
+    <string name="ai_badge_live">Texto enquanto você fala</string>
+    <string name="ai_speech_none_for">Ainda não há modelo no celular para: %s. Para esses idiomas use o reconhecimento embutido do celular ou a API do provedor.</string>
+    <string name="ai_section_network">Redes neurais</string>
+    <string name="ai_llm_key">Sua própria chave</string>
+    <string name="ai_llm_key_summary">Muda, traduz e acrescenta texto. Funciona quando você toca no sapo</string>
+    <string name="ai_llm_phone">No celular (Qwen)</string>
+    <string name="ai_llm_phone_summary">Põe pontuação e maiúsculas depois do ditado segurando o sapo. Se não tem certeza, não muda nada</string>
+    <string name="ai_llm_subscription">Assinatura</string>
+    <string name="ai_llm_subscription_summary">Precisa e rápida, sem chave própria</string>
+    <string name="ai_badge_accurate">Preciso</string>
+    <string name="ai_badge_fast">Rápido</string>
+    <string name="ai_badge_pay_provider">Você paga ao provedor</string>
+    <string name="ai_badge_punctuation_only">Só pontuação</string>
+    <string name="ai_badge_slow_heavy">Lento, pede muita memória</string>
+    <string name="ai_badge_soon">Em breve</string>
+    <string name="ai_llm_punctuate_hold">Pôr pontuação depois do ditado segurando</string>
+    <string name="ai_llm_download_paused">O download parou. Toque de novo para continuar do mesmo ponto</string>
+    <string name="ai_llm_download_resume">Continuar o download (%d%% feito)</string>
+    <string name="ai_compare_open">Compare você mesmo</string>
+    <string name="ai_compare_title">Compare você mesmo</string>
+    <string name="ai_compare_intro">Uma frase ditada, duas redes neurais. As palavras que não foram ditas ficam em vermelho.</string>
+    <string name="ai_compare_example">Exemplo %d</string>
+    <string name="ai_compare_run">Comparar</string>
+    <string name="ai_compare_busy">Trabalhando…</string>
+    <string name="ai_compare_phone">No celular (Qwen)</string>
+    <string name="ai_compare_key">Com a sua chave</string>
+    <string name="ai_compare_thinking">Pensando…</string>
+    <string name="ai_compare_seconds">%.1f s</string>
+    <string name="ai_compare_rejected">Ela mudou as palavras. O teclado joga fora uma resposta assim e mantém seu texto como foi dito.</string>
+    <string name="ai_compare_no_key">Ainda não há chave. Adicione uma acima para ver a segunda resposta.</string>
+    <string name="ai_compare_close">Fechar</string>
+    <string name="ai_llm_no_space">Falta espaço livre: são necessários cerca de %.1f GB (o modelo e a cópia preparada)</string>
+    <string name="ai_badge_disk_space">Ocupa %.1f GB</string>
+    <string name="ai_tutorial_demo_say_1">oi tudo bem</string>
+    <string name="ai_tutorial_demo_text_1">Oi, tudo bem?</string>
+    <string name="ai_tutorial_demo_say_2">traduza para o inglês</string>
+    <string name="ai_tutorial_demo_text_2">Hi, how are you?</string>
+    <string name="ai_tutorial_demo_say_hold">comprar leite e pão</string>
+    <string name="ai_tutorial_demo_model_1">Rápido</string>
+    <string name="ai_tutorial_demo_model_2">Inteligente</string>
+    <string name="ai_tutorial_demo_model_3">Barato</string>
+    <string name="ai_welcome_title">Croac! Eu sou a KvaKlava</string>
+    <string name="ai_welcome_text">Um teclado que escuta. Fale, e eu escrevo, corrijo ou traduzo.</string>
+    <string name="ai_welcome_start">Mostre como</string>
+    <string name="kva_slogan">Teclado de voz de código aberto com um sapo. Baseado no HeliBoard.</string>
+    <string name="kva_keys_input">Teclas e digitação</string>
+    <string name="ai_network_intro">Cada uma tem a sua tarefa. Podem trabalhar juntas.</string>
+    <string name="ai_badge_on">Funcionando</string>
+    <string name="ai_badge_off">Não configurado</string>
+    <string name="ai_privacy_backup">O backup do Android, se estiver ligado, salva as configurações do teclado e as palavras aprendidas na sua conta do Google. A chave, as configurações do sapo, os modelos baixados e a área de transferência ficam no celular.</string>
+    <string name="kva_licenses_title">Bibliotecas e modelos</string>
+    <string name="kva_licenses_summary">O trabalho aberto de outras pessoas dentro do teclado e as licenças dele</string>
+    <string name="kva_licenses_intro">O KvaKlava é software livre sob a licença GPL-3.0: você pode usar, estudar, modificar e compartilhar. Ele vem sem garantia.\n\nEle se apoia no trabalho aberto de outras pessoas. Veja de quem.</string>
+    <string name="kva_licenses_group_speech">Reconhecimento de fala no celular</string>
+    <string name="kva_licenses_group_llm">Pontuação por um modelo no celular</string>
+    <string name="kva_licenses_group_unpack">Descompactação dos modelos baixados</string>
+    <string name="kva_licenses_group_keyboard">O teclado em si</string>
+    <string name="kva_licenses_group_models">Modelos que você mesmo baixa</string>
+    <string name="kva_licenses_author_terms">termos do próprio autor</string>
+    <string name="kva_licenses_inside">Essas bibliotecas trazem dentro delas outras bibliotecas abertas, cada uma com a sua licença. As listas completas estão no código-fonte delas.</string>
+    <string name="kva_licenses_texts">Textos das licenças</string>
+    <string name="kva_licenses_texts_note">Em inglês, como os autores escreveram.</string>
+    <string name="kva_licenses_notices">Avisos dos autores</string>
+</resources>

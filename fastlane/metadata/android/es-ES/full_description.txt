@@ -1,0 +1,33 @@
+KvaKlava es un teclado con un botón extra: una rana.
+
+<b>Toca la rana y habla</b>
+<ul>
+<li>El campo está vacío: la rana escribe lo que dices.</li>
+<li>Ya hay texto: di qué hacer con él. «Traduce al inglés», «corrige los errores», «hazlo más corto».</li>
+<li>Mantén pulsada la rana para dictar mientras la mantienes; suelta para terminar.</li>
+</ul>
+
+<b>Cómo funciona</b>
+El dictado funciona nada más instalar, con el reconocimiento de voz integrado en tu teléfono. También puedes descargar un modelo de voz y dictar sin internet.
+
+Corregir y traducir lo hace un servicio de IA que eliges tú (OpenAI, Groq, OpenRouter, Google Gemini, Anthropic o tu propio servidor) con tu propia clave API. La clave te la da ese servicio y puede ser de pago.
+
+<b>Privacidad</b>
+<ul>
+<li>Mientras escribes, no se envía nada a ningún sitio.</li>
+<li>El texto y la voz salen del teléfono solo después de tocar la rana, y solo hacia el servicio que elegiste.</li>
+<li>No tenemos servidor propio, ni anuncios, ni rastreo.</li>
+<li>Tu clave API se guarda cifrada en el teléfono.</li>
+<li>La rana se apaga en los campos de contraseña.</li>
+</ul>
+
+<b>Además, un teclado completo</b>
+Sugerencias y corrector, muchos idiomas y distribuciones, temas, fila de números, historial del portapapeles, modo a una mano, deslizar sobre la barra espaciadora para mover el cursor.
+
+<b>Permisos</b>
+<ul>
+<li>Micrófono: para escuchar después de que toques la rana. La grabación siempre se ve en pantalla.</li>
+<li>Internet: para enviar tu petición al servicio de IA que elegiste.</li>
+</ul>
+
+KvaKlava es de código abierto (GPL-3.0) y está basado en HeliBoard.

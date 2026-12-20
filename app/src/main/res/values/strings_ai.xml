@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="theme_name_kva_light" tools:keep="@string/theme_name_kva_light">KvaKlava light</string>
+    <string name="theme_name_kva_dark" tools:keep="@string/theme_name_kva_dark">KvaKlava dark</string>
+    <!-- name of the toolbar key, looked up by the lowercase ToolbarKey name -->
+    <string name="ai" tools:keep="@string/ai">AI assistant</string>
+
+    <string name="ai_settings_title">AI assistant</string>
+    <string name="ai_settings_summary">Provider, API key, voice</string>
+    <string name="ai_section_provider">Provider</string>
+    <string name="ai_section_voice">Voice</string>
+    <string name="ai_section_privacy">Privacy</string>
+    <string name="ai_preset">Quick provider choice</string>
+    <string name="ai_base_url">API address</string>
+    <string name="ai_api_key">API key</string>
+    <string name="ai_api_key_hint">Stored encrypted on this device</string>
+    <string name="ai_show_key">Show key</string>
+    <string name="ai_hide_key">Hide key</string>
+    <string name="ai_key_hidden">The key is checked and hidden. You can replace or delete it</string>
+    <string name="ai_replace_key">Replace</string>
+    <string name="ai_delete_key">Delete</string>
+    <string name="ai_model">Model</string>
+    <string name="ai_models_empty">The provider returned no models</string>
+    <string name="ai_test">Check connection</string>
+    <string name="ai_test_running">Checking…</string>
+    <string name="ai_test_ok">Connection works</string>
+    <string name="ai_stt_mode">Speech recognition</string>
+    <string name="ai_stt_system">Built into the phone</string>
+    <string name="ai_stt_system_summary">Text appears as you speak. The audio goes to the speech service of the phone</string>
+    <string name="ai_stt_api">Provider API</string>
+    <string name="ai_stt_api_summary">One unbroken recording. The text appears when you stop</string>
+    <string name="ai_stt_model">Speech model</string>
+    <string name="ai_target_language">Translation language</string>
+    <string name="ai_auto_send">Send right away</string>
+    <string name="ai_auto_send_summary">Only where Enter sends the message</string>
+    <string name="ai_frog_mode">Frog mode</string>
+    <string name="ai_frog_mode_summary">Jokes and croaks. Switch off if they get in the way</string>
+    <string name="ai_mic_permission">Microphone access</string>
+    <string name="ai_mic_granted">Allowed</string>
+    <string name="ai_mic_grant">Tap to allow</string>
+    <string name="ai_privacy_summary">What leaves the phone, and when</string>
+    <string name="ai_privacy_full">While you type, nothing is sent anywhere.\n\nText and voice leave the phone only after you tap the frog, and only to the service you chose in the AI settings, with your own key. That service then handles them by its own rules.\n\nVoice: “On the phone” sends it nowhere. “Built into the phone” gives it to the phone\'s speech service (usually Google). “Provider API” sends it to your AI service.\n\nThe key is stored encrypted on this phone and goes only to your service.\n\nThere is no server of ours, no ads and no tracking. The frog is switched off in password fields.</string>
+    <string name="ai_privacy">Nothing is sent while you type. Text and voice leave the phone only when you tap the frog. Text goes to the API address above. Voice goes there too with “Provider API”; with the recognition built into the phone, the phone\'s speech service (usually Google) receives the audio; with “On the phone” the voice goes nowhere. AI is switched off in password fields.</string>
+    <string name="ai_unsupported">AI features need Android 6 or newer</string>
+
+    <string name="ai_mode_input">Input</string>
+    <string name="ai_mode_edit">Edit</string>
+    <string name="ai_listening_input">Dictate, or say what to write</string>
+    <string name="ai_listening_edit">Say what to do with the text</string>
+    <string name="ai_listening_hint">Pauses are fine. Press Done when you finish</string>
+    <string name="ai_finish">Finish recording</string>
+    <string name="ai_cancel">Cancel</string>
+    <string name="ai_working_transcribing">Recognizing speech…</string>
+    <string name="ai_working_thinking">Working on the text…</string>
+    <string name="ai_done">Done</string>
+    <string name="ai_done_sent">Sent</string>
+    <string name="ai_undo">Undo</string>
+    <string name="ai_open_settings">AI settings</string>
+    <string name="ai_done_plain">Written as heard. With an API key the frog also fixes and translates</string>
+    <string name="ai_sheet_models">Models</string>
+    <string name="ai_sheet_all_models">All models. Tap one to use it</string>
+    <string name="ai_sheet_loading">Loading the list…</string>
+    <string name="ai_sheet_usage">Usage</string>
+    <string name="ai_done_croak">%s! Done</string>
+    <string-array name="ai_frog_done">
+        <item>Done</item>
+        <item>Ribbit! Done</item>
+        <item>Done, caught it</item>
+        <item>All set</item>
+        <item>Croak-croak, done</item>
+        <item>Here you go</item>
+        <item>Done. The fly was tasty</item>
+        <item>Better than a tadpole would do</item>
+        <item>Done. The pond is proud</item>
+    </string-array>
+    <string name="ai_frog_error_no_key">Without a key the frog only writes things down. Add an API key in the settings</string>
+    <string name="ai_frog_error_network">The connection sank in the swamp. Check your internet</string>
+    <string name="ai_frog_error_timeout">The service dozed off on a lily pad. Try again</string>
+    <string name="ai_frog_error_unauthorized">The key does not fit this pond. Check the API key</string>
+    <string name="ai_frog_error_rate_limited">Out of flies: too many requests, or the provider account is empty</string>
+    <string name="ai_frog_error_too_long">Too much for a frog to swallow. Select a part of the text</string>
+    <string name="ai_frog_error_nothing">No text here, nothing for the frog to fix</string>
+    <string name="ai_frog_error_changed">The text changed meanwhile, so the frog left it alone</string>
+    <string name="ai_frog_error_no_speech">Ribbit? I heard nothing. Say it again</string>
+    <string name="ai_allow_mic">Allow microphone</string>
+    <string name="ai_password_field">AI is off in password fields</string>
+
+    <string name="ai_error_no_key">Add an API key in the AI settings</string>
+    <string name="ai_error_network">No connection to the AI service</string>
+    <string name="ai_error_timeout">The AI service did not answer in time</string>
+    <string name="ai_error_unauthorized">The API key was rejected</string>
+    <string name="ai_error_rate_limited">Too many requests, or the account is out of credit</string>
+    <string name="ai_error_server">AI service error %1$d: %2$s</string>
+    <string name="ai_error_bad_response">Unexpected answer from the AI service</string>
+    <string name="ai_error_unexpected">Something went wrong. Try again</string>
+    <string name="ai_error_too_long">The text is too long. Select the part to change</string>
+    <string name="ai_error_nothing">There is no text to work on</string>
+    <string name="ai_error_changed">The text has changed, so nothing was replaced</string>
+    <string name="ai_error_no_speech">Nothing was heard</string>
+    <string name="ai_error_speech">Speech recognition failed: %s</string>
+    <string name="ai_error_mic">The frog listens only after you tap it. Allow the microphone to start</string>
+    <string-array name="ai_frog_verbs_listening">
+        <item>Listening from the reeds…</item>
+        <item>All ears and eardrums…</item>
+        <item>Catching every croak…</item>
+        <item>Tuning my eardrums…</item>
+        <item>Sorting out your croak…</item>
+        <item>Listening from the pond floor…</item>
+        <item>Turning sound into letters…</item>
+        <item>Catching words mid-air…</item>
+        <item>Ear to the water…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_input">
+        <item>Croaking…</item>
+        <item>Puffing up my throat…</item>
+        <item>Writing on a lily pad…</item>
+        <item>Catching words with my tongue…</item>
+        <item>Ribbiting it out…</item>
+        <item>Drawing letters with my foot…</item>
+        <item>Diving for words…</item>
+        <item>Thinking with my green head…</item>
+        <item>Piling the words up…</item>
+        <item>Writing in pond weed…</item>
+        <item>Hatching a phrase…</item>
+        <item>Hopping across the letters…</item>
+        <item>Bubbling over the text…</item>
+        <item>Calling words out of the reeds…</item>
+        <item>Gathering thought-spawn…</item>
+    </string-array>
+    <string-array name="ai_frog_verbs_edit">
+        <item>Re-croaking…</item>
+        <item>Snapping up typos like flies…</item>
+        <item>Polishing my warts…</item>
+        <item>Combing the pond weed…</item>
+        <item>Dipping the text in the pond…</item>
+        <item>Hopping from tussock to tussock…</item>
+        <item>Straining the text through duckweed…</item>
+        <item>Straightening crooked phrases…</item>
+        <item>Trading a tadpole for a frog…</item>
+        <item>Blowing away spare words…</item>
+        <item>Polishing the lily pad…</item>
+        <item>Rearranging the tussocks…</item>
+        <item>Catching commas with my tongue…</item>
+        <item>Clearing the pond of mistakes…</item>
+        <item>Painting the text green…</item>
+    </string-array>
+    <string name="kva_advanced_settings">Advanced settings</string>
+    <string name="kva_advanced_settings_summary">Show every keyboard setting. Most people never need them</string>
+    <string name="kva_choose_language">Choose language</string>
+    <string name="kva_add_language">＋ Add a language</string>
+    <string name="ai_done_button">Done</string>
+    <string name="ai_section_usage">Usage</string>
+    <string name="ai_quota_demo">Demo</string>
+    <string name="ai_quota_left">Croaks left: %1$d</string>
+    <string name="ai_quota_parts">Free today: %1$d of %2$d · earned: %3$d</string>
+    <string name="ai_quota_ad">Watch an ad: +%1$d</string>
+    <string name="ai_quota_ad_done">No ad was shown, this is a demo. +%1$d added.</string>
+    <string name="ai_quota_note">This only shows how the free version will count. There are no ads, and at zero the frog keeps working with your own key. Free croaks come back every morning.</string>
+    <string name="ai_quota_reset">Start the day again</string>
+    <string name="ai_usage_summary">Requests: %1$d · tokens: %2$d</string>
+    <string name="ai_usage_note">Counted on this phone since the last reset. See the provider for prices.</string>
+    <string name="ai_usage_reset">Reset the counter</string>
+    <string name="ai_load_models">Choose a model</string>
+    <string name="ai_role_fast">Fast</string>
+    <string name="ai_role_smart">Smart</string>
+    <string name="ai_role_cheap">Cheap</string>
+    <string name="ai_roles_title">Three models one tap away</string>
+    <string name="ai_roles_hint">Pick a model above and press “Put here”. Then switch between them on the recording screen.</string>
+    <string name="ai_role_empty">not chosen</string>
+    <string name="ai_role_pin">Put here</string>
+    <string name="ai_role_free">Free %s</string>
+    <string name="ai_quota_left_short">%1$d left</string>
+    <string name="ai_model_switch">Model %s. Tap to switch</string>
+    <string name="ai_usage_short">%1$d req. · %2$d tok.</string>
+    <string name="ai_badge_recommended">Recommended</string>
+    <string name="ai_badge_needs_key">Needs a key</string>
+    <string name="ai_badge_audio_to_provider">Audio goes to the provider</string>
+    <string name="ai_badge_free">Free</string>
+    <string name="ai_badge_no_download">No download</string>
+    <string name="ai_badge_stops_on_pauses">Stops on pauses</string>
+    <string name="ai_section_frog">Frog</string>
+    <string name="ai_frog_skin_pixel">Pixel</string>
+    <string name="ai_frog_skin_lines">Line art</string>
+    <string name="ai_auto_finish">Send after silence</string>
+    <string name="ai_auto_finish_summary">How many seconds of silence to wait</string>
+    <string name="ai_auto_finish_seconds">%d s</string>
+    <string name="ai_auto_finish_never">Button only</string>
+    <string name="ai_listening_hint_auto">Sends after %d s of silence, or press Done</string>
+    <string name="ai_error_no_transcription">This provider does not transcribe speech. In AI settings pick another provider for voice, or “Built into the phone”</string>
+    <string name="ai_voice_provider">Provider for voice</string>
+    <string name="ai_voice_provider_same">Same as for text</string>
+    <string name="ai_voice_provider_cannot">This provider does not transcribe speech. Pick another one for voice.</string>
+    <string name="ai_voice_base_url">API address for voice</string>
+    <string name="ai_voice_api_key">API key for voice</string>
+    <string name="ai_quiet_restarts">One beep instead of many</string>
+    <string name="ai_quiet_restarts_summary">The phone beeps at every pause. Only the first beep stays</string>
+    <string name="ai_tutorial_open">How to use it</string>
+    <string name="ai_tutorial_open_summary">Six short steps</string>
+    <string name="ai_start_over">Start over</string>
+    <string name="ai_start_over_summary">See the keyboard as a new user does</string>
+    <string name="ai_replay_title">Show the greeting again</string>
+    <string name="ai_replay_summary">The welcome screen and the six steps. Nothing is deleted.</string>
+    <string name="ai_reset_title">Reset the app</string>
+    <string name="ai_reset_summary">Deletes settings, the API key, learned words and downloaded models. The app closes.</string>
+    <string name="ai_reset_confirm_title">Delete everything?</string>
+    <string name="ai_reset_confirm_text">Settings, the API key, learned words and downloaded models will be gone. This cannot be undone.</string>
+    <string name="ai_reset_confirm_yes">Delete everything</string>
+    <string name="ai_tutorial_skip">Skip</string>
+    <string name="ai_tutorial_back">Back</string>
+    <string name="ai_tutorial_next">Next</string>
+    <string name="ai_tutorial_done">Got it</string>
+    <string name="ai_tutorial_1_title">Tap the frog and speak</string>
+    <string name="ai_tutorial_1_text">Empty field: the frog writes down what you say.</string>
+    <string name="ai_tutorial_2_title">Text already there? Say what to do</string>
+    <string name="ai_tutorial_2_text">“Translate”, “fix the mistakes”, “make it shorter”: the frog changes the text.</string>
+    <string name="ai_tutorial_3_title">Press Done, or just stay quiet</string>
+    <string name="ai_tutorial_3_text">Not right? Press “Say more” and correct it by voice. Undo brings the old text back.</string>
+    <string name="ai_tutorial_4_title">One tap changes the model</string>
+    <string name="ai_tutorial_4_text">The model name is at the bottom of the recording screen. Tap it to take another one.</string>
+    <string name="ai_tutorial_5_title">The globe changes the language</string>
+    <string name="ai_tutorial_5_text">It is left of the space bar. Hold the space bar to see all languages.\n\nAnd a secret: say “ribbit” or “frog” to the frog.</string>
+    <string name="ai_say_more">Say more</string>
+    <string name="ai_voice_provider_own">Own address</string>
+    <string name="ai_stt_device">On the phone</string>
+    <string name="ai_stt_device_summary">Works without internet. Text appears as you speak</string>
+    <string name="ai_stt_device_unsupported">Not for this phone: it needs a 64-bit ARM processor</string>
+    <string name="ai_badge_offline">No internet needed</string>
+    <string name="ai_badge_voice_stays">Voice stays on the phone</string>
+    <string name="ai_badge_download_size">Download %d MB</string>
+    <string name="ai_model_download">Download the model (%d MB)</string>
+    <string name="ai_model_downloading">Downloading… %d%%</string>
+    <string name="ai_model_check">Check</string>
+    <string name="ai_model_delete">Delete</string>
+    <string name="ai_model_checking">Checking…</string>
+    <string name="ai_model_check_ok">It works. Heard on the sample recording: “%s”</string>
+    <string name="ai_model_check_failed">It does not work: %s</string>
+    <string name="ai_model_bad_checksum">The file does not match the published one. It was deleted, the model is not installed</string>
+    <string name="ai_model_download_failed">Could not download. Check the internet connection and try again</string>
+    <string name="ai_error_no_speech_model">The model for recognition on the phone is not downloaded. Download it in AI settings</string>
+    <string name="ai_model_forget">Remove %s from the list</string>
+    <string name="ai_hold_needs_model">To dictate by holding, download the model: AI settings → Voice → “On the phone”</string>
+    <string name="ai_hold_failed">Dictation on the phone did not work</string>
+    <string name="ai_tutorial_hold_title">Hold the frog and speak</string>
+    <string name="ai_tutorial_hold_text">It records while you hold and finishes when you let go. Empty field: dictation. Text in the field: a request.</string>
+    <string name="ai_speech_for_languages">Models for your keyboard languages</string>
+    <string name="ai_badge_installed">Installed</string>
+    <string name="ai_badge_live">Text as you speak</string>
+    <string name="ai_speech_none_for">No on-phone model yet for: %s. For these languages use the phone\'s built-in recognition or the provider API.</string>
+    <string name="ai_section_network">Neural networks</string>
+    <string name="ai_llm_key">Your own key</string>
+    <string name="ai_llm_key_summary">On a tap of the frog: changes, translates, adds text</string>
+    <string name="ai_llm_phone">On the phone (Qwen)</string>
+    <string name="ai_llm_phone_summary">After dictation by holding: adds punctuation and capitals</string>
+    <string name="ai_llm_subscription">Subscription</string>
+    <string name="ai_llm_subscription_summary">Accurate and fast without a key of your own</string>
+    <string name="ai_badge_accurate">Accurate</string>
+    <string name="ai_badge_fast">Fast</string>
+    <string name="ai_badge_pay_provider">You pay the provider</string>
+    <string name="ai_badge_punctuation_only">Punctuation only</string>
+    <string name="ai_badge_slow_heavy">Slow</string>
+    <string name="ai_badge_soon">Coming later</string>
+    <string name="ai_llm_punctuate_hold">Add punctuation after dictation</string>
+    <string name="ai_llm_download_paused">The download stopped. Tap again to continue from the same place</string>
+    <string name="ai_llm_download_resume">Continue the download (%d%% done)</string>
+    <string name="ai_compare_open">Compare for yourself</string>
+    <string name="ai_compare_title">Compare for yourself</string>
+    <string name="ai_compare_intro">One dictated phrase, two neural networks. Words that were not said are marked red.</string>
+    <string name="ai_compare_example">Example %d</string>
+    <string name="ai_compare_example_1" translatable="false">слушай а ты не знаешь где лежат ключи от машины я их вчера оставил на столе а сегодня не могу найти</string>
+    <string name="ai_compare_example_2" translatable="false">завтра в девять утра созвон с москвой не забудь подготовить отчет за ноябрь</string>
+    <string name="ai_compare_example_3" translatable="false">привет как дела я сегодня приду попозже потому что у меня встреча с врачом в три часа</string>
+    <string name="ai_compare_run">Compare</string>
+    <string name="ai_compare_busy">Working…</string>
+    <string name="ai_compare_phone">On the phone (Qwen)</string>
+    <string name="ai_compare_key">By your key</string>
+    <string name="ai_compare_thinking">Thinking…</string>
+    <string name="ai_compare_seconds">%.1f s</string>
+    <string name="ai_compare_rejected">It changed the words. The keyboard throws such an answer away and keeps your text as it was said.</string>
+    <string name="ai_compare_no_key">No key yet. Add one above to see the second answer.</string>
+    <string name="ai_compare_close">Close</string>
+    <string name="ai_llm_no_space">Not enough free space: about %.1f GB is needed (the model and its prepared copy)</string>
+    <string name="ai_badge_disk_space">Takes %.1f GB</string>
+    <string name="ai_tutorial_demo_say_1">hi how are you</string>
+    <string name="ai_tutorial_demo_text_1">Hi, how are you?</string>
+    <string name="ai_tutorial_demo_say_2">translate to Spanish</string>
+    <string name="ai_tutorial_demo_text_2">Hola, ¿cómo estás?</string>
+    <string name="ai_tutorial_demo_say_hold">buy milk and bread</string>
+    <string name="ai_tutorial_demo_model_1">Fast</string>
+    <string name="ai_tutorial_demo_model_2">Smart</string>
+    <string name="ai_tutorial_demo_model_3">Cheap</string>
+    <string name="ai_welcome_title">Croak! I am KvaKlava</string>
+    <string name="ai_welcome_text">A keyboard that listens. Say it, and I will write, fix or translate.</string>
+    <string name="ai_welcome_start">Show me how</string>
+    <string name="kva_slogan">Open-source voice keyboard with a frog. Based on HeliBoard.</string>
+    <string name="kva_keys_input">Keys and input</string>
+    <string name="ai_network_intro">Each one has its own job. They can work together.</string>
+    <string name="ai_badge_on">Working</string>
+    <string name="ai_badge_off">Not set up</string>
+    <!-- KvaKlava: other people's work the keyboard uses (About > Libraries and models), and Android's backup -->
+    <string name="ai_privacy_backup">Android\'s own backup, if it is on, saves the keyboard\'s settings and learned words to your Google account. The key, the frog\'s settings, downloaded models and the clipboard stay on the phone.</string>
+    <string name="kva_licenses_title">Libraries and models</string>
+    <string name="kva_licenses_summary">Other people\'s open work inside the keyboard, and its licences</string>
+    <string name="kva_licenses_intro">KvaKlava is free software under the GPL-3.0 licence: you may use it, study it, change it and pass it on. It comes with no warranty.\n\nIt stands on other people\'s open work. Here is whose.</string>
+    <string name="kva_licenses_group_speech">Speech recognition on the phone</string>
+    <string name="kva_licenses_group_llm">Punctuation by a model on the phone</string>
+    <string name="kva_licenses_group_unpack">Unpacking downloaded models</string>
+    <string name="kva_licenses_group_keyboard">The keyboard itself</string>
+    <string name="kva_licenses_group_models">Models you download yourself</string>
+    <string name="kva_licenses_author_terms">the author\'s own terms</string>
+    <string name="kva_licenses_inside">These libraries carry more open libraries inside them, each under a licence of its own. The full lists are in their source code.</string>
+    <string name="kva_licenses_texts">Licence texts</string>
+    <string name="kva_licenses_texts_note">In English, the way their authors wrote them.</string>
+    <string name="kva_licenses_notices">Notices from the authors</string>
+</resources>
