@@ -650,6 +650,11 @@ public final class InputLogic {
 
     // TODO: on the long term, this method should become private, but it will be difficult.
     // Especially, how do we deal with InputMethodService.onDisplayCompletions?
+    /** KvaKlava modules: the word being typed, or null when none is */
+    public String getComposingTypedWord() {
+        return mWordComposer.isComposingWord() ? mWordComposer.getTypedWord() : null;
+    }
+
     public void setSuggestedWords(final SuggestedWords suggestedWords) {
         if (!suggestedWords.isEmpty()) {
             final SuggestedWordInfo suggestedWordInfo;
@@ -1167,6 +1172,20 @@ public final class InputLogic {
             unlearnWord(mWordComposer.getTypedWord(), inputTransaction.getSettingsValues(), DictionaryFacilitator.UnlearnEvent.BACKSPACE);
             resetEntireInputState(mConnection.getExpectedSelectionStart(),
                     mConnection.getExpectedSelectionEnd(), true /* clearSuggestionStrip */);
+        }
+        // KvaKlava modules: ":адрес" and a space or a mark becomes the personal dictionary's text for "адрес",
+        // whatever autocorrect is set to; the separator then goes as usual
+        if (mWordComposer.isComposingWord()) {
+            final String typed = mWordComposer.getTypedWord();
+            final CharSequence before = mConnection.getTextBeforeCursor(typed.length() + 2, 0);
+            final String expansion = before != null && helium314.keyboard.widgets.KvaShortcuts.INSTANCE.colonWord(before, typed)
+                    ? helium314.keyboard.widgets.KvaShortcuts.INSTANCE.expansion(typed) : null;
+            if (expansion != null) {
+                mConnection.finishComposingText();
+                mConnection.deleteTextBeforeCursor(typed.length() + 1);
+                mConnection.commitText(expansion, 1);
+                resetComposingState(true);
+            }
         }
         // isComposingWord() may have changed since we stored wasComposing
         if (mWordComposer.isComposingWord()) {

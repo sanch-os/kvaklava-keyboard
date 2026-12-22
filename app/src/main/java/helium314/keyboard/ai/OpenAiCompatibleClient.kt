@@ -21,6 +21,9 @@ import java.net.SocketTimeoutException
 interface AiBackend {
     suspend fun complete(model: String, system: String, user: String): String
     suspend fun transcribe(model: String, wav: ByteArray, language: String?): String
+    /** [complete] with a picture the model is shown beside the words; a backend that cannot show one says so */
+    suspend fun completeWithImage(model: String, system: String, user: String, image: ByteArray, type: String): String =
+        throw AiException.BadResponse("this backend sends no pictures")
 }
 
 /**
@@ -40,7 +43,19 @@ class OpenAiCompatibleClient(
     private val baseUrl = baseUrl.trim().trimEnd('/')
         .removeSuffix("/chat/completions").removeSuffix("/models").trimEnd('/')
 
-    override suspend fun complete(model: String, system: String, user: String): String {
+    override suspend fun complete(model: String, system: String, user: String): String = chat(model, system, JsonPrimitive(user))
+
+    // the shape every OpenAI-compatible service with pictures takes: the words and the picture as parts of one message
+    override suspend fun completeWithImage(model: String, system: String, user: String, image: ByteArray, type: String): String =
+        chat(model, system, buildJsonArray {
+            add(buildJsonObject { put("type", "text"); put("text", user) })
+            add(buildJsonObject {
+                put("type", "image_url")
+                put("image_url", buildJsonObject { put("url", "data:$type;base64," + java.util.Base64.getEncoder().encodeToString(image)) })
+            })
+        })
+
+    private suspend fun chat(model: String, system: String, user: kotlinx.serialization.json.JsonElement): String {
         val body = buildJsonObject {
             put("model", model)
             put("messages", buildJsonArray {

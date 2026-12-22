@@ -6,8 +6,11 @@ import android.content.SharedPreferences
 import android.os.Build
 import androidx.core.content.edit
 
-/** DEVICE: a downloaded model recognizes speech on the phone itself, nothing is sent. */
-enum class SttMode { SYSTEM, API, DEVICE }
+/**
+ * DEVICE: a downloaded model recognizes speech on the phone itself, nothing is sent.
+ * SUBSCRIPTION: the subscription's server recognizes it; see [voiceMode] for what happens when it cannot.
+ */
+enum class SttMode { SYSTEM, API, DEVICE, SUBSCRIPTION }
 
 data class AiConfig(
     val baseUrl: String,
@@ -48,6 +51,9 @@ data class AiConfig(
     )
 }
 
+/** A model the person brought themself: a key, or an address on this machine or network that needs none. */
+val AiConfig.hasOwnModel: Boolean get() = apiKey.isNotBlank() || baseUrl.startsWith("http://")
+
 const val DEFAULT_AUTO_FINISH_SECONDS = 5
 
 /** [sttModel] is empty for providers without a transcription endpoint. */
@@ -65,6 +71,9 @@ object AiPrefs {
     private const val KEY_TARGET_LANGUAGE = "target_language"
     private const val KEY_FROG_MODE = "frog_mode"
     private const val KEY_FROG_SKIN = "frog_skin"
+    private const val KEY_FROG_CHOICE = "frog_choice"
+    private const val KEY_FROG_SPOT = "frog_spot"
+    private const val KEY_SMALL_FROG = "small_frog_on_hold"
     private const val KEY_AUTO_FINISH = "auto_finish_seconds"
     private const val KEY_STT_BASE_URL = "stt_base_url"
     private const val KEY_STT_API_KEY = "stt_api_key_encrypted"
@@ -76,9 +85,6 @@ object AiPrefs {
     private const val KEY_USAGE_REQUESTS = "usage_requests"
     private const val KEY_USAGE_IN = "usage_input_tokens"
     private const val KEY_USAGE_OUT = "usage_output_tokens"
-    private const val KEY_QUOTA_DAY = "quota_day"
-    private const val KEY_QUOTA_USED = "quota_used"
-    private const val KEY_QUOTA_BONUS = "quota_bonus"
     private const val KEY_RECENT_MODELS = "recent_models"
     private const val KEY_ROLE_PREFIX = "role_model_"
     private const val KEY_ROLES_TOUCHED = "roles_touched"
@@ -122,7 +128,7 @@ object AiPrefs {
     }
 
     /** null between a reboot and the first unlock, when this storage is still locked; the keyboard itself already runs then */
-    private fun prefs(context: Context): SharedPreferences? = try {
+    internal fun prefs(context: Context): SharedPreferences? = try {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
     } catch (e: IllegalStateException) {
         null
@@ -168,6 +174,21 @@ object AiPrefs {
         prefs(context)?.edit { putBoolean(KEY_TUTORIAL_SEEN, true) }
     }
 
+    /** The frog the person picked last; null before the first pick. */
+    fun savedFrog(context: Context): Frog? =
+        prefs(context)?.getString(KEY_FROG_CHOICE, null)?.let { name -> Frog.entries.firstOrNull { it.name == name } }
+
+    /** What the frog key is now: settings, the frog or the widgets' plus. */
+    fun frogSpot(context: Context): FrogSpot = spotOf(prefs(context)?.getString(KEY_FROG_SPOT, null))
+
+    fun saveFrogSpot(context: Context, spot: FrogSpot) {
+        prefs(context)?.edit { putString(KEY_FROG_SPOT, spot.name) }
+    }
+
+    fun saveFrog(context: Context, frog: Frog) {
+        prefs(context)?.edit { putString(KEY_FROG_CHOICE, frog.name) }
+    }
+
     fun beepsMuted(context: Context): Boolean = prefs(context)?.getBoolean(KEY_BEEPS_MUTED, false) ?: false
 
     fun setBeepsMuted(context: Context, muted: Boolean) {
@@ -209,33 +230,6 @@ object AiPrefs {
             putLong(KEY_USAGE_IN, now.inputTokens + inputTokens)
             putLong(KEY_USAGE_OUT, now.outputTokens + outputTokens)
         }
-        saveQuota(context, quota(context).spend())
-        onUsageChanged?.invoke()
-    }
-
-    /** The demo allowance as it stands today; see [Quota]. */
-    fun quota(context: Context): Quota {
-        val prefs = prefs(context)
-        return Quota(prefs?.getLong(KEY_QUOTA_DAY, 0) ?: 0, prefs?.getInt(KEY_QUOTA_USED, 0) ?: 0, prefs?.getInt(KEY_QUOTA_BONUS, 0) ?: 0)
-            .on(dayNumber())
-    }
-
-    private fun saveQuota(context: Context, quota: Quota) {
-        prefs(context)?.edit {
-            putLong(KEY_QUOTA_DAY, quota.day)
-            putInt(KEY_QUOTA_USED, quota.usedToday)
-            putInt(KEY_QUOTA_BONUS, quota.bonus)
-        }
-    }
-
-    /** Stands in for a watched ad. */
-    fun rewardQuota(context: Context) {
-        saveQuota(context, quota(context).reward())
-        onUsageChanged?.invoke()
-    }
-
-    fun resetQuota(context: Context) {
-        prefs(context)?.edit { remove(KEY_QUOTA_DAY); remove(KEY_QUOTA_USED); remove(KEY_QUOTA_BONUS) }
         onUsageChanged?.invoke()
     }
 
@@ -278,6 +272,13 @@ object AiPrefs {
 
     fun setFrogSkin(context: Context, skin: FrogSkin) {
         prefs(context)?.edit { putString(KEY_FROG_SKIN, skin.name) }
+    }
+
+    /** Holding the frog shows the small glowing pill instead of the full screen; on unless switched off. */
+    fun smallFrogOnHold(context: Context): Boolean = prefs(context)?.getBoolean(KEY_SMALL_FROG, true) ?: true
+
+    fun setSmallFrogOnHold(context: Context, on: Boolean) {
+        prefs(context)?.edit { putBoolean(KEY_SMALL_FROG, on) }
     }
 
     /** The model after [current] among it and the [recent] ones, going round; null when there is no other. */

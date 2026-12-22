@@ -13,6 +13,7 @@ import java.net.SocketTimeoutException
 
 class FakeTransport(var response: HttpResponse = HttpResponse(200, "{}")) : HttpTransport {
     var failure: Exception? = null
+    var lastMethod = ""
     var lastUrl = ""
     var lastHeaders = emptyMap<String, String>()
     var lastContentType = ""
@@ -20,19 +21,25 @@ class FakeTransport(var response: HttpResponse = HttpResponse(200, "{}")) : Http
     var calls = 0
 
     override fun post(url: String, headers: Map<String, String>, contentType: String, body: ByteArray): HttpResponse {
-        record(url, headers)
+        record("POST", url, headers)
         lastContentType = contentType
         lastBody = body.toString(Charsets.ISO_8859_1)
         return response
     }
 
     override fun get(url: String, headers: Map<String, String>): HttpResponse {
-        record(url, headers)
+        record("GET", url, headers)
         return response
     }
 
-    private fun record(url: String, headers: Map<String, String>) {
+    override fun delete(url: String, headers: Map<String, String>): HttpResponse {
+        record("DELETE", url, headers)
+        return response
+    }
+
+    private fun record(method: String, url: String, headers: Map<String, String>) {
         calls++
+        lastMethod = method
         lastUrl = url
         lastHeaders = headers
         failure?.let { throw it }
@@ -69,6 +76,14 @@ class OpenAiCompatibleClientTest {
         assertTrue(transport.lastBody.contains("\"role\":\"system\""))
         assertTrue(transport.lastBody.contains("\"role\":\"user\""))
         assertFalse(transport.lastBody.contains("temperature"))
+    }
+
+    @Test fun `a picture goes with the words as an image part`() = runBlocking {
+        transport.response = answer("\"ok\"")
+        assertEquals("ok", client().completeWithImage("m", "sys", "usr", byteArrayOf(1, 2, 3), "image/jpeg"))
+        assertTrue(transport.lastBody.contains("\"type\":\"image_url\""))
+        assertTrue(transport.lastBody.contains("data:image/jpeg;base64,AQID"))
+        assertTrue(transport.lastBody.contains("\"text\":\"usr\""))
     }
 
     @Test fun `content given as parts is joined`() = runBlocking {

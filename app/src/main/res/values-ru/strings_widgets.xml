@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- KvaKlava widgets: Russian and English only for now; the frog's ten languages live in strings_ai.xml -->
+<resources>
+    <!-- KvaKlava widgets -->
+    <string name="widgets">Виджеты</string>
+    <!-- KvaKlava widgets: making widgets with the frog -->
+    <string name="widgets_made">Виджет «%1$s» готов</string>
+    <string name="widgets_plan_needed">Виджеты делают жабки Ква+ и Мой ключ. Включите подписку или добавьте свой ключ в настройках жабки</string>
+    <string name="widgets_plan_used_up">Виджеты на этот месяц закончились. Выберите подписку побольше в настройках жабки</string>
+    <string name="widgets_plan_title">Виджеты голосом</string>
+    <string name="widgets_plan_summary">Скажите жабке «сделай виджет…». Пробная версия: выбор здесь ничего не стоит</string>
+    <string name="widgets_plan_none">Без подписки</string>
+    <string name="widgets_plan_none_summary">Жабка не делает виджеты</string>
+    <string name="widgets_plan_paid">%1$d € в месяц</string>
+    <string name="widgets_plan_count">%1$d виджетов в месяц</string>
+    <string name="widgets_plan_unlimited">Виджеты без ограничений</string>
+    <string name="widgets_changed">Виджет «%1$s» изменён</string>
+    <string name="widgets_reverted">Виджет «%1$s» на шаг назад</string>
+    <string name="widgets_no_older">Более старой версии у этого виджета нет</string>
+    <string name="ai_frog_skin_icon_note">Значок приложения на экране телефона тоже сменится, когда выйдешь из настроек.</string>
+    <string name="widgets_no_pictures">Эта модель не видит картинки. Поставь другую в «Умная» и выбери картинку заново</string>
+    <string name="widgets_steps_left">Шагов назад ещё: %1$d</string>
+    <string name="widgets_left">Осталось %1$d из %2$d в этом месяце</string>
+    <string name="widgets_doubt">Проверка нашла ошибку. Нажмите «Переделать» и скажите, что не так</string>
+    <string name="widgets_answer">Ответить</string>
+    <string name="widgets_redo_listening">Скажите, что переделать в виджете</string>
+    <string name="widgets_own_copy">%1$s (мой)</string>
+    <string name="widgets_none_to_change">Откройте виджет, который нужно изменить, или назовите его, и скажите ещё раз</string>
+    <string name="widgets_page_title">Мои виджеты</string>
+    <string name="widgets_page_summary">Виджетов: %1$d. Что каждому разрешено</string>
+    <string name="widgets_builtin">Встроенный</string>
+    <string name="widgets_own">Ваш</string>
+    <string name="widgets_none_asked">Ничего не просит</string>
+    <string name="widgets_memory">Помнит записей: %1$d</string>
+    <string name="widgets_ai_usage">Запросов к нейросети сегодня: %1$d из %2$d. Всего: %3$d</string>
+    <string name="widgets_memory_clear">Очистить память</string>
+    <string name="widgets_delete">Удалить</string>
+    <string name="widgets_delete_confirm">Удалить «%1$s»?</string>
+</resources>

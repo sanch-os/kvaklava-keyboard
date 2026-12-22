@@ -4,20 +4,17 @@ about: Suggest an idea for this project
 labels: enhancement
 ---
 
-Please see the appropriate readme section for issue reporting guidelines: https://github.com/HeliBorg/HeliBoard?tab=readme-ov-file#reporting-issues
+Please see the appropriate readme section for issue reporting guidelines: https://github.com/sanch-os/kvaklava-keyboard#contributing
 tl;dr:
 * search for duplicates, also in closed issues
-* check FAQ / hidden features
 * a single issue per topic
 * ONLY add screenshots when necessary, and reduce their size
-* write it yourself
+* write it in your own words
 
 <!--
 issue template below, please remove above text before submitting (and the template too if you think it's a good idea)
 Please choose a meaningful title for your issue
 -->
-
-<!-- Please check FAQ and hidden features whether what you want is already implemented -->
 
 **Is your feature request related to a problem? Please describe.**
 

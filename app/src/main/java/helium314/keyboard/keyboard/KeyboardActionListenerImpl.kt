@@ -103,8 +103,11 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
     }
 
     override fun onCodeInput(primaryCode: Int, x: Int, y: Int, isKeyRepeat: Boolean) {
+        // KvaKlava widgets: a widget that asked to be typed into takes letters, backspace and enter
+        if (helium314.keyboard.widgets.WidgetHost.captureKey(primaryCode)) return
         when (primaryCode) {
             KeyCode.AI_PANEL -> return latinIME.toggleAiPanel() // AI-Klava
+            KeyCode.WIDGETS_MENU -> return helium314.keyboard.widgets.WidgetHost.toggleMenu() // KvaKlava widgets
             KeyCode.TOGGLE_AUTOCORRECT -> return settings.toggleAutoCorrect()
             KeyCode.TOGGLE_INCOGNITO_MODE -> {
                 settings.toggleAlwaysIncognitoMode()
@@ -153,7 +156,10 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
         metaAfterCodeInput(primaryCode)
     }
 
-    override fun onTextInput(text: String?) = latinIME.onTextInput(text)
+    override fun onTextInput(text: String?) {
+        if (helium314.keyboard.widgets.WidgetHost.captureText(text)) return // KvaKlava widgets
+        latinIME.onTextInput(text)
+    }
 
     override fun onContent(content: InputContentInfoCompat) {
         val editorInfo = latinIME.currentInputEditorInfo

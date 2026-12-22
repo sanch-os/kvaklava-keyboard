@@ -1,0 +1,57 @@
+{
+  "what": "A text request, in the shape the keyboard already uses with other servers.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "headers": {
+      "authorization": "Bearer kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "x-kva-app": "4300",
+      "x-kva-action": "3f0c9d0e-1a2b-4c3d-8e9f-001122334455",
+      "content-type": "application/json"
+    },
+    "json": {
+      "model": "kva-fast",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Ты правишь текст."
+        },
+        {
+          "role": "user",
+          "content": "Исправь ошибки: превет мир"
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-kva-left": "199",
+      "x-kva-limit": "200",
+      "x-kva-reset": "1797638400"
+    },
+    "json": {
+      "id": "kva-00000000-0000-4000-8000-000000000000",
+      "object": "chat.completion",
+      "created": 1797595200,
+      "model": "kva-fast",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Проба: Исправь ошибки: превет мир"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 15,
+        "completion_tokens": 11,
+        "total_tokens": 26
+      }
+    }
+  }
+}

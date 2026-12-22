@@ -59,6 +59,7 @@ fun AboutScreen(
 ) {
     val items = listOf(
         SettingsWithoutKey.APP,
+        KVA_AUTHOR,
         SettingsWithoutKey.VERSION,
         KVA_PRIVACY,
         SettingsWithoutKey.LICENSE,
@@ -77,6 +78,10 @@ fun AboutScreen(
         settings = items
     )
 }
+
+/** KvaKlava: who makes this keyboard; HeliBoard and the rest it stands on are named under [KVA_LICENSES] */
+const val KVA_AUTHOR = "kva_author"
+const val KVA_AUTHOR_PAGE = "https://github.com/sanch-os"
 
 /** AI-Klava: what leaves the phone and when, in the app itself and not only on a web page */
 const val KVA_PRIVACY = "kva_privacy"
@@ -122,6 +127,18 @@ fun createAboutSettings(context: Context) = listOf(
             description = it.description,
             onClick = { },
             icon = R.mipmap.ic_launcher_round
+        )
+    },
+    Setting(context, KVA_AUTHOR, R.string.kva_author, R.string.kva_author_name) {
+        val ctx = LocalContext.current
+        Preference(
+            name = it.title,
+            description = it.description,
+            onClick = {
+                // a phone with no browser has nothing to open the page with: the name is on the screen all the same
+                try { ctx.startActivity(Intent(Intent.ACTION_VIEW, KVA_AUTHOR_PAGE.toUri())) } catch (e: android.content.ActivityNotFoundException) { }
+            },
+            icon = R.drawable.ic_settings_about_github,
         )
     },
     Setting(context, SettingsWithoutKey.VERSION, R.string.version) {

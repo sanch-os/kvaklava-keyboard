@@ -59,8 +59,10 @@ import helium314.keyboard.settings.preferences.PreferenceCategory
 import kotlinx.coroutines.launch
 
 @Composable
-fun AiSettingsScreen(onClickBack: () -> Unit) {
+fun AiSettingsScreen(onClickBack: () -> Unit, onOpenSubscription: () -> Unit = {}) {
     val context = LocalContext.current
+    val kvaStore = remember { kvaStore(context) }
+    var kva by remember { mutableStateOf(kvaStore.state()) }
     val scope = rememberCoroutineScope()
     var config by remember { mutableStateOf(AiPrefs.load(context)) }
     var keyVisible by remember { mutableStateOf(false) }
@@ -74,7 +76,6 @@ fun AiSettingsScreen(onClickBack: () -> Unit) {
     var recent by remember { mutableStateOf(AiPrefs.recentModels(context)) }
     var roles by remember { mutableStateOf(AiPrefs.roles(context)) }
     var usage by remember { mutableStateOf(AiPrefs.usage(context)) }
-    var quota by remember { mutableStateOf(AiPrefs.quota(context)) }
     val speechStore = remember { SpeechModelStore(File(context.filesDir, SPEECH_MODELS_DIR)) }
     var resumes by remember { mutableStateOf(0) }
     var micGranted by remember { mutableStateOf(MicPermissionActivity.hasMicPermission(context)) }
@@ -98,9 +99,9 @@ fun AiSettingsScreen(onClickBack: () -> Unit) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
                 config = AiPrefs.load(context)
+                kva = kvaStore.state()
                 recent = AiPrefs.recentModels(context)
                 usage = AiPrefs.usage(context)
-                quota = AiPrefs.quota(context)
                 resumes++
             }
         }
@@ -124,15 +125,28 @@ fun AiSettingsScreen(onClickBack: () -> Unit) {
                 if (page == HUB) Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
                     val voice = when (config.sttMode) {
                         SttMode.API -> R.string.ai_stt_api
+                        SttMode.SUBSCRIPTION -> R.string.kva_stt
                         SttMode.SYSTEM -> R.string.ai_stt_system
                         SttMode.DEVICE -> R.string.ai_stt_device
                     }
+                    // a build without the subscription's server says so and leads nowhere; a debug one shows a preview
+                    val kvaCount = kva.takeIf { it.works }?.kva?.at(kvaNow())
+                    PageCard(R.string.ai_llm_subscription, stringResource(when {
+                        !KvaBuild.available -> R.string.ai_badge_soon
+                        kva.works -> R.string.kva_state_works
+                        kva.on -> R.string.kva_error_ended
+                        else -> R.string.kva_state_none
+                    }) + (kvaCount?.let { " · " + stringResource(R.string.kva_left_short, it.left) } ?: ""),
+                        enabled = KvaBuild.shown, onClick = onOpenSubscription)
                     PageCard(R.string.ai_section_provider, if (config.apiKey.isBlank()) stringResource(R.string.ai_badge_needs_key) else config.model) { page = 0 }
                     PageCard(R.string.ai_section_network, stringResource(R.string.ai_llm_key) + " · " + stringResource(R.string.ai_llm_phone)) { page = 1 }
                     PageCard(R.string.ai_section_voice, stringResource(voice)) { page = 2 }
                     PageCard(R.string.ai_section_frog, stringResource(frogSkin.title) + " · " + config.targetLanguage) { page = 3 }
                     PageCard(R.string.ai_section_usage, stringResource(R.string.ai_usage_short, usage.requests, usage.inputTokens + usage.outputTokens)) { page = 4 }
                     PageCard(R.string.ai_section_privacy, stringResource(R.string.ai_privacy_summary)) { page = 5 }
+                    // KvaKlava widgets: what each widget was allowed, in one place
+                    PageCard(R.string.widgets_page_title, stringResource(R.string.widgets_page_summary,
+                        remember { helium314.keyboard.widgets.KeyboardWidget.all(context).size })) { page = 6 }
                 }
 
                 if (page == 0) Appear(0) { Column {
@@ -267,7 +281,8 @@ fun AiSettingsScreen(onClickBack: () -> Unit) {
                 if (page == 1) Appear(0) { Column {
                 PreferenceCategory(stringResource(R.string.ai_section_network))
                 Column(Modifier.padding(horizontal = 16.dp)) {
-                    LocalLlmSection(resumes, if (config.apiKey.isBlank()) null else { system, user -> client().complete(config.model, system, user) }, onOpenProvider = { page = 0 })
+                    LocalLlmSection(resumes, if (config.apiKey.isBlank()) null else { system, user -> client().complete(config.model, system, user) },
+                        onOpenProvider = { page = 0 }, onOpenSubscription = onOpenSubscription.takeIf { KvaBuild.shown }, subscription = kva)
                 }
 
                 } }
@@ -275,6 +290,21 @@ fun AiSettingsScreen(onClickBack: () -> Unit) {
                 PreferenceCategory(stringResource(R.string.ai_section_voice))
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     Text(stringResource(R.string.ai_stt_mode), style = MaterialTheme.typography.bodyLarge)
+                    if (KvaBuild.available) OptionCard(
+                        stringResource(R.string.kva_stt), stringResource(R.string.kva_stt_summary),
+                        listOfNotNull(
+                            Badge(stringResource(R.string.kva_badge_needs), BadgeKind.CAUTION).takeIf { !kva.works },
+                            Badge(stringResource(R.string.kva_badge_to_server), BadgeKind.CAUTION),
+                        ),
+                        config.sttMode == SttMode.SUBSCRIPTION,
+                    ) {
+                        // without a subscription there is nothing to choose here: the card leads to where one is switched on
+                        if (!kva.works) onOpenSubscription()
+                        else if (config.sttMode != SttMode.SUBSCRIPTION) {
+                            kvaStore.voiceBefore = config.sttMode
+                            update(config.copy(sttMode = SttMode.SUBSCRIPTION))
+                        }
+                    }
                     OptionCard(
                         stringResource(R.string.ai_stt_api), stringResource(R.string.ai_stt_api_summary),
                         listOf(
@@ -401,19 +431,33 @@ fun AiSettingsScreen(onClickBack: () -> Unit) {
                 if (page == 3) Appear(0) { Column {
                 PreferenceCategory(stringResource(R.string.ai_section_frog))
                 Column(Modifier.padding(horizontal = 16.dp)) {
+                    // the same choice as a swipe up or down on the frog
+                    Text(stringResource(R.string.ai_frog_choice), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.ai_frog_choice_summary), style = MaterialTheme.typography.bodyMedium)
+                    var frog by remember { mutableStateOf(pickedFrog(context)) }
+                    frogsOn(context).forEach { one ->
+                        OptionCard(stringResource(FrogBadge.name(one)), "", emptyList(), frog == one) {
+                            frog = one
+                            AiPrefs.saveFrog(context, one)
+                        }
+                    }
+                    Text(stringResource(R.string.ai_frog_skin_icon_note), Modifier.padding(top = 12.dp, bottom = 6.dp), style = MaterialTheme.typography.bodyLarge)
                     FrogSkin.entries.forEach { look ->
                         OptionCard(stringResource(look.title), "", emptyList(), frogSkin == look, picture = look.closed) {
                             frogSkin = look
                             AiPrefs.setFrogSkin(context, look)
+                            FrogIcon.choose(context, look) // the home-screen icon follows once the settings are left
                             // the frog key is an icon of the keyboard, drawn when its theme loads
                             helium314.keyboard.keyboard.internal.KeyboardIconsSet.instance.loadIcons(context)
                             helium314.keyboard.keyboard.KeyboardSwitcher.getInstance().setThemeNeedsReload()
                         }
                     }
                 }
+                // the demo widget plans are gone: widgets come with Ква+ or an own key (WidgetPlan.mayMake)
                 Toggle(R.string.ai_frog_mode, R.string.ai_frog_mode_summary, config.frogMode) {
                     update(config.copy(frogMode = it))
                 }
+                // the small frog pill (MiniFrogCard) is merged but not yet wired into the three frogs hold: no switch until it is
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     Text(stringResource(R.string.ai_target_language), style = MaterialTheme.typography.bodyLarge)
                     DropDownField(
@@ -426,8 +470,6 @@ fun AiSettingsScreen(onClickBack: () -> Unit) {
                 } }
                 if (page == 4) Appear(0) { Column {
                 PreferenceCategory(stringResource(R.string.ai_section_usage))
-                if (Quota.DEMO) QuotaCard(quota, onAd = { AiPrefs.rewardQuota(context); quota = AiPrefs.quota(context) },
-                    onReset = { AiPrefs.resetQuota(context); quota = AiPrefs.quota(context) })
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     Text(
                         stringResource(R.string.ai_usage_summary, usage.requests, usage.inputTokens + usage.outputTokens),
@@ -444,6 +486,14 @@ fun AiSettingsScreen(onClickBack: () -> Unit) {
                 PreferenceCategory(stringResource(R.string.ai_section_privacy))
                 Text(stringResource(R.string.ai_privacy), Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium)
                 Text(stringResource(R.string.ai_privacy_backup), Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyMedium)
+                if (KvaBuild.available) {
+                    Text(stringResource(R.string.ai_llm_subscription), Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.kva_explain), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.bodyMedium)
+                }
+                } }
+                if (page == 6) Appear(0) { Column {
+                PreferenceCategory(stringResource(R.string.widgets_page_title))
+                helium314.keyboard.widgets.WidgetsSettingsPage()
                 } }
             } }
         }
@@ -454,9 +504,9 @@ private const val HUB = -1
 
 /** One line of the short list that opens a page: what it is and what is chosen there now. */
 @Composable
-private fun PageCard(title: Int, summary: String, onClick: () -> Unit) {
+private fun PageCard(title: Int, summary: String, enabled: Boolean = true, onClick: () -> Unit) {
     androidx.compose.material3.Surface(
-        onClick = onClick, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
+        onClick = onClick, enabled = enabled, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth(),
     ) {
         Row(Modifier.padding(horizontal = 18.dp, vertical = 16.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
@@ -465,7 +515,7 @@ private fun PageCard(title: Int, summary: String, onClick: () -> Unit) {
                 if (summary.isNotEmpty()) Text(summary, style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             }
-            Text("\u203A", fontSize = 26.sp, color = MaterialTheme.colorScheme.primary)
+            if (enabled) Text("\u203A", fontSize = 26.sp, color = MaterialTheme.colorScheme.primary)
         }
     }
 }

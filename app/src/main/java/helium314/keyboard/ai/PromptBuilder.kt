@@ -24,9 +24,9 @@ object PromptBuilder {
         }.trimEnd()
 
     /** [VoiceMode.INPUT]: the model tells a request to write something from plain dictation. */
-    fun compose(transcript: String): Prompt = Prompt(
+    fun compose(transcript: String, commands: String = ""): Prompt = Prompt(
         system,
-        SPOKEN_NOTE + userMessage(
+        SPOKEN_NOTE + commands + userMessage(
             "The content of <speech> was spoken by the user to be typed into a message field. " +
                     "If it asks for a text to be written (says what to write or how), write that text. " +
                     "Otherwise it is dictation: return the same words with punctuation, capitalization and " +
@@ -40,9 +40,9 @@ object PromptBuilder {
      * [VoiceMode.EDIT]: a spoken instruction applied to the text in the field. There is no separate translate
      * mode: "translate" is one more instruction, into [targetLanguage] unless the speaker names another.
      */
-    fun edit(instruction: String, text: String, targetLanguage: String): Prompt = Prompt(
+    fun edit(instruction: String, text: String, targetLanguage: String, commands: String = ""): Prompt = Prompt(
         system,
-        SPOKEN_NOTE +
+        SPOKEN_NOTE + commands +
                 "If the instruction asks to translate without naming a language, translate into $targetLanguage, keeping the tone. " +
                 "If it asks to continue or add to the text, reply with the whole text including the addition.\n" +
                 userMessage(instruction, text)

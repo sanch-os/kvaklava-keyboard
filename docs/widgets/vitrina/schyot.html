@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="kvaklava:title" content="Счёт игры">
+<meta name="kvaklava:icon" content="🏆">
+<meta name="kvaklava:place" content="full">
+<meta name="kvaklava:about" content="Табло на двоих: считай очки в игре или споре и отправь счёт в чат. Помнит счёт, пока не сбросишь.">
+<meta name="kvaklava:version" content="1">
+<meta name="kvaklava:author" content="КваКлава">
+<style>
+  :root { --bg: #1b1b1b; --key: #333; --text: #fff; --fn: #444; --accent: #2e7d32; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font: 17px sans-serif; }
+  body { display: flex; flex-direction: column; padding: 4px; gap: 4px; }
+  #sides { flex: 1; min-height: 0; display: flex; gap: 4px; }
+  .side { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .name { flex: 0 0 34px; font-size: 16px; background: var(--fn); }
+  .add { flex: 1; font-size: 56px; font-weight: bold; }
+  .a .add { background: #1565c0; color: #fff; }
+  .b .add { background: #c62828; color: #fff; }
+  .minus { flex: 0 0 34px; font-size: 18px; background: var(--fn); }
+  #bar { flex: 0 0 46px; display: flex; gap: 4px; }
+  #bar button { flex: 1; background: var(--fn); }
+  #ins { flex: 2 !important; background: var(--accent) !important; color: #fff; font-weight: bold; }
+  button { border: 0; border-radius: 9px; background: var(--key); color: var(--text); font: inherit; }
+  button:active { filter: brightness(1.3); }
+</style>
+</head>
+<body>
+<div id="sides">
+  <div class="side a"><button class="name" data-s="0"></button><button class="add" data-s="0"></button><button class="minus" data-s="0">−1</button></div>
+  <div class="side b"><button class="name" data-s="1"></button><button class="add" data-s="1"></button><button class="minus" data-s="1">−1</button></div>
+</div>
+<div id="bar"><button id="close">⌨</button><button id="reset">↺ Сброс</button><button id="ins">Отправить счёт</button></div>
+<script>
+  try {
+    var t = JSON.parse(KvaKlava.theme()), st = document.documentElement.style;
+    st.setProperty('--bg', t.background); st.setProperty('--key', t.key); st.setProperty('--text', t.keyText); st.setProperty('--fn', t.functionalKey);
+  } catch (e) {}
+  var NAMES = [['Я', 'Ты'], ['Мы', 'Они'], ['Синие', 'Красные'], ['Игрок 1', 'Игрок 2'], ['Девочки', 'Мальчики']];
+  var s = { n: 0, score: [0, 0] };
+  try { var saved = JSON.parse(KvaKlava.load('score') || 'null'); if (saved && saved.score) s = saved; } catch (e) {}
+  function keep() { KvaKlava.save('score', JSON.stringify(s)); }
+  function draw() {
+    document.querySelectorAll('.name').forEach(function (b) { b.textContent = NAMES[s.n][b.dataset.s] + ' ✎'; });
+    document.querySelectorAll('.add').forEach(function (b) { b.textContent = s.score[b.dataset.s]; });
+  }
+  document.querySelectorAll('.add').forEach(function (b) { b.onclick = function () { s.score[b.dataset.s]++; KvaKlava.vibrate(); keep(); draw(); }; });
+  document.querySelectorAll('.minus').forEach(function (b) { b.onclick = function () { s.score[b.dataset.s] = Math.max(0, s.score[b.dataset.s] - 1); keep(); draw(); }; });
+  document.querySelectorAll('.name').forEach(function (b) { b.onclick = function () { s.n = (s.n + 1) % NAMES.length; keep(); draw(); }; });
+  document.getElementById('reset').onclick = function () { s.score = [0, 0]; keep(); draw(); };
+  document.getElementById('close').onclick = function () { KvaKlava.close(); };
+  document.getElementById('ins').onclick = function () {
+    var a = s.score[0], b = s.score[1], n = NAMES[s.n];
+    var lead = a === b ? 'ничья 🤝' : 'ведут ' + (a > b ? n[0] : n[1]) + ' 🏆';
+    KvaKlava.insert('Счёт: ' + n[0] + ' ' + a + ' : ' + b + ' ' + n[1] + ' — ' + lead + ' ');
+  };
+  draw();
+</script>
+</body>
+</html>

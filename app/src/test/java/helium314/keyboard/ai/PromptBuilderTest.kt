@@ -41,6 +41,15 @@ class PromptBuilderTest {
         assertEquals(1, Regex("</instruction>").findAll(spoken).count())
     }
 
+    @Test fun `the frog's commands travel with the words, never with the rules`() {
+        val part = "<commands>\n«как пират»: Talk like a pirate.\n</commands>\n"
+        val edit = PromptBuilder.edit("как пират", "привет", "English", part)
+        assertTrue(part in edit.user)
+        assertFalse("pirate" in edit.system)
+        assertTrue(part in PromptBuilder.compose("напиши как пират привет", part).user)
+        assertFalse("<commands>" in PromptBuilder.compose("привет").user)
+    }
+
     @Test fun `cleanOutput strips echoed wrappers`() {
         assertEquals("Hello", PromptBuilder.cleanOutput("  <text>Hello</text>\n"))
         assertEquals("Hello", PromptBuilder.cleanOutput("<speech>Hello</speech>"))

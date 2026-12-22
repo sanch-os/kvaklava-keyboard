@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Заметки (пример)</string>
+    <string name="give_note">Вставить заметку</string>
+</resources>

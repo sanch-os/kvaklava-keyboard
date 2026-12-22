@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="kvaklava:title" content="Место и QR">
+<meta name="kvaklava:icon" content="📍">
+<meta name="kvaklava:place" content="strip">
+<style>
+  :root { --bg: #1b1b1b; --key: #333; --text: #fff; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { height: 100%; background: var(--bg); }
+  body { display: flex; align-items: center; gap: 6px; padding: 4px 8px; overflow-x: auto; }
+  button { flex: 0 0 auto; height: 100%; padding: 0 14px; border: 0; border-radius: 10px;
+           background: var(--key); color: var(--text); font-size: 18px; white-space: nowrap; }
+  button:active { filter: brightness(1.4); }
+  .close { background: transparent; opacity: .7; }
+</style>
+</head>
+<body>
+<!-- the place and the QR text go straight into the message: this page never sees them -->
+<button id="place">📍 Я тут</button>
+<button id="qr">🔳 QR с картинки</button>
+<button id="photo">📷 Фото</button>
+<button class="close" id="close">✕</button>
+<script>
+  try {
+    const t = JSON.parse(KvaKlava.theme());
+    const s = document.documentElement.style;
+    s.setProperty('--bg', t.background); s.setProperty('--key', t.key); s.setProperty('--text', t.keyText);
+  } catch (e) {}
+  document.getElementById('place').onclick = () => KvaKlava.pickLocation();
+  document.getElementById('qr').onclick = () => KvaKlava.scanQr();
+  document.getElementById('photo').onclick = () => KvaKlava.pickPhoto();
+  document.getElementById('close').onclick = () => KvaKlava.close();
+</script>
+</body>
+</html>

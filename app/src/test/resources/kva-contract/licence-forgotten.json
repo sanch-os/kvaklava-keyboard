@@ -1,0 +1,17 @@
+{
+  "what": "\"Delete my data\": every device of the subscription is switched off, this one included.",
+  "request": {
+    "method": "DELETE",
+    "path": "/v1/licence",
+    "headers": {
+      "authorization": "Bearer kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "x-kva-app": "4300"
+    }
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "cache-control": "no-store"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "what": "The models a text request may name.",
+  "request": {
+    "method": "GET",
+    "path": "/v1/models",
+    "headers": {
+      "authorization": "Bearer kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "x-kva-app": "4300"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    },
+    "json": {
+      "object": "list",
+      "data": [
+        {
+          "id": "kva-fast",
+          "object": "model"
+        }
+      ]
+    }
+  }
+}

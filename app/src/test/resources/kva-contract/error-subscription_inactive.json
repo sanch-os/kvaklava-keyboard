@@ -1,0 +1,39 @@
+{
+  "what": "The subscription is over.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "headers": {
+      "authorization": "Bearer kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "x-kva-app": "4300",
+      "x-kva-action": "3f0c9d0e-1a2b-4c3d-8e9f-001122334455",
+      "content-type": "application/json"
+    },
+    "json": {
+      "model": "kva-fast",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Ты правишь текст."
+        },
+        {
+          "role": "user",
+          "content": "Исправь ошибки: превет мир"
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 402,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    },
+    "json": {
+      "error": {
+        "code": "subscription_inactive",
+        "message": "The subscription is not active."
+      }
+    }
+  }
+}

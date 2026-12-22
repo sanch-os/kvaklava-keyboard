@@ -77,7 +77,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.ceil
 
 /** What the small moving picture of a step shows being pressed. */
-enum class SceneKey { FROG_TAP, FROG_HOLD, DONE, MODEL, GLOBE }
+enum class SceneKey { FROG_TAP, FROG_HOLD, SWIPE_FROGS, SWIPE_SIDE, WIDGETS, MODEL }
 
 /**
  * One screen of the tutorial. The picture plays the step by itself: a finger presses [key], [say] is spoken,
@@ -93,17 +93,21 @@ data class TutorialStep(
     @StringRes val after: Int? = null,
 )
 
-val TUTORIAL = listOf(
+/**
+ * The lessons of 0.4 (2026-12-20): the three frogs and the four swipes on the frog key. The model lesson is only
+ * for those with their own key: with Ква+ and Dictation there is no model to pick.
+ */
+fun lessonsFor(ownKey: Boolean): List<TutorialStep> = listOfNotNull(
     TutorialStep(R.string.ai_tutorial_1_title, R.string.ai_tutorial_1_text, Color(0xFF43A047), SceneKey.FROG_TAP,
         say = R.string.ai_tutorial_demo_say_1, after = R.string.ai_tutorial_demo_text_1),
     TutorialStep(R.string.ai_tutorial_2_title, R.string.ai_tutorial_2_text, Color(0xFF1E88E5), SceneKey.FROG_TAP,
         say = R.string.ai_tutorial_demo_say_2, before = R.string.ai_tutorial_demo_text_1, after = R.string.ai_tutorial_demo_text_2),
     TutorialStep(R.string.ai_tutorial_hold_title, R.string.ai_tutorial_hold_text, Color(0xFFFB8C00), SceneKey.FROG_HOLD,
         say = R.string.ai_tutorial_demo_say_hold, after = R.string.ai_tutorial_demo_say_hold),
-    TutorialStep(R.string.ai_tutorial_3_title, R.string.ai_tutorial_3_text, Color(0xFF00897B), SceneKey.DONE,
-        before = R.string.ai_tutorial_demo_text_2),
-    TutorialStep(R.string.ai_tutorial_4_title, R.string.ai_tutorial_4_text, Color(0xFF8E24AA), SceneKey.MODEL),
-    TutorialStep(R.string.ai_tutorial_5_title, R.string.ai_tutorial_5_text, Color(0xFFD81B60), SceneKey.GLOBE),
+    TutorialStep(R.string.ai_tutorial_frogs_title, R.string.ai_tutorial_frogs_text, Color(0xFF00897B), SceneKey.SWIPE_FROGS),
+    TutorialStep(R.string.ai_tutorial_side_title, R.string.ai_tutorial_side_text, Color(0xFF5E35B1), SceneKey.SWIPE_SIDE),
+    TutorialStep(R.string.ai_tutorial_widgets_title, R.string.ai_tutorial_widgets_text, Color(0xFFD81B60), SceneKey.WIDGETS),
+    if (ownKey) TutorialStep(R.string.ai_tutorial_4_title, R.string.ai_tutorial_4_text, Color(0xFF8E24AA), SceneKey.MODEL) else null,
 )
 
 /** When, within one loop of the picture (0..1), the finger is down, the user speaks and the text is written. */
@@ -115,10 +119,21 @@ private val NEVER = 2f..3f
 internal fun beatOf(key: SceneKey): Beat = when (key) {
     SceneKey.FROG_TAP -> Beat(press = 0.05f..0.12f, speak = 0.14f..0.50f, write = 0.56f..0.82f)
     SceneKey.FROG_HOLD -> Beat(press = 0.05f..0.80f, speak = 0.10f..0.78f, write = 0.14f..0.78f)
-    SceneKey.DONE -> Beat(press = 0.42f..0.52f, speak = NEVER, write = NEVER)
+    // the swipes and the model chip repeat several times a loop: their ranges are within one turn
+    SceneKey.SWIPE_FROGS -> Beat(press = 0.30f..0.62f, speak = NEVER, write = NEVER)
+    SceneKey.SWIPE_SIDE -> Beat(press = 0.30f..0.62f, speak = NEVER, write = NEVER)
+    SceneKey.WIDGETS -> Beat(press = 0.10f..0.18f, speak = NEVER, write = NEVER)
     SceneKey.MODEL -> Beat(press = 0.26f..0.33f, speak = NEVER, write = NEVER)
-    SceneKey.GLOBE -> Beat(press = 0.40f..0.50f, speak = NEVER, write = NEVER)
 }
+
+/** Where the frog key is in each of the four turns of the sideways lesson: before and after its swipe. */
+internal val SIDE_TURNS = listOf(
+    FrogSpot.FROG to FrogSpot.SETTINGS, FrogSpot.SETTINGS to FrogSpot.FROG,
+    FrogSpot.FROG to FrogSpot.WIDGETS, FrogSpot.WIDGETS to FrogSpot.FROG,
+)
+
+/** Which way the finger goes in a sideways turn: -1 left, 1 right. */
+internal fun sideWay(turn: Pair<FrogSpot, FrogSpot>): Int = if (turn.second.ordinal > turn.first.ordinal) 1 else -1
 
 /** How far [t] is through [range]: 0 before it, 1 after it. */
 internal fun progress(t: Float, range: ClosedFloatingPointRange<Float>): Float =
@@ -133,8 +148,10 @@ internal fun demoText(before: String, after: String, written: Float): String =
 fun TutorialDialog(welcome: Boolean = false, onDone: () -> Unit) {
     var started by remember { androidx.compose.runtime.mutableStateOf(!welcome) }
     var page by remember { mutableIntStateOf(0) }
-    val skin = FrogSkin.of(LocalContext.current)
-    val accent by animateColorAsState(TUTORIAL[page].accent, tween(500), label = "accent")
+    val context = LocalContext.current
+    val skin = FrogSkin.of(context)
+    val lessons = remember { lessonsFor(ownKey = Frog.OWN_KEY in frogsOn(context)) }
+    val accent by animateColorAsState(lessons[page].accent, tween(500), label = "accent")
     Dialog(onDismissRequest = onDone, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
             androidx.compose.animation.Crossfade(started, animationSpec = tween(450), label = "welcome") { go ->
@@ -157,7 +174,7 @@ fun TutorialDialog(welcome: Boolean = false, onDone: () -> Unit) {
                     },
                     label = "page",
                 ) { shown ->
-                    val step = TUTORIAL[shown]
+                    val step = lessons[shown]
                     Column(
                         Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -171,18 +188,18 @@ fun TutorialDialog(welcome: Boolean = false, onDone: () -> Unit) {
                         Text(stringResource(step.text), fontSize = 19.sp, lineHeight = 28.sp, textAlign = TextAlign.Center)
                     }
                 }
-                Dots(page, accent) { page = it }
+                Dots(lessons.size, page, accent) { page = it }
                 Spacer(Modifier.height(14.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     TextButton(onClick = { page-- }, enabled = page > 0) {
                         Text(stringResource(R.string.ai_tutorial_back), fontSize = 17.sp)
                     }
                     Button(
-                        onClick = { if (page == TUTORIAL.lastIndex) onDone() else page++ },
-                        colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color.White),
+                        onClick = { if (page == lessons.lastIndex) onDone() else page++ },
+                        colors = ButtonDefaults.buttonColors(containerColor = FROG_DARK, contentColor = Color.White),
                     ) {
                         Text(
-                            stringResource(if (page == TUTORIAL.lastIndex) R.string.ai_tutorial_done else R.string.ai_tutorial_next),
+                            stringResource(if (page == lessons.lastIndex) R.string.ai_tutorial_done else R.string.ai_tutorial_next),
                             fontSize = 18.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                         )
                     }
@@ -229,7 +246,7 @@ private fun Welcome(skin: FrogSkin, onStart: () -> Unit) {
             }
             Spacer(Modifier.height(30.dp))
             Rise(stage >= 3) {
-                Button(onClick = onStart, colors = ButtonDefaults.buttonColors(containerColor = FROG_GREEN, contentColor = Color.White)) {
+                Button(onClick = onStart, colors = ButtonDefaults.buttonColors(containerColor = FROG_DARK, contentColor = Color.White)) {
                     Text(stringResource(R.string.ai_welcome_start), fontSize = 20.sp,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
                 }
@@ -247,9 +264,9 @@ private fun Rise(visible: Boolean, content: @Composable () -> Unit) {
 
 /** Where we are: the current step is a long pill, the others are dots; a dot is also a way to jump. */
 @Composable
-private fun Dots(page: Int, accent: Color, onPick: (Int) -> Unit) {
+private fun Dots(count: Int, page: Int, accent: Color, onPick: (Int) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
-        TUTORIAL.indices.forEach { index ->
+        (0 until count).forEach { index ->
             val width by animateDpAsState(if (index == page) 28.dp else 9.dp, spring(dampingRatio = 0.6f), label = "dot")
             val color by animateColorAsState(
                 if (index == page) accent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f), label = "dotColor")
@@ -280,9 +297,10 @@ private fun Scene(step: TutorialStep, skin: FrogSkin) {
             }
             when (step.key) {
                 SceneKey.FROG_TAP, SceneKey.FROG_HOLD -> FrogRow(step.key, beat, t, accent, skin)
-                SceneKey.DONE -> DoneRow(beat, t, skin)
+                SceneKey.SWIPE_FROGS -> FrogsRow(t, accent, skin)
+                SceneKey.SWIPE_SIDE -> SideRow(t, accent, skin)
+                SceneKey.WIDGETS -> WidgetsRow(beat, t, accent)
                 SceneKey.MODEL -> ModelRow(t, accent)
-                SceneKey.GLOBE -> GlobeRow(t, accent)
             }
         }
     }
@@ -361,28 +379,6 @@ private fun FrogRow(key: SceneKey, beat: Beat, t: Float, accent: Color, skin: Fr
     }
 }
 
-/** The green button of the recording screen; pressing it turns the frog happy. */
-@Composable
-private fun DoneRow(beat: Beat, t: Float, skin: FrogSkin) {
-    val pressed = t in beat.press
-    val finished = t > beat.press.endInclusive
-    val jump by animateFloatAsState(if (finished) 1f else 0f, spring(dampingRatio = 0.35f, stiffness = Spring.StiffnessLow), label = "jump")
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-        Image(painterResource(if (finished) skin.happy else if ((t * 14).toInt() % 2 == 0) skin.open else skin.closed),
-            contentDescription = null,
-            modifier = Modifier.size(52.dp).graphicsLayer { translationY = -10.dp.toPx() * jump; rotationZ = -8f * jump })
-        Spacer(Modifier.width(18.dp))
-        Target(pressed, near = near(t, beat)) {
-            val scale by animateFloatAsState(if (pressed) 0.9f else 1f, spring(dampingRatio = 0.4f), label = "done")
-            Surface(shape = CircleShape, color = FROG_GREEN, modifier = Modifier.graphicsLayer { scaleX = scale; scaleY = scale }) {
-                Text(if (finished) "✓" else stringResource(R.string.ai_done_button),
-                    Modifier.padding(horizontal = 26.dp, vertical = 10.dp), color = Color.White, fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold)
-            }
-        }
-    }
-}
-
 /** The model chip: every tap rolls in the next name. */
 @Composable
 private fun ModelRow(t: Float, accent: Color) {
@@ -412,33 +408,133 @@ private fun ModelRow(t: Float, accent: Color) {
     }
 }
 
-/** The bottom row of the keyboard: a tap on the globe changes the language written on the space bar. */
+/** The strip as it is now: an empty plate with the frog key alone at its end. [key] is what stands there. */
 @Composable
-private fun GlobeRow(t: Float, accent: Color) {
-    val half = t * 2 % 1f
-    val beat = beatOf(SceneKey.GLOBE)
-    val index = ((t * 2).toInt() + if (half > beat.press.endInclusive) 1 else 0) % LANGUAGES.size
+private fun LoneKeyStrip(key: @Composable () -> Unit) {
+    Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface.copy(alpha = 0.75f),
+        modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(30.dp, 34.dp).clip(RoundedCornerShape(8.dp))
+                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)))
+            Spacer(Modifier.weight(1f))
+            Box(Modifier.size(58.dp), contentAlignment = Alignment.Center) { key() }
+        }
+    }
+}
+
+/** The frog's face with the round sign of [frog] in its corner, as on the strip. */
+@Composable
+private fun BadgedFrog(frog: Frog, skin: FrogSkin) {
+    Box(Modifier.size(48.dp)) {
+        Image(painterResource(skin.closed), contentDescription = null, modifier = Modifier.size(44.dp))
+        Box(Modifier.align(Alignment.BottomEnd).size(22.dp).clip(CircleShape).background(Color(FrogBadge.colorOf(frog)))
+            .border(1.5.dp, Color.White, CircleShape), contentAlignment = Alignment.Center) {
+            Image(painterResource(FrogBadge.iconOf(frog)), contentDescription = null, modifier = Modifier.size(13.dp),
+                colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(Color.White))
+        }
+    }
+}
+
+/** Up and down: three swipes a loop, and the sign in the frog's corner goes through the three frogs. */
+@Composable
+private fun FrogsRow(t: Float, accent: Color, skin: FrogSkin) {
+    val frogs = Frog.entries
+    val third = t * 3 % 1f
+    val beat = beatOf(SceneKey.SWIPE_FROGS)
+    val index = ((t * 3).toInt() + if (third > beat.press.endInclusive) 1 else 0) % frogs.size
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Target(pressed = half in beat.press, near = near(half, beat)) {
-                Surface(shape = RoundedCornerShape(12.dp), color = accent, modifier = Modifier.size(52.dp)) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Image(painterResource(R.drawable.sym_keyboard_language_switch_lxx), contentDescription = null, modifier = Modifier.size(28.dp),
-                            colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(Color.White))
-                    }
+        LoneKeyStrip {
+            AnimatedContent(index, transitionSpec = {
+                (slideInVertically { it / 2 } + fadeIn()) togetherWith (slideOutVertically { -it / 2 } + fadeOut())
+            }, label = "frog") { BadgedFrog(frogs[it], skin) }
+            Swipe(progress(third, beat.press), near = near(third, beat), dx = 0f, dy = -1f)
+        }
+        Spacer(Modifier.height(10.dp))
+        NamePill(stringResource(FrogBadge.name(frogs[index])), accent)
+    }
+}
+
+/** Sideways: left the key becomes the gear, back is the frog, right the plus, back the frog again. */
+@Composable
+private fun SideRow(t: Float, accent: Color, skin: FrogSkin) {
+    val quarter = t * 4 % 1f
+    val beat = beatOf(SceneKey.SWIPE_SIDE)
+    val turn = SIDE_TURNS[(t * 4).toInt() % SIDE_TURNS.size]
+    val spot = if (quarter > beat.press.endInclusive) turn.second else turn.first
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        LoneKeyStrip {
+            AnimatedContent(spot, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) }, label = "spot") {
+                when (it) {
+                    FrogSpot.FROG -> Image(painterResource(skin.closed), contentDescription = null, modifier = Modifier.size(44.dp))
+                    FrogSpot.SETTINGS -> SpotIcon(R.drawable.sym_keyboard_settings_rounded)
+                    FrogSpot.WIDGETS -> SpotIcon(R.drawable.ic_plus)
                 }
             }
-            Spacer(Modifier.width(10.dp))
-            Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp,
-                modifier = Modifier.height(52.dp).width(180.dp)) {
-                Box(contentAlignment = Alignment.Center) {
-                    AnimatedContent(index, transitionSpec = {
-                        (slideInHorizontally { it / 2 } + fadeIn()) togetherWith (slideOutHorizontally { -it / 2 } + fadeOut())
-                    }, label = "language") { Text(LANGUAGES[it], fontSize = 18.sp) }
+            Swipe(progress(quarter, beat.press), near = near(quarter, beat), dx = sideWay(turn).toFloat(), dy = 0f)
+        }
+        Spacer(Modifier.height(10.dp))
+        NamePill(when (spot) {
+            FrogSpot.SETTINGS -> stringResource(R.string.settings)
+            FrogSpot.WIDGETS -> stringResource(R.string.widgets)
+            FrogSpot.FROG -> stringResource(R.string.ai_tutorial_frog_name)
+        }, accent)
+    }
+}
+
+@Composable
+private fun SpotIcon(icon: Int) = Image(painterResource(icon), contentDescription = null, modifier = Modifier.size(36.dp),
+    colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(MaterialTheme.colorScheme.onSurface))
+
+/** The plus is tapped, and the row of widgets slides in under the strip. */
+@Composable
+private fun WidgetsRow(beat: Beat, t: Float, accent: Color) {
+    val open = t > beat.press.endInclusive && t < 0.92f
+    // two fit side by side in every language; the words under the picture name the others
+    val names = listOf(R.string.ai_tutorial_demo_widget_1, R.string.ai_tutorial_demo_widget_2)
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        LoneKeyStrip {
+            Target(pressed = t in beat.press, near = near(t, beat)) {
+                val scale by animateFloatAsState(if (t in beat.press) 0.86f else 1f, spring(dampingRatio = 0.4f), label = "plus")
+                Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }) { SpotIcon(R.drawable.ic_plus) }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            names.forEachIndexed { i, name ->
+                // one after another, as the real menu fills
+                val shown by animateFloatAsState(if (open) 1f else 0f, tween(300, delayMillis = if (open) i * 120 else 0), label = "chip")
+                Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp,
+                    border = androidx.compose.foundation.BorderStroke(1.5.dp, accent),
+                    modifier = Modifier.graphicsLayer { alpha = shown; translationY = (1f - shown) * 18.dp.toPx() }) {
+                    Text(stringResource(name), Modifier.padding(horizontal = 12.dp, vertical = 8.dp), fontSize = 16.sp, maxLines = 1)
                 }
             }
         }
     }
+}
+
+/** The name of what the key is now, as the short note the keyboard shows after a swipe. */
+@Composable
+private fun NamePill(name: String, accent: Color) {
+    AnimatedContent(name, transitionSpec = { fadeIn(tween(250)) togetherWith fadeOut(tween(150)) }, label = "name") {
+        Surface(shape = CircleShape, color = accent) {
+            Text(it, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), color = Color.White, fontSize = 17.sp,
+                fontWeight = FontWeight.SemiBold, maxLines = 1)
+        }
+    }
+}
+
+/** A finger sliding over the key: it lands, moves [dx], [dy] (in key widths) while [share] goes 0..1, and lifts. */
+@Composable
+private fun Swipe(share: Float, near: Boolean, dx: Float, dy: Float) {
+    val alpha by animateFloatAsState(if (near) 1f else 0f, tween(200), label = "swipeAlpha")
+    val ink = MaterialTheme.colorScheme.onSurface
+    Box(Modifier.offset(x = 10.dp, y = 12.dp).size(36.dp).graphicsLayer {
+        this.alpha = alpha
+        // starts a little to the other side, so the path crosses the key
+        translationX = (share - 0.3f) * dx * 52.dp.toPx()
+        translationY = (share - 0.3f) * dy * 40.dp.toPx()
+    }.background(ink.copy(alpha = 0.22f), CircleShape).border(2.dp, ink.copy(alpha = 0.65f), CircleShape))
 }
 
 /** The finger is shown a moment before it lands and a moment after it lifts. */
@@ -479,8 +575,5 @@ private fun HoldArc(accent: Color, share: Float) = Canvas(Modifier.size(58.dp)) 
 private const val LOOP_MS = 5600
 private val DEMO_MODEL_IDS = listOf("quick-mini", "smart-pro", "light-lite") // made up: real names go out of date
 private val FROG_GREEN = Color(0xFF43A047)
-// names of languages are written in the language itself: the reader's own one, and one more to switch to
-private val LANGUAGES: List<String> = java.util.Locale.getDefault().let { locale ->
-    val own = locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
-    if (locale.language == "en" || own.isEmpty()) listOf("English", "Español") else listOf(own, "English")
-}
+/** buttons with white words: the frog's own green gives them only 3.3:1, this one 5.1:1 (R.color.ai_frog_dark) */
+private val FROG_DARK = Color(0xFF2E7D32)

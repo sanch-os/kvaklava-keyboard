@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- KvaKlava widgets: Russian and English only for now; the frog's ten languages live in strings_ai.xml -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- KvaKlava widgets -->
+    <string name="widgets" tools:keep="@string/widgets">Widgets</string>
+    <!-- KvaKlava widgets: making widgets with the frog -->
+    <string name="widgets_made">Widget “%1$s” is ready</string>
+    <string name="widgets_plan_needed">Widgets are made by the Kva+ and My key frogs. Switch on the subscription or add your own key in the frog settings</string>
+    <string name="widgets_plan_used_up">This month’s widgets are used up. Choose a bigger subscription in the frog settings</string>
+    <string name="widgets_plan_title">Make widgets by voice</string>
+    <string name="widgets_plan_summary">Say “make a widget…” to the frog. Test build: choosing here costs nothing</string>
+    <string name="widgets_plan_none">No subscription</string>
+    <string name="widgets_plan_none_summary">The frog does not make widgets</string>
+    <string name="widgets_plan_paid">%1$d € a month</string>
+    <string name="widgets_plan_count">%1$d widgets a month</string>
+    <string name="widgets_plan_unlimited">Widgets without a limit</string>
+    <string name="widgets_changed">Widget “%1$s” is changed</string>
+    <string name="widgets_reverted">Widget “%1$s” is one step back</string>
+    <string name="widgets_no_older">This widget has no older version</string>
+    <string name="ai_frog_skin_icon_note">The app icon on the home screen changes too, once you leave the settings.</string>
+    <string name="widgets_no_pictures">This model cannot see pictures. Pick another one for “Smart” and choose the picture again</string>
+    <string name="widgets_steps_left">Steps back left: %1$d</string>
+    <string name="widgets_left">%1$d of %2$d left this month</string>
+    <string name="widgets_doubt">The check found a problem. Tap “Переделать” and say what is wrong</string>
+    <string name="widgets_answer">Answer</string>
+    <string name="widgets_redo_listening">Say what to change in the widget</string>
+    <string name="widgets_own_copy">%1$s (mine)</string>
+    <string name="widgets_none_to_change">Open the widget to change, or say its name, and ask again</string>
+    <string name="widgets_page_title">My widgets</string>
+    <string name="widgets_page_summary">Widgets: %1$d. What each one is allowed</string>
+    <string name="widgets_builtin">Built in</string>
+    <string name="widgets_own">Yours</string>
+    <string name="widgets_none_asked">Asks for nothing</string>
+    <string name="widgets_memory">Remembers entries: %1$d</string>
+    <string name="widgets_ai_usage">Requests to the model today: %1$d of %2$d. In all: %3$d</string>
+    <string name="widgets_memory_clear">Clear memory</string>
+    <string name="widgets_delete">Delete</string>
+    <string name="widgets_delete_confirm">Delete “%1$s”?</string>
+</resources>

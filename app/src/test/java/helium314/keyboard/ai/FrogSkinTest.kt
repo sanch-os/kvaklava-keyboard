@@ -2,6 +2,7 @@
 package helium314.keyboard.ai
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
 class FrogSkinTest {
@@ -12,5 +13,9 @@ class FrogSkinTest {
     @Test fun `nothing stored or a look that no longer exists gives the line frog`() {
         assertEquals(FrogSkin.LINES, FrogSkin.byName(null))
         assertEquals(FrogSkin.LINES, FrogSkin.byName("WATERCOLOUR"))
+    }
+
+    @Test fun `every look can blink`() {
+        for (skin in FrogSkin.entries) assertNotEquals(skin.name, skin.closed, skin.blink)
     }
 }

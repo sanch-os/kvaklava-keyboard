@@ -1,0 +1,30 @@
+{
+  "what": "What the keyboard asks first: the oldest version the server talks to, the numbers, the addresses.",
+  "request": {
+    "method": "GET",
+    "path": "/v1/config",
+    "headers": {
+      "x-kva-app": "4300"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "public, max-age=300"
+    },
+    "json": {
+      "min_app": 0,
+      "kva": {
+        "limit": 200,
+        "low": 20
+      },
+      "urls": {
+        "site": "",
+        "manage": "",
+        "privacy": "",
+        "terms": ""
+      }
+    }
+  }
+}

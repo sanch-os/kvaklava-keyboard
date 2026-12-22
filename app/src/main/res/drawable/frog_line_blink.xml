@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- One blink of the line frog: its own round eyes flatten into lines and open again; nothing new is drawn.
+     The arcs keep their stroke as they flatten, which scaling the eyes would not.
+     90 and 120 ms are Motion.Frog.BLINK_CLOSE and BLINK_OPEN. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:drawable="@drawable/frog_line_closed">
+    <target android:name="eyes">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:propertyName="pathData"
+                    android:valueType="pathType"
+                    android:valueFrom="M11.3,30 a12.7,12.7 0 1,0 25.4,0 a12.7,12.7 0 1,0 -25.4,0 M63.3,30 a12.7,12.7 0 1,0 25.4,0 a12.7,12.7 0 1,0 -25.4,0"
+                    android:valueTo="M11.3,30 a12.7,0.6 0 1,0 25.4,0 a12.7,0.6 0 1,0 -25.4,0 M63.3,30 a12.7,0.6 0 1,0 25.4,0 a12.7,0.6 0 1,0 -25.4,0"
+                    android:duration="90"
+                    android:interpolator="@android:interpolator/accelerate_quad" />
+                <objectAnimator
+                    android:propertyName="pathData"
+                    android:valueType="pathType"
+                    android:valueFrom="M11.3,30 a12.7,0.6 0 1,0 25.4,0 a12.7,0.6 0 1,0 -25.4,0 M63.3,30 a12.7,0.6 0 1,0 25.4,0 a12.7,0.6 0 1,0 -25.4,0"
+                    android:valueTo="M11.3,30 a12.7,12.7 0 1,0 25.4,0 a12.7,12.7 0 1,0 -25.4,0 M63.3,30 a12.7,12.7 0 1,0 25.4,0 a12.7,12.7 0 1,0 -25.4,0"
+                    android:duration="120"
+                    android:interpolator="@android:interpolator/decelerate_quad" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

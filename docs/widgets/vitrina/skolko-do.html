@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="kvaklava:title" content="Сколько осталось">
+<meta name="kvaklava:icon" content="⏳">
+<meta name="kvaklava:place" content="full">
+<meta name="kvaklava:about" content="Сколько дней до Нового года, лета, выходных или твоего дня рождения — и вставить это в чат.">
+<meta name="kvaklava:version" content="1">
+<meta name="kvaklava:author" content="КваКлава">
+<style>
+  :root { --bg: #1b1b1b; --key: #333; --text: #fff; --fn: #444; --accent: #2e7d32; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font: 17px sans-serif; }
+  body { display: flex; padding: 4px; gap: 6px; }
+  #left { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  #shown { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+           border-radius: 10px; background: var(--key); padding: 4px; }
+  #big { font-size: 44px; font-weight: bold; }
+  #what { font-size: 15px; opacity: .8; }
+  #bday { flex: 0 0 22%; display: none; gap: 4px; }
+  #bday button { flex: 1; font-size: 15px; background: var(--fn); }
+  #ins { flex: 0 0 24%; background: var(--accent); color: #fff; font-weight: bold; font-size: 19px; }
+  #keys { flex: 1.3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 4px; }
+  #keys button { font-size: 16px; background: var(--fn); }
+  #keys button.on { outline: 3px solid var(--accent); outline-offset: -3px; }
+  button { border: 0; border-radius: 9px; background: var(--key); color: var(--text); font: inherit; }
+  button:active { filter: brightness(1.4); }
+</style>
+</head>
+<body>
+<div id="left">
+  <div id="shown"><div id="big">…</div><div id="what"></div></div>
+  <div id="bday"><button id="dm">день −</button><button id="dp">день +</button><button id="mm">мес −</button><button id="mp">мес +</button></div>
+  <button id="ins">Вставить</button>
+</div>
+<div id="keys"></div>
+<script>
+  try {
+    var t = JSON.parse(KvaKlava.theme()), st = document.documentElement.style;
+    st.setProperty('--bg', t.background); st.setProperty('--key', t.key); st.setProperty('--text', t.keyText); st.setProperty('--fn', t.functionalKey);
+  } catch (e) {}
+  function $(id) { return document.getElementById(id); }
+  var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  var bday = { d: 1, m: 0 };
+  try { var saved = JSON.parse(KvaKlava.load('bday') || 'null'); if (saved && saved.d) bday = saved; } catch (e) {}
+  function next(month, day) { // the next such date, today counting as today
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d = new Date(now.getFullYear(), month, day);
+    if (d < today) d = new Date(now.getFullYear() + 1, month, day);
+    return d;
+  }
+  var EVENTS = [
+    { name: '🎄 Новый год', to: 'Нового года', emoji: '🎄', when: function () { return next(0, 1); } },
+    { name: '☀️ Лето', to: 'лета', emoji: '☀️', when: function () { return next(5, 1); } },
+    { name: '🎒 1 сентября', to: '1 сентября', emoji: '🎒', when: function () { return next(8, 1); } },
+    { name: '🎃 Хэллоуин', to: 'Хэллоуина', emoji: '🎃', when: function () { return next(9, 31); } },
+    { name: '🎉 Выходные', to: 'выходных', emoji: '🎉', when: function () {
+        var now = new Date(), d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        while (d.getDay() !== 6) d.setDate(d.getDate() + 1);
+        return d; } },
+    { name: '🎂 Мой ДР', to: 'моего дня рождения', emoji: '🎂', bday: true, when: function () { return next(bday.m, bday.d); } }
+  ];
+  var pick = 0, line = '';
+  function days(n) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'день' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'дня' : 'дней'; }
+  function draw() {
+    var e = EVENTS[pick], when = e.when(), now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var left = Math.round((when - today) / 86400000);
+    if (left === 0) { $('big').textContent = e.emoji; line = 'Сегодня! ' + e.emoji; }
+    else { $('big').textContent = left; line = 'До ' + e.to + ' ' + (left === 1 ? 'остался' : 'осталось') + ' ' + left + ' ' + days(left) + ' ' + e.emoji; }
+    $('what').textContent = left === 0 ? 'Сегодня!' : days(left) + ' до ' + e.to + (e.bday ? ' (' + bday.d + ' ' + MONTHS[bday.m] + ')' : '');
+    $('bday').style.display = e.bday ? 'flex' : 'none';
+    Array.from(document.querySelectorAll('#keys button')).forEach(function (b, i) { b.className = i === pick ? 'on' : ''; });
+  }
+  EVENTS.forEach(function (e, i) {
+    var b = document.createElement('button'); b.textContent = e.name;
+    b.onclick = function () { pick = i; draw(); };
+    $('keys').appendChild(b);
+  });
+  var close = document.createElement('button'); close.textContent = '⌨ Закрыть'; close.onclick = function () { KvaKlava.close(); };
+  $('keys').appendChild(close);
+  function moveBday(dd, dm) {
+    bday.m = (bday.m + dm + 12) % 12;
+    var max = new Date(2024, bday.m + 1, 0).getDate();
+    bday.d = ((bday.d - 1 + dd + max) % max) + 1;
+    if (bday.d > max) bday.d = max;
+    KvaKlava.save('bday', JSON.stringify(bday)); draw();
+  }
+  $('dm').onclick = function () { moveBday(-1, 0); };
+  $('dp').onclick = function () { moveBday(1, 0); };
+  $('mm').onclick = function () { moveBday(0, -1); };
+  $('mp').onclick = function () { moveBday(0, 1); };
+  $('ins').onclick = function () { KvaKlava.insert(line + ' '); };
+  draw();
+</script>
+</body>
+</html>

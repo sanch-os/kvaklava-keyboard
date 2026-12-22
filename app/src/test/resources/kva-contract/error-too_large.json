@@ -1,0 +1,31 @@
+{
+  "what": "The piece of the recording is larger than four megabytes.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/audio/transcriptions",
+    "headers": {
+      "authorization": "Bearer kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "x-kva-app": "4300",
+      "x-kva-action": "3f0c9d0e-1a2b-4c3d-8e9f-001122334455"
+    },
+    "form": {
+      "model": "kva-voice",
+      "response_format": "json",
+      "language": "ru"
+    },
+    "wav_seconds": 140
+  },
+  "response": {
+    "status": 413,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    },
+    "json": {
+      "error": {
+        "code": "too_large",
+        "message": "The request is larger than the server takes."
+      }
+    }
+  }
+}

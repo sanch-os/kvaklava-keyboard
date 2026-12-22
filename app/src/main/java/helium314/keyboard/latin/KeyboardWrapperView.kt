@@ -131,6 +131,7 @@ class KeyboardWrapperView @JvmOverloads constructor(
 
     @SuppressLint("RtlHardcoded")
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        if (layoutWithSideWidget(right - left, bottom - top)) return // KvaKlava widgets
         if (!oneHandedModeEnabled) {
             super.onLayout(changed, left, top, right, bottom)
             return
@@ -165,5 +166,21 @@ class KeyboardWrapperView @JvmOverloads constructor(
         stopOneHandedModeBtn.setLayout((keyboardView.measuredHeight * 0.2f).toInt())
         switchOneHandedModeBtn.setLayout((keyboardView.measuredHeight * 0.5f).toInt())
         resizeOneHandedModeBtn.setLayout((keyboardView.measuredHeight * 0.8f).toInt())
+    }
+
+    /** KvaKlava widgets: an open side widget takes the left part, the narrowed keys the rest. */
+    private fun layoutWithSideWidget(width: Int, height: Int): Boolean {
+        val side = findViewById<View>(R.id.widget_side_view) ?: return false
+        if (side.visibility == GONE) return false
+        val keyboardView = KeyboardSwitcher.getInstance().visibleKeyboardView
+        val sideWidth = if (helium314.keyboard.widgets.WidgetHost.coversKeys) keyboardView.measuredWidth
+            else helium314.keyboard.widgets.WidgetHost.sideWidth
+        if (sideWidth == 0) return false
+        side.layout(0, 0, sideWidth, keyboardView.measuredHeight - keyboardView.paddingBottom)
+        if (helium314.keyboard.widgets.WidgetHost.coversKeys) keyboardView.layout(0, 0, keyboardView.measuredWidth, keyboardView.measuredHeight)
+        else keyboardView.layout(sideWidth, 0, sideWidth + keyboardView.measuredWidth, keyboardView.measuredHeight)
+        findViewById<View>(R.id.ai_panel_view)?.takeIf { it.visibility != GONE }?.layout(0, 0, width, height)
+        for (button in listOf(stopOneHandedModeBtn, switchOneHandedModeBtn, resizeOneHandedModeBtn)) button.layout(0, 0, 0, 0)
+        return true
     }
 }

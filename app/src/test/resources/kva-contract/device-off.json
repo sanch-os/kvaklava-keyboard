@@ -1,0 +1,17 @@
+{
+  "what": "A device switches itself off.",
+  "request": {
+    "method": "DELETE",
+    "path": "/v1/devices/current",
+    "headers": {
+      "authorization": "Bearer kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "x-kva-app": "4300"
+    }
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "cache-control": "no-store"
+    }
+  }
+}

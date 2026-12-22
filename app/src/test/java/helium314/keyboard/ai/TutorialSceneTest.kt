@@ -41,4 +41,20 @@ class TutorialSceneTest {
         val beat = beatOf(SceneKey.FROG_TAP)
         assertTrue(beat.press.endInclusive < beat.speak.start && beat.speak.endInclusive < beat.write.start)
     }
+
+    @Test fun lessonsTeachTheFourSwipesAndTheWidgets() {
+        val keys = lessonsFor(ownKey = false).map { it.key }
+        assertTrue(SceneKey.SWIPE_FROGS in keys && SceneKey.SWIPE_SIDE in keys && SceneKey.WIDGETS in keys)
+    }
+
+    @Test fun theModelLessonIsOnlyForAnOwnKey() {
+        assertTrue(SceneKey.MODEL !in lessonsFor(ownKey = false).map { it.key })
+        assertEquals(SceneKey.MODEL, lessonsFor(ownKey = true).last().key)
+    }
+
+    @Test fun sidewaysGoesToTheGearAndThePlusAndAlwaysBackToTheFrog() {
+        assertEquals(listOf(-1, 1, 1, -1), SIDE_TURNS.map { sideWay(it) })
+        SIDE_TURNS.zipWithNext().forEach { (a, b) -> assertEquals(a.second, b.first) }
+        assertEquals(SIDE_TURNS.last().second, SIDE_TURNS.first().first)
+    }
 }

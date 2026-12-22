@@ -1,0 +1,17 @@
+{
+  "what": "A device switches all the others of its subscription off.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/devices/revoke-others",
+    "headers": {
+      "authorization": "Bearer kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "x-kva-app": "4300"
+    }
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "cache-control": "no-store"
+    }
+  }
+}

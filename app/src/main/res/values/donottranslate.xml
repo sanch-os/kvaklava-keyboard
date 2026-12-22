@@ -71,6 +71,8 @@
     <string name="subtype_hebrew_1452_2" translatable="false">%s (1452-2)</string>
 
     <string name="english_ime_name" translatable="false">KvaKlava</string>
+    <!-- KvaKlava: the author's name, as on GitHub -->
+    <string name="kva_author_name" translatable="false">sanch-os</string>
     <!-- App slogan-->
     <string name="app_slogan" translatable="false">Open-source voice keyboard with a frog. Based on HeliBoard.</string>
 

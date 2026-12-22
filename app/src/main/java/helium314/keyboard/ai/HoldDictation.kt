@@ -69,11 +69,11 @@ class LiveDictation(private val ops: EditorOps) {
 enum class HoldAction { DICTATE, REQUEST }
 
 /**
- * An empty field is filled by dictation on the phone. Text in the field makes the spoken words a request
- * about that text (change, add, translate), as with a tap; without a way to send a request it stays dictation.
+ * Holding the dictation frog writes down what is heard, on the phone. The other frogs ask whoever they are about
+ * what is said: dictation, a request, or a change of the text in the field. A password field never sends anything.
  */
-fun holdAction(fieldHasText: Boolean, canRequest: Boolean): HoldAction =
-    if (fieldHasText && canRequest) HoldAction.REQUEST else HoldAction.DICTATE
+fun holdAction(frog: Frog, password: Boolean): HoldAction =
+    if (password || frog == Frog.DICTATION) HoldAction.DICTATE else HoldAction.REQUEST
 
 /**
  * Holding the frog key over an empty field: plain dictation by the model on the phone. No request to a neural
@@ -82,29 +82,10 @@ fun holdAction(fieldHasText: Boolean, canRequest: Boolean): HoldAction =
 object HoldDictation {
     private var speech: SpeechToText? = null
 
-    /** Decides for the field as it is now; a password field never gets a request. */
-    fun action(ime: LatinIME): HoldAction {
-        if (Settings.getValues().mInputAttributes.mIsPasswordField || !AiPrefs.isSupported()) return HoldAction.DICTATE
-        // no speech model on the phone: the recording screen listens with whatever way is set up, so
-        // holding the frog does something on a fresh install instead of asking for a download
-        val store = SpeechModelStore(File(ime.filesDir, SPEECH_MODELS_DIR))
-        val language = RichInputMethodManager.getInstance().currentSubtypeLocale.language
-        if (!DeviceRecognizer.isSupported || SpeechModels.forLanguage(language, store::isInstalled) == null) return HoldAction.REQUEST
-        val config = AiPrefs.load(ime)
-        val canRequest = config.apiKey.isNotBlank() || config.baseUrl.startsWith("http://")
-        if (!canRequest) return HoldAction.DICTATE
-        ime.commitTypedForAi()
-        val connection = ime.currentInputConnection ?: return HoldAction.DICTATE
-        val hasText = try {
-            EditorTextBridge(InputConnectionEditorOps(connection)).readTarget()
-            true
-        } catch (e: AiException.NothingToEdit) {
-            false
-        } catch (e: AiException) {
-            true // too long to change: the request screen says so, instead of quietly adding words
-        }
-        return holdAction(hasText, canRequest)
-    }
+    /** Decides for the frog picked now; a password field never gets a request. */
+    fun action(ime: LatinIME): HoldAction =
+        if (!AiPrefs.isSupported()) HoldAction.DICTATE
+        else holdAction(pickedFrog(ime), Settings.getValues().mInputAttributes.mIsPasswordField)
 
     val isRunning: Boolean get() = speech != null
 
@@ -117,6 +98,8 @@ object HoldDictation {
             return false
         }
         if (switcher.isShowingAiPanel) return false
+        if (helium314.keyboard.widgets.WidgetHost.isListening) return false // a widget has the microphone
+        helium314.keyboard.widgets.WidgetHost.stopSpeaking() // dictation must not hear a widget reading aloud
         if (Settings.getValues().mInputAttributes.mIsPasswordField) return say(R.string.ai_password_field)
         val store = SpeechModelStore(File(ime.filesDir, SPEECH_MODELS_DIR))
         val language = RichInputMethodManager.getInstance().currentSubtypeLocale.language

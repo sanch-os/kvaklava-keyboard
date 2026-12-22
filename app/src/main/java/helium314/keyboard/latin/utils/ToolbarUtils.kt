@@ -96,6 +96,7 @@ fun getCodeForToolbarKey(key: ToolbarKey) = Settings.getInstance().getCustomTool
     FLOATING -> KeyCode.TOGGLE_FLOATING_WINDOW
     BACKGROUND_GATHERING -> KeyCode.BACKGROUND_GATHERING
     AI -> KeyCode.AI_PANEL // AI-Klava
+    WIDGETS -> KeyCode.WIDGETS_MENU // KvaKlava widgets
 }
 
 fun getCodeForToolbarKeyLongClick(key: ToolbarKey) = Settings.getInstance().getCustomToolbarLongpressCode(key) ?: when (key) {
@@ -123,7 +124,8 @@ enum class ToolbarKey {
     VOICE, CLIPBOARD, NUMPAD, DPAD, UNDO, REDO, SETTINGS, SELECT_ALL, SELECT_WORD, COPY, CUT, PASTE, ONE_HANDED, FLOATING, SPLIT,
     INCOGNITO, AUTOCORRECT, CLEAR_CLIPBOARD, CLOSE_HISTORY, EMOJI, LEFT, RIGHT, UP, DOWN, WORD_LEFT, WORD_RIGHT,
     PAGE_UP, PAGE_DOWN, FULL_LEFT, FULL_RIGHT, PAGE_START, PAGE_END, BACKGROUND_GATHERING,
-    AI // AI-Klava
+    AI, // AI-Klava
+    WIDGETS, // KvaKlava widgets: the "+" key
 }
 
 enum class ToolbarMode {
@@ -139,10 +141,30 @@ val defaultToolbarPref by lazy {
             others.joinToString(Separators.ENTRY) { it.name + Separators.KV + false }
 }
 
-val defaultPinnedToolbarPref = entries.filterNot { it == CLOSE_HISTORY }.joinToString(Separators.ENTRY) {
-    // AI-Klava: the frog and the settings are always in sight unless the user unpins them
-    it.name + Separators.KV + (it == AI || it == SETTINGS)
+// KvaKlava widgets: "+" sits right after the gear, so the frog stays the last, rightmost key
+private val pinnedOrder = entries.filterNot { it == CLOSE_HISTORY || it == WIDGETS }.flatMap { if (it == SETTINGS) listOf(it, WIDGETS) else listOf(it) }
+
+val defaultPinnedToolbarPref = pinnedOrder.joinToString(Separators.ENTRY) {
+    // KvaKlava: only the frog is pinned; a swipe sideways turns it into the gear or the plus (2026-12-20)
+    it.name + Separators.KV + (it == AI)
 }
+
+/** KvaKlava: unpins the gear and the plus that stood beside the frog before it could turn into them. */
+fun unpinBesideFrog(pinned: String): String = pinned.split(Separators.ENTRY).joinToString(Separators.ENTRY) { entry ->
+    val key = entry.substringBefore(Separators.KV)
+    if (key == SETTINGS.name || key == WIDGETS.name) key + Separators.KV + false else entry
+}
+
+/** KvaKlava: once per phone, so a key the person pins again later stays pinned. */
+fun unpinBesideFrogOnce(prefs: SharedPreferences) {
+    if (prefs.getBoolean(FROG_ALONE_DONE, false)) return
+    prefs.getString(Settings.PREF_PINNED_TOOLBAR_KEYS, null)?.let {
+        prefs.edit { putString(Settings.PREF_PINNED_TOOLBAR_KEYS, unpinBesideFrog(it)) }
+    }
+    prefs.edit { putBoolean(FROG_ALONE_DONE, true) }
+}
+
+private const val FROG_ALONE_DONE = "kva_frog_alone_done"
 
 val defaultClipboardToolbarPref by lazy {
     val default = listOf(CLEAR_CLIPBOARD, UP, DOWN, LEFT, RIGHT, UNDO, CUT, COPY, PASTE, SELECT_WORD, CLOSE_HISTORY)
@@ -164,7 +186,7 @@ private fun upgradeToolbarPref(prefs: SharedPreferences, pref: String, default: 
     val splitDefault = defaultToolbarPref.split(Separators.ENTRY)
     splitDefault.forEach { entry ->
         val keyWithSeparator = entry.substringBefore(Separators.KV) + Separators.KV
-        if (list.none { it.startsWith(keyWithSeparator) })
+        if (list.none { it.startsWith(keyWithSeparator) }) // a new key arrives unpinned: the frog turns into the plus
             list.add("${keyWithSeparator}false")
     }
     // likely not needed, but better prepare for possibility of key removal
@@ -174,6 +196,14 @@ private fun upgradeToolbarPref(prefs: SharedPreferences, pref: String, default: 
             false
         } catch (_: IllegalArgumentException) {
             true
+        }
+    }
+    if (pref == Settings.PREF_PINNED_TOOLBAR_KEYS) { // KvaKlava widgets: move "+" to right after the gear
+        val widgets = list.firstOrNull { it.startsWith(WIDGETS.name + Separators.KV) }
+        val settingsAt = list.indexOfFirst { it.startsWith(SETTINGS.name + Separators.KV) }
+        if (widgets != null && settingsAt >= 0) {
+            list.remove(widgets)
+            list.add(list.indexOfFirst { it.startsWith(SETTINGS.name + Separators.KV) } + 1, widgets)
         }
     }
     prefs.edit { putString(pref, list.joinToString(Separators.ENTRY)) }

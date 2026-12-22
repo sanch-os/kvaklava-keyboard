@@ -331,8 +331,7 @@ class ApiSpeechToText(
             } catch (e: AiException) {
                 val error = asTranscriptionError(e)
                 failure = failure ?: error
-                // a rejected key or a missing address will not start working for the next phrase
-                if (error is AiException.Unauthorized || error is AiException.NoApiKey || error is AiException.NoTranscription) break
+                if (endsRecognition(error)) break
             }
         }
         if (cancelled.get()) return
@@ -402,3 +401,11 @@ class ScriptedSpeechToText(private val words: String) : SpeechToText {
 
     companion object { const val FILE = "test_speech.txt" }
 }
+
+/**
+ * True when the next phrase would fail the same way, so sending it is pointless: a rejected key, a missing
+ * address, any refusal of the subscription's server. A lost connection may be back for the next phrase.
+ */
+internal fun endsRecognition(error: AiException): Boolean =
+    error is AiException.Unauthorized || error is AiException.NoApiKey || error is AiException.NoTranscription ||
+        error is AiException.Subscription

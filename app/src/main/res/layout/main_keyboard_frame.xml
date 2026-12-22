@@ -16,6 +16,12 @@
         android:id="@+id/strip_container"
         layout="@layout/strip_container" />
 
+    <!-- KvaKlava widgets: the "+" menu and strip widgets -->
+    <helium314.keyboard.widgets.WidgetStripView
+        android:id="@+id/widget_strip_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
     <!-- To ensure that key preview popup is correctly placed when the current system locale is
          one of RTL locales, layoutDirection="ltr" is needed in the SDK version 17+. -->
     <helium314.keyboard.latin.KeyboardWrapperView
@@ -35,6 +41,12 @@
         <include
             android:id="@+id/clipboard_history_view"
             layout="@layout/clipboard_history_view" />
+        <!-- KvaKlava widgets: a side widget, left of the narrowed keys -->
+        <helium314.keyboard.widgets.WidgetSideView
+            android:id="@+id/widget_side_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
         <!-- AI-Klava: laid over the keys while open -->
         <helium314.keyboard.ai.AiPanelView
             android:id="@+id/ai_panel_view"

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="kvaklava:title" content="Кубик">
+<meta name="kvaklava:icon" content="🎲">
+<meta name="kvaklava:place" content="full">
+<style>
+  :root { --bg: #1b1b1b; --key: #333; --text: #fff; --fn: #444; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: sans-serif; }
+  body { display: flex; padding: 4px; gap: 6px; }
+  #left { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  #shown { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           border-radius: 10px; background: var(--key); text-align: center; padding: 6px; }
+  #value { font-size: 52px; font-weight: bold; overflow-wrap: anywhere; }
+  #what { font-size: 15px; opacity: .7; margin-top: 4px; }
+  .go { flex: 0 0 25%; border: 0; border-radius: 8px; background: #2e7d32; color: #fff; font-size: 20px; font-weight: bold; }
+  #keys { flex: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 4px; }
+  #keys button { border: 0; border-radius: 8px; background: var(--fn); color: var(--text); font-size: 19px; }
+  button:active { filter: brightness(1.4); }
+</style>
+</head>
+<body>
+<div id="left">
+  <div id="shown"><div id="value">🎲</div><div id="what">Выбери, что бросить</div></div>
+  <button class="go" id="insert">Вставить</button>
+</div>
+<div id="keys">
+  <button data-r="d6">🎲 1–6</button>
+  <button data-r="two">🎲🎲 два</button>
+  <button data-r="coin">🪙 Монетка</button>
+  <button data-r="d100">1–100</button>
+  <button data-r="yesno">Да / Нет</button>
+  <button data-r="d20">1–20</button>
+  <button data-r="rps">✊✌️✋</button>
+  <button data-r="ball">🎱 Шар</button>
+  <button data-r="close">⌨ Закрыть</button>
+</div>
+<script>
+  try {
+    const t = JSON.parse(KvaKlava.theme());
+    const s = document.documentElement.style;
+    s.setProperty('--bg', t.background); s.setProperty('--key', t.key); s.setProperty('--text', t.keyText); s.setProperty('--fn', t.functionalKey);
+  } catch (e) {}
+
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const num = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+  const rolls = {
+    d6: () => ['Кубик', String(num(1, 6))],
+    two: () => { const a = num(1, 6), b = num(1, 6); return ['Два кубика', a + ' + ' + b + ' = ' + (a + b)]; },
+    coin: () => ['Монетка', pick(['Орёл', 'Решка'])],
+    d100: () => ['От 1 до 100', String(num(1, 100))],
+    yesno: () => ['Да или нет', pick(['Да', 'Нет'])],
+    d20: () => ['От 1 до 20', String(num(1, 20))],
+    rps: () => ['Камень, ножницы, бумага', pick(['✊ Камень', '✌️ Ножницы', '✋ Бумага'])],
+    ball: () => ['Шар предсказаний', pick(['Определённо да', 'Скорее да', 'Спроси позже', 'Не сейчас', 'Скорее нет', 'Точно нет'])],
+  };
+  let last = null;
+  document.getElementById('keys').addEventListener('click', ev => {
+    const r = ev.target.dataset && ev.target.dataset.r;
+    if (!r) return;
+    if (r === 'close') { KvaKlava.close(); return; }
+    const [what, value] = rolls[r]();
+    last = what + ': ' + value;
+    document.getElementById('value').textContent = value;
+    document.getElementById('value').style.fontSize = value.length > 3 ? '28px' : '52px';
+    document.getElementById('what').textContent = what;
+  });
+  document.getElementById('insert').onclick = () => { if (last) KvaKlava.insert(last + ' '); };
+</script>
+</body>
+</html>

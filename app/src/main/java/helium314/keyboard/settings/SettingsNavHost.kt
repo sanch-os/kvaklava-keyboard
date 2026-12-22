@@ -83,7 +83,13 @@ fun SettingsNavHost(
             )
         }
         composable(SettingsDestination.Ai) { // AI-Klava
-            helium314.keyboard.ai.AiSettingsScreen(onClickBack = ::goBack)
+            helium314.keyboard.ai.AiSettingsScreen(
+                onClickBack = ::goBack,
+                onOpenSubscription = { navController.navigate(SettingsDestination.Subscription) },
+            )
+        }
+        composable(SettingsDestination.Subscription) { // KvaKlava
+            helium314.keyboard.ai.SubscriptionScreen(onClickBack = ::goBack)
         }
         composable(SettingsDestination.About) {
             AboutScreen(onClickBack = ::goBack)
@@ -155,6 +161,7 @@ object SettingsDestination {
     const val Settings = "settings"
     const val About = "about"
     const val Ai = "ai" // AI-Klava
+    const val Subscription = "subscription" // KvaKlava: opened from the frog's settings, from its panel and by a kvaklava link
     const val Licenses = "licenses" // AI-Klava: whose work the keyboard uses, opened from About
     const val TextCorrection = "text_correction"
     const val Preferences = "preferences"

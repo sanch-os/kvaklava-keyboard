@@ -873,6 +873,7 @@ public class LatinIME extends InputMethodService implements
             mKeyboardSwitcher.hideAiPanel();
             helium314.keyboard.ai.HoldDictation.INSTANCE.cancel();
         }
+        helium314.keyboard.widgets.WidgetHost.onStartInput(editorInfo, restarting); // KvaKlava widgets: keys never follow a widget into another field
 
         setGestureDataGatheringMode(editorInfo, restarting);
 
@@ -894,6 +895,8 @@ public class LatinIME extends InputMethodService implements
             loadSettings();
             if (hasSuggestionStripView())
                 mSuggestionStripView.updateVoiceKey();
+            if (isDifferentTextField && hasSuggestionStripView())
+                mSuggestionStripView.frogHello(); // AI-Klava: the frog blinks hello in a new field
         }
 
         switcher.updateKeyboardTheme(mDisplayContext);
@@ -1222,7 +1225,10 @@ public class LatinIME extends InputMethodService implements
             return;
         }
         final int stripHeight = mKeyboardSwitcher.isShowingStripContainer() ? mKeyboardSwitcher.getStripContainer().getHeight() : 0;
-        int visibleTopY = inputHeight - visibleKeyboardView.getHeight() - stripHeight;
+        // KvaKlava widgets: the widget row above the keys is part of the keyboard too
+        final View widgetStrip = mInputView.findViewById(R.id.widget_strip_view);
+        final int widgetStripHeight = widgetStrip != null && widgetStrip.isShown() ? widgetStrip.getHeight() : 0;
+        int visibleTopY = inputHeight - visibleKeyboardView.getHeight() - stripHeight - widgetStripHeight;
         if (Settings.getValues().mIsFloatingKeyboard)
             visibleTopY = getResources().getDisplayMetrics().heightPixels;
 
@@ -1501,8 +1507,12 @@ public class LatinIME extends InputMethodService implements
         return null != mSuggestionStripView;
     }
 
-    private void setSuggestedWords(final SuggestedWords suggestedWords) {
+    private void setSuggestedWords(final SuggestedWords dictionaryWords) {
         final SettingsValues currentSettingsValues = mSettings.getCurrent();
+        // KvaKlava modules: «2+2=» → «4», «дата» → today's date, offered first
+        final SuggestedWords suggestedWords = helium314.keyboard.widgets.StripAnswersHook.withAnswer(dictionaryWords,
+                mInputLogic.mConnection.getTextBeforeCursor(48, 0),
+                mInputLogic.getComposingTypedWord(), mRichImm.getCurrentSubtypeLocale());
         mInputLogic.setSuggestedWords(suggestedWords);
         // TODO: Modify this when we support suggestions with hard keyboard
         if (!hasSuggestionStripView()) {
@@ -1770,6 +1780,14 @@ public class LatinIME extends InputMethodService implements
         requestHideSelf(0);
         startActivity(new Intent().setClass(this, SettingsActivity2.class)
                 .putExtra(helium314.keyboard.settings.SettingsActivity.EXTRA_AI_SETTINGS, true)
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+    }
+
+    // KvaKlava
+    public void launchSubscription() {
+        requestHideSelf(0);
+        startActivity(new Intent().setClass(this, SettingsActivity2.class)
+                .putExtra(helium314.keyboard.settings.SettingsActivity.EXTRA_SUBSCRIPTION, true)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
     }
 

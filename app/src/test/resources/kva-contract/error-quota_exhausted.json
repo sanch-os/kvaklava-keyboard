@@ -1,0 +1,42 @@
+{
+  "what": "The presses of the day are used up. The headers say when the count starts again.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "headers": {
+      "authorization": "Bearer kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "x-kva-app": "4300",
+      "x-kva-action": "3f0c9d0e-1a2b-4c3d-8e9f-001122334455",
+      "content-type": "application/json"
+    },
+    "json": {
+      "model": "kva-fast",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Ты правишь текст."
+        },
+        {
+          "role": "user",
+          "content": "Исправь ошибки: превет мир"
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 429,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-kva-left": "0",
+      "x-kva-limit": "1",
+      "x-kva-reset": "1797638400"
+    },
+    "json": {
+      "error": {
+        "code": "quota_exhausted",
+        "message": "The presses of the day are used up."
+      }
+    }
+  }
+}

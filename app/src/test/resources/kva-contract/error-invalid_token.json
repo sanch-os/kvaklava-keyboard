@@ -1,0 +1,24 @@
+{
+  "what": "The key is unknown: the device was switched off, or never on. The code has to be entered again.",
+  "request": {
+    "method": "GET",
+    "path": "/v1/me",
+    "headers": {
+      "authorization": "Bearer kvd_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "x-kva-app": "4300"
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    },
+    "json": {
+      "error": {
+        "code": "invalid_token",
+        "message": "This device is not switched on."
+      }
+    }
+  }
+}

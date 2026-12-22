@@ -89,6 +89,16 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
 
         val spellchecker = intent?.getBooleanExtra("spellchecker", false) ?: false
 
+        // KvaKlava: a kvaklava link is the subscription's, never a dictionary file. It waits for the screen, which asks
+        // before anything is switched on; a screen that is only being rebuilt (rotation) does not ask a second time
+        val kvaLink = helium314.keyboard.ai.kvaLinkOf(intent)
+        if (kvaLink.ours && savedInstanceState == null) helium314.keyboard.ai.KvaLinkInbox.pending = kvaLink.link
+        val startDestination = when {
+            kvaLink.ours || intent?.getBooleanExtra(EXTRA_SUBSCRIPTION, false) == true -> SettingsDestination.Subscription
+            intent?.getBooleanExtra(EXTRA_AI_SETTINGS, false) == true -> SettingsDestination.Ai
+            else -> null
+        }
+
         val cv = ComposeView(context = this)
         setContentView(cv)
         cv.setContent {
@@ -121,7 +131,7 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
                         SettingsNavHost(
                             onClickBack = { this.finish() },
                             // AI-Klava: the AI panel opens the settings directly on its own page
-                            startDestination = SettingsDestination.Ai.takeIf { intent?.getBooleanExtra(EXTRA_AI_SETTINGS, false) == true },
+                            startDestination = startDestination,
                         )
                         if (showWelcomeWizard) {
                             WelcomeWizard(close = { showWelcomeWizard = false }, finish = this::finish)
@@ -156,7 +166,7 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
             }
         }
 
-        if (intent?.action == Intent.ACTION_VIEW) {
+        if (intent?.action == Intent.ACTION_VIEW && !kvaLink.ours) {
             intent?.data?.let {
                 cachedDictionaryFile.delete()
                 FileUtils.copyContentUriToNewFile(it, this, cachedDictionaryFile)
@@ -176,6 +186,8 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
     override fun onStop() {
         prefs.unregisterOnSharedPreferenceChangeListener(this)
         super.onStop()
+        // KvaKlava: a frog look picked here moves the home-screen icon now that the screen is out of sight
+        if (!isChangingConfigurations) helium314.keyboard.ai.FrogIcon.applyChosen(this)
     }
 
     override fun onPause() {
@@ -238,6 +250,8 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
         lateinit var settingsContainer: SettingsContainer
 
         const val EXTRA_AI_SETTINGS = "ai_settings" // AI-Klava
+        /** KvaKlava: open the subscription's screen */
+        const val EXTRA_SUBSCRIPTION = "subscription"
 
         var forceNight: Boolean? = null
         var forceTheme: String? = null

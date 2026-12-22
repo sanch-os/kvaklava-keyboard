@@ -160,6 +160,7 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.SPLIT -> R.drawable.ic_ime_switcher
                     ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_settings_gesture
                     ToolbarKey.AI -> R.drawable.ic_frog_line // AI-Klava
+                    ToolbarKey.WIDGETS -> R.drawable.ic_plus // KvaKlava widgets
                 })
             }
         } }
@@ -225,6 +226,7 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.SPLIT -> R.drawable.ic_ime_switcher
                     ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_settings_gesture
                     ToolbarKey.AI -> R.drawable.ic_frog_line // AI-Klava
+                    ToolbarKey.WIDGETS -> R.drawable.ic_plus // KvaKlava widgets
                 })
             }
         } }
@@ -290,6 +292,7 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.SPLIT -> R.drawable.ic_ime_switcher
                     ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_settings_gesture
                     ToolbarKey.AI -> R.drawable.ic_frog_line // AI-Klava
+                    ToolbarKey.WIDGETS -> R.drawable.ic_plus // KvaKlava widgets
                 })
             }
         } }

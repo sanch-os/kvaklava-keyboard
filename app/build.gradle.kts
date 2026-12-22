@@ -12,14 +12,26 @@ plugins {
 android {
     compileSdk = 37
 
+    // KvaKlava: the subscription. Its server's address is fixed when the app is built and cannot be changed on the
+    // phone: -Pkva.gateway=https://… ; without it the build has no subscription at all and asks no server.
+    // -Pkva.play=true makes the build for Google Play, where the subscription is used but never sold.
+    val kvaGateway = (project.findProperty("kva.gateway") as String?).orEmpty().trim().trimEnd('/')
+    require(kvaGateway.isEmpty() || Regex("^https?://[A-Za-z0-9.:/_-]+$").matches(kvaGateway)) {
+        "kva.gateway must be an http(s) address, got: $kvaGateway"
+    }
+    val kvaPlay = (project.findProperty("kva.play") as String?) == "true"
+
     defaultConfig {
         applicationId = "app.aiklava.keyboard" // AI-Klava
         // KvaKlava: Android 8. Upstream stays on 21 and holds its libraries back for that. The frog's key needs 23
         // and its neural network 24; in October 2026 a floor of 26 left out about 0.6% of phones.
         minSdk = 26
         targetSdk = 37
-        versionCode = 4219
-        versionName = "0.3.3"
+        versionCode = 4243
+        // a build that talks to a gateway on this machine carries it in its name, so it is never taken for a real one
+        versionName = "0.4.4" + if (kvaGateway.startsWith("http://")) "-local" else ""
+        buildConfigField("String", "KVA_GATEWAY", "\"$kvaGateway\"")
+        buildConfigField("boolean", "KVA_PLAY", kvaPlay.toString())
         ndk {
             abiFilters.clear()
             abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
@@ -75,6 +87,11 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             applicationIdSuffix = ".debug"
             isDefault = true
+        }
+        create("widgets") { // the widgets branch as its own app, beside the user's own debug keyboard, until widgets move into the main version
+            initWith(getByName("debugNoMinify"))
+            applicationIdSuffix = ".widgets"
+            isDefault = false
         }
 
         androidComponents.onVariants { variant: ApplicationVariant ->
@@ -202,6 +219,8 @@ dependencies {
 
     // kotlin
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
+    // KvaKlava widgets: reading a QR code from a picture the person picks (Apache 2.0, no Google services)
+    implementation("com.google.zxing:core:3.5.3")
 
     // compose
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")

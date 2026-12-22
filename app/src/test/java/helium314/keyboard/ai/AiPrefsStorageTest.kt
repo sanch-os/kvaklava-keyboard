@@ -37,6 +37,11 @@ class AiPrefsStorageTest {
         assertEquals("other", AiPrefs.load(context).model)
     }
 
+    @Test fun `voice by subscription survives saving and loading`() {
+        AiPrefs.save(context, AiPrefs.load(context).copy(apiKey = "", sttApiKey = "", sttMode = SttMode.SUBSCRIPTION))
+        assertEquals(SttMode.SUBSCRIPTION, AiPrefs.load(context).sttMode)
+    }
+
     @Test fun `failures of the key storage that its documentation does not list count as failures too`() {
         assertNull(AiKeyStore.orNull { throw ProviderException("Keystore operation failed") })
         assertNull(AiKeyStore.orNull { throw IllegalStateException("keystore service died") })

@@ -1,0 +1,30 @@
+{
+  "what": "How the subscription stands and how many presses are left today.",
+  "request": {
+    "method": "GET",
+    "path": "/v1/me",
+    "headers": {
+      "authorization": "Bearer kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "x-kva-app": "4300"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    },
+    "json": {
+      "licence": {
+        "status": "active",
+        "plan": "gift",
+        "period_end": 1800187200
+      },
+      "kva": {
+        "left": 200,
+        "limit": 200,
+        "reset": 1797638400
+      }
+    }
+  }
+}

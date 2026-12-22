@@ -1,0 +1,36 @@
+{
+  "what": "At five devices the code can switch all the others off and this one on. The answer is the same as for a plain switch-on.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/devices",
+    "headers": {
+      "x-kva-app": "4300",
+      "content-type": "application/json"
+    },
+    "json": {
+      "code": "KVA-SAMP-1E00-C0DE-0000",
+      "device": "install-0123456789abcdef",
+      "replace": true
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    },
+    "json": {
+      "token": "kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "licence": {
+        "status": "active",
+        "plan": "gift",
+        "period_end": 1800187200
+      },
+      "kva": {
+        "left": 200,
+        "limit": 200,
+        "reset": 1797638400
+      }
+    }
+  }
+}

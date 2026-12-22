@@ -13,6 +13,12 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WRITE_USER_DICTIONARY" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- KvaKlava widgets: a widget's timer and alarm go to the clock app; busy times of one day, only for a widget allowed it -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- KvaKlava widgets: «📍 Я тут», asked at the first tap, only while the person looks (no background location) -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- AI-Klava: used only when the user taps a button in the AI panel -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -68,6 +74,18 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
             </intent-filter>
         </activity>
 
+        <!-- KvaKlava: the same settings under the line frog's icon; on when the person picks that look (ai/FrogIcon) -->
+        <activity-alias android:name="helium314.keyboard.settings.LauncherLines"
+            android:targetActivity="helium314.keyboard.settings.SettingsActivity2"
+            android:icon="@mipmap/ic_launcher_line"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <!-- separate activity that's used internally, only necessary in case the launcher icon is disabled on Android < 10 -->
         <activity android:name="helium314.keyboard.settings.SettingsActivity2"
             android:theme="@style/platformActivityTheme"
@@ -80,6 +98,14 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:mimeType="application/octet-stream" android:scheme="content" android:host="*" android:pathPattern=".*\\.dict" />
+            </intent-filter>
+            <!-- KvaKlava: a link that switches the subscription on (kvaklava://on?…); the screen asks before anything happens.
+                 Only host "on": kvaklava://vidzhety/… is the showcase's and opens the widget card. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="kvaklava" android:host="on" />
             </intent-filter>
         </activity>
 
@@ -100,6 +126,44 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
         <activity android:name="helium314.keyboard.ai.MicPermissionActivity" android:exported="false"
             android:theme="@style/TransparentActivityTheme" android:excludeFromRecents="true" android:noHistory="true"
             android:taskAffinity="" />
+
+        <!-- KvaKlava widgets: brings a widget file in, from the "+" menu or "Open with" in another app -->
+        <!-- KvaKlava widgets: the phone's photo picker, contacts and calendar question, for a widget -->
+        <activity android:name="helium314.keyboard.widgets.WidgetPickActivity" android:exported="false"
+            android:theme="@style/TransparentActivityTheme" android:excludeFromRecents="true"
+            android:taskAffinity="" />
+        <activity android:name="helium314.keyboard.widgets.WidgetImportActivity" android:exported="true"
+            android:theme="@style/TransparentActivityTheme" android:excludeFromRecents="true"
+            android:taskAffinity="" android:label="Добавить в КваКлаву">
+            <!-- KvaKlava showcase: a widget's page on the site opens its card here, from a link or a QR code -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="kva-klava.xyz" android:pathPrefix="/vidzhety/" />
+            </intent-filter>
+            <!-- the site's own «Открыть в КваКлаве» button: a page's https link would stay in the browser -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="kvaklava" android:host="vidzhety" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="text/html" />
+                <!-- KvaKlava modules: sets of shortcuts and commands, and layouts, are plain text or JSON -->
+                <data android:scheme="content" android:mimeType="text/plain" />
+                <data android:scheme="content" android:mimeType="application/json" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <!-- only pages: plain text is shared from every app, and the door must not stand in every share sheet -->
+                <data android:mimeType="text/html" />
+            </intent-filter>
+        </activity>
 
         <!-- Broadcast receivers -->
         <receiver android:name="SystemBroadcastReceiver"
@@ -131,6 +195,16 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
         </provider>
 
         <!-- necessary for sending mail attachments, remove when data gathering phase is done (end of 2026 latest) -->
+        <!-- KvaKlava widgets: the copy of a widget the person shares -->
+        <provider android:name="helium314.keyboard.widgets.WidgetShareProvider"
+            android:authorities="${applicationId}.widgetshare"
+            android:grantUriPermissions="true"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/widget_share_path"/>
+        </provider>
+
         <provider android:name="helium314.keyboard.settings.screens.gesturedata.GestureFileProvider"
             android:authorities="@string/gesture_data_provider_authority"
             android:enabled="true"
@@ -165,6 +239,16 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
         <intent>
             <action android:name="android.intent.action.CREATE_DOCUMENT" />
             <data android:mimeType="*/*" />
+        </intent>
+
+        <!-- KvaKlava modules: apps that offer the keyboard a button (widgets/AppOffers) -->
+        <intent>
+            <action android:name="app.kvaklava.action.INSERT_TEXT" />
+        </intent>
+
+        <!-- KvaKlava widgets: the phone's own voice, for a widget that reads text aloud -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
 
         <!-- To detect names of installed apps -->

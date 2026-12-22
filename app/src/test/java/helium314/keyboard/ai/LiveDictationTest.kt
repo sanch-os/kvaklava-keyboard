@@ -77,16 +77,13 @@ class LiveDictationTest {
         assertEquals("Привет как дела ок", field.text)
     }
 
-    @Test fun holdOverEmptyFieldDictates() {
-        assertEquals(HoldAction.DICTATE, holdAction(fieldHasText = false, canRequest = true))
-        assertEquals(HoldAction.DICTATE, holdAction(fieldHasText = false, canRequest = false))
+    @Test fun `holding the dictation frog dictates on the phone, the others ask whoever they are`() {
+        assertEquals(HoldAction.DICTATE, holdAction(Frog.DICTATION, password = false))
+        assertEquals(HoldAction.REQUEST, holdAction(Frog.KVA, password = false))
+        assertEquals(HoldAction.REQUEST, holdAction(Frog.OWN_KEY, password = false))
     }
 
-    @Test fun holdOverTextIsARequest() {
-        assertEquals(HoldAction.REQUEST, holdAction(fieldHasText = true, canRequest = true))
-    }
-
-    @Test fun holdOverTextWithoutAKeyStillDictates() {
-        assertEquals(HoldAction.DICTATE, holdAction(fieldHasText = true, canRequest = false))
+    @Test fun `a password field never sends anything`() {
+        for (frog in Frog.entries) assertEquals(HoldAction.DICTATE, holdAction(frog, password = true))
     }
 }

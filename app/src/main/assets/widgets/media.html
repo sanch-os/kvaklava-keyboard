@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="kvaklava:title" content="Музыка">
+<meta name="kvaklava:icon" content="🎵">
+<meta name="kvaklava:place" content="strip">
+<style>
+  :root { --bg: #1b1b1b; --key: #333; --text: #fff; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { height: 100%; background: var(--bg); }
+  body { display: flex; align-items: center; gap: 6px; padding: 4px 8px; }
+  button { flex: 1; height: 100%; border: 0; border-radius: 10px; background: var(--key); color: var(--text); font-size: 22px; }
+  button:active { filter: brightness(1.4); }
+  .close { flex: 0 0 44px; background: transparent; font-size: 20px; opacity: .7; }
+</style>
+</head>
+<body>
+  <button data-a="previous" aria-label="Предыдущий">⏮</button>
+  <button data-a="play_pause" aria-label="Пауза или play">⏯</button>
+  <button data-a="next" aria-label="Следующий">⏭</button>
+  <button data-a="volume_down" aria-label="Тише">🔉</button>
+  <button data-a="volume_up" aria-label="Громче">🔊</button>
+  <button class="close" data-a="close" aria-label="Закрыть">✕</button>
+<script>
+  try {
+    const t = JSON.parse(KvaKlava.theme());
+    const s = document.documentElement.style;
+    s.setProperty('--bg', t.background); s.setProperty('--key', t.key); s.setProperty('--text', t.keyText);
+  } catch (e) {}
+  document.body.addEventListener('click', ev => {
+    const a = ev.target.dataset && ev.target.dataset.a;
+    if (a === 'close') KvaKlava.close(); else if (a) KvaKlava.media(a);
+  });
+</script>
+</body>
+</html>

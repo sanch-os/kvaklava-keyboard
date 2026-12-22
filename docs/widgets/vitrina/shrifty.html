@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="kvaklava:title" content="Красивый шрифт">
+<meta name="kvaklava:icon" content="✨">
+<meta name="kvaklava:place" content="strip">
+<meta name="kvaklava:rows" content="2">
+<meta name="kvaklava:about" content="Пиши как обычно, а вставляй жирным, рукописным, зачёркнутым, вверх ногами и ещё десятком стилей.">
+<meta name="kvaklava:version" content="1">
+<meta name="kvaklava:author" content="КваКлава">
+<style>
+  :root { --bg: #1b1b1b; --key: #333; --text: #fff; --accent: #2e7d32; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font: 17px sans-serif; }
+  body { padding: 3px 6px; display: flex; flex-direction: column; gap: 3px; }
+  .row { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; }
+  #field { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; padding: 0 10px; border-radius: 10px;
+           background: var(--key); border: 2px solid transparent; white-space: nowrap; overflow: hidden; }
+  #field.on { border-color: var(--accent); }
+  .dim { opacity: .7; }
+  #styles { flex: 1; min-width: 0; height: 100%; display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; }
+  #styles::-webkit-scrollbar { display: none; }
+  button { flex: 0 0 auto; height: 100%; min-width: 46px; padding: 0 12px; border: 0; border-radius: 10px;
+           background: var(--key); color: var(--text); font: inherit; white-space: nowrap; }
+  #styles button { max-width: 70vw; overflow: hidden; text-overflow: ellipsis; font-size: 18px; }
+  button:active { filter: brightness(1.35); }
+  .cur { display: inline-block; width: 2px; height: 22px; margin-left: 1px; background: var(--accent); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+  <div class="row"><div id="field"></div><button id="x">✕</button></div>
+  <div class="row"><div id="styles"></div></div>
+<script>
+  try {
+    var t = JSON.parse(KvaKlava.theme()), st = document.documentElement.style;
+    st.setProperty('--bg', t.background); st.setProperty('--key', t.key); st.setProperty('--text', t.keyText);
+  } catch (e) {}
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+  // Latin letters drawn from the Unicode maths alphabets: [first capital, first small, first digit, letters that live elsewhere]
+  function alphabet(upper, lower, digit, other) {
+    return function (s) {
+      return Array.from(s).map(function (c) {
+        if (other && other[c]) return other[c];
+        var n = c.charCodeAt(0);
+        if (n >= 65 && n <= 90) return String.fromCodePoint(upper + n - 65);
+        if (n >= 97 && n <= 122) return String.fromCodePoint(lower + n - 97);
+        if (digit && n >= 48 && n <= 57) return String.fromCodePoint(digit + n - 48);
+        return c;
+      }).join('');
+    };
+  }
+  function each(mark) { return function (s) { return Array.from(s).map(function (c) { return c === ' ' ? c : c + mark; }).join(''); }; }
+  function wrap(a, b) { return function (s) { return a + s + b; }; }
+  var SMALL = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ';
+  var FLIP = { a: 'ɐ', b: 'q', c: 'ɔ', d: 'p', e: 'ǝ', f: 'ɟ', g: 'ƃ', h: 'ɥ', i: 'ᴉ', j: 'ɾ', k: 'ʞ', m: 'ɯ', n: 'u', p: 'd', q: 'b',
+    r: 'ɹ', t: 'ʇ', u: 'n', v: 'ʌ', w: 'ʍ', y: 'ʎ', '.': '˙', ',': "'", "'": ',', '?': '¿', '!': '¡', '(': ')', ')': '(',
+    'а': 'ɐ', 'б': 'g', 'в': 'ʚ', 'г': '⅃', 'е': 'ǝ', 'ё': 'ǝ', 'к': 'ʞ', 'л': 'v', 'м': 'w', 'п': 'u', 'р': 'd', 'с': 'ɔ',
+    'т': 'ꓕ', 'у': 'ʎ', 'ч': 'h', 'ш': 'm', 'ь': 'q', 'я': 'ʁ', 'э': 'є', 'ю': 'oı', 'ы': 'ıq' };
+  var STYLES = [
+    wrap('✨ ', ' ✨'),
+    alphabet(0x1D5D4, 0x1D5EE, 0x1D7EC),
+    alphabet(0x1D4D0, 0x1D4EA),
+    each('̶'),
+    function (s) { return Array.from(s.toLowerCase()).reverse().map(function (c) { return FLIP[c] || c; }).join(''); },
+    alphabet(0x1D538, 0x1D552, 0x1D7D8, { C: 'ℂ', H: 'ℍ', N: 'ℕ', P: 'ℙ', Q: 'ℚ', R: 'ℝ', Z: 'ℤ' }),
+    function (s) { var i = 0; return Array.from(s).map(function (c) { return /\S/.test(c) && c.toLowerCase() !== c.toUpperCase() ? (i++ % 2 ? c.toUpperCase() : c.toLowerCase()) : c; }).join(''); },
+    wrap('꧁༺ ', ' ༻꧂'),
+    alphabet(0x1D56C, 0x1D586),
+    function (s) { return Array.from(s).join(' '); },
+    each('̲'),
+    alphabet(0x1D468, 0x1D482),
+    alphabet(0x24B6, 0x24D0, null, { '0': '⓪', '1': '①', '2': '②', '3': '③', '4': '④', '5': '⑤', '6': '⑥', '7': '⑦', '8': '⑧', '9': '⑨' }),
+    alphabet(0x1D670, 0x1D68A, 0x1D7F6),
+    alphabet(0xFF21, 0xFF41, 0xFF10, { ' ': '　' }),
+    function (s) { return Array.from(s).map(function (c) { var n = c.toLowerCase().charCodeAt(0); return n >= 97 && n <= 122 ? SMALL[n - 97] : c; }).join(''); },
+    wrap('★彡 ', ' 彡★'),
+    wrap('♡ ', ' ♡'),
+    function (s) { return Array.from(s).reverse().join(''); },
+    function (s) { return s.toUpperCase() + '!!!'; }
+  ];
+
+  var text = '', on = false;
+  window.onKvaKlavaKey = function (k) {
+    if (k === '\n') { if (text) use(0); return; }
+    if (k === '\b') text = Array.from(text).slice(0, -1).join(''); else text += k;
+    draw();
+  };
+  window.onKvaKlavaTyping = function (v) { on = v; draw(); };
+  $('field').onclick = function () { KvaKlava.typing(true); };
+  $('x').onclick = function () { KvaKlava.close(); };
+  function use(i) { KvaKlava.insert(STYLES[i](text) + ' '); text = ''; draw(); }
+
+  function draw() {
+    var f = $('field');
+    f.className = on ? 'on' : '';
+    f.innerHTML = text ? esc(text) + (on ? '<span class="cur"></span>' : '')
+      : (on ? '<span class="cur"></span><span class="dim">&nbsp;пиши, потом выбери стиль</span>' : '<span class="dim">нажми, чтобы печатать</span>');
+    var sample = text || 'Ква Kva', box = $('styles');
+    box.innerHTML = '';
+    STYLES.forEach(function (style, i) {
+      var shown = style(sample);
+      if (shown === sample) return; // this style has nothing to change here (Latin-only styles on Cyrillic words)
+      var b = document.createElement('button');
+      b.textContent = shown;
+      if (!text) b.className = 'dim';
+      b.onclick = function () { if (text) use(i); else KvaKlava.typing(true); };
+      box.appendChild(b);
+    });
+  }
+  draw();
+  KvaKlava.typing(true);
+</script>
+</body>
+</html>

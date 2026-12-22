@@ -3,6 +3,8 @@
 <resources>
     <!-- the frog keeps its own colour in every keyboard theme; mid green reads on light and dark backgrounds -->
     <color name="ai_frog">#43A047</color>
+    <!-- for buttons with white words: on the frog's own green they read at 3.3:1, on this one at 5.1:1 -->
+    <color name="ai_frog_dark">#2E7D32</color>
     <color name="ai_fly_body">#EEF1F4</color>
     <color name="ai_fly_line">#8A939E</color>
     <color name="ai_fly_body_active">#E3F1E4</color>

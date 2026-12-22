@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="kvaklava:title" content="Монетка и кубик">
+<meta name="kvaklava:icon" content="🎲">
+<meta name="kvaklava:place" content="full">
+<meta name="kvaklava:about" content="Решить спор честно: монетка, кубик или случайное число от 1 до N. Результат можно сразу отправить в чат.">
+<meta name="kvaklava:version" content="1">
+<meta name="kvaklava:author" content="КваКлава">
+<style>
+  :root { --bg: #1b1b1b; --key: #333; --text: #fff; --fn: #444; --accent: #2e7d32; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font: 17px sans-serif; }
+  button { border: 0; border-radius: 9px; background: var(--key); color: var(--text); font: inherit; }
+  button:active { filter: brightness(1.3); }
+  .go { background: var(--accent) !important; color: #fff; font-weight: bold; }
+  .fn { background: var(--fn); }
+  body { display: flex; flex-direction: column; padding: 4px; gap: 4px; }
+  #shown { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; background: var(--key); }
+  #big { font-size: 54px; font-weight: bold; }
+  #what { font-size: 15px; opacity: .75; }
+  #row { flex: 0 0 64px; display: flex; gap: 4px; }
+  #row button { flex: 1; font-size: 18px; }
+  #n { display: flex; flex: 1; gap: 4px; }
+  #bar { flex: 0 0 44px; display: flex; gap: 4px; }
+  #bar button { flex: 1; }
+  #send { flex: 2 !important; }
+</style>
+</head>
+<body>
+<div id="shown"><div id="big">?</div><div id="what">Нажми, что бросить</div></div>
+<div id="row"><button id="coin">🪙 Монетка</button><button id="dice">🎲 Кубик</button><button id="num"></button></div>
+<div id="bar"><button id="close" class="fn">⌨</button><button id="less" class="fn">N −</button><button id="more" class="fn">N +</button><button id="send" class="go">Отправить</button></div>
+<script>
+  try {
+    var t = JSON.parse(KvaKlava.theme()), st = document.documentElement.style;
+    st.setProperty('--bg', t.background); st.setProperty('--key', t.key); st.setProperty('--text', t.keyText); st.setProperty('--fn', t.functionalKey);
+  } catch (e) {}
+  function $(id) { return document.getElementById(id); }
+  $('close').onclick = function () { KvaKlava.close(); };
+  var max = parseInt(KvaKlava.load('max') || '10', 10) || 10, last = null;
+  function rnd(n) { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+  function show(big, what, text) { $('big').textContent = big; $('what').textContent = what; last = text; KvaKlava.vibrate(); }
+  function drawN() { $('num').textContent = '🔢 1–' + max; }
+  $('coin').onclick = function () { var h = rnd(2) === 0; show(h ? 'Орёл' : 'Решка', 'Монетка', '🪙 Монетка: ' + (h ? 'орёл' : 'решка')); };
+  $('dice').onclick = function () { var d = rnd(6) + 1; show('⚀⚁⚂⚃⚄⚅'[d - 1] + ' ' + d, 'Кубик', '🎲 Кубик: ' + d); };
+  $('num').onclick = function () { var n = rnd(max) + 1; show(String(n), 'Число от 1 до ' + max, '🔢 Случайное число от 1 до ' + max + ': ' + n); };
+  function setMax(v) { max = Math.max(2, Math.min(1000, v)); KvaKlava.save('max', String(max)); drawN(); }
+  $('less').onclick = function () { setMax(max > 20 ? max - 10 : max - 1); };
+  $('more').onclick = function () { setMax(max >= 20 ? max + 10 : max + 1); };
+  $('send').onclick = function () { if (last) KvaKlava.insert(last + ' '); };
+  drawN();
+</script>
+</body>
+</html>

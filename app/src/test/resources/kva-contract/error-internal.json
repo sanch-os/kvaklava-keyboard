@@ -1,0 +1,24 @@
+{
+  "what": "Something went wrong inside the server. The answer says nothing about what.",
+  "request": {
+    "method": "GET",
+    "path": "/v1/me",
+    "headers": {
+      "authorization": "Bearer kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "x-kva-app": "4300"
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    },
+    "json": {
+      "error": {
+        "code": "internal",
+        "message": "Something went wrong on the server."
+      }
+    }
+  }
+}

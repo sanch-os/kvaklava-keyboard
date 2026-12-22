@@ -5,12 +5,14 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-data class HttpResponse(val code: Int, val body: String)
+/** [headers]: the names in lower case, the first value of each. */
+data class HttpResponse(val code: Int, val body: String, val headers: Map<String, String> = emptyMap())
 
 /** The only place the keyboard touches the network; faked in tests. */
 interface HttpTransport {
     fun post(url: String, headers: Map<String, String>, contentType: String, body: ByteArray): HttpResponse
     fun get(url: String, headers: Map<String, String>): HttpResponse
+    fun delete(url: String, headers: Map<String, String>): HttpResponse
 }
 
 class UrlConnectionTransport(
@@ -32,10 +34,14 @@ class UrlConnectionTransport(
         }
     }
 
-    override fun get(url: String, headers: Map<String, String>): HttpResponse {
+    override fun get(url: String, headers: Map<String, String>): HttpResponse = bodiless("GET", url, headers)
+
+    override fun delete(url: String, headers: Map<String, String>): HttpResponse = bodiless("DELETE", url, headers)
+
+    private fun bodiless(method: String, url: String, headers: Map<String, String>): HttpResponse {
         val connection = open(url, headers)
         try {
-            connection.requestMethod = "GET"
+            connection.requestMethod = method
             return read(connection)
         } finally {
             connection.disconnect()
@@ -57,6 +63,12 @@ class UrlConnectionTransport(
         // errorStream is null when the server sent an error status without a body
         val stream = if (code in 200..299) connection.inputStream else connection.errorStream
         val body = stream?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
-        return HttpResponse(code, body)
+        // the status line comes in this map too, under no name
+        val headers = buildMap {
+            connection.headerFields.forEach { (name, values) ->
+                if (name != null && values.isNotEmpty()) putIfAbsent(name.lowercase(), values.first())
+            }
+        }
+        return HttpResponse(code, body, headers)
     }
 }

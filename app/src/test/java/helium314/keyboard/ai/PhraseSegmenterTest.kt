@@ -49,6 +49,15 @@ class PhraseSegmenterTest {
         assertEquals(Event.PHRASE_END, events[49])
     }
 
+    // the subscription's server takes pieces of up to 90 seconds and 4 MiB; nothing needs cutting for it
+    @Test fun `with the usual settings speech without a pause is cut long before the 90th second`() {
+        val usual = PhraseSegmenter(rate)
+        val chunk = chunk(5000)
+        val cutAt = (1..900).first { usual.feed(chunk, chunk.size) == Event.PHRASE_END }
+        assertEquals(250, cutAt) // 25 seconds
+        assertTrue(cutAt * chunk.size + 44 < 4 * 1024 * 1024)
+    }
+
     @Test fun `the next phrase starts empty but quiet time keeps counting from the last speech`() {
         feed(5000, 10)
         feed(20, 10)

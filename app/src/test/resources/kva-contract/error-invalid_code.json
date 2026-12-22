@@ -1,0 +1,28 @@
+{
+  "what": "There is no such code.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/devices",
+    "headers": {
+      "x-kva-app": "4300",
+      "content-type": "application/json"
+    },
+    "json": {
+      "code": "KVA-0000-0000-0000-0000",
+      "device": "install-0123456789abcdef"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    },
+    "json": {
+      "error": {
+        "code": "invalid_code",
+        "message": "There is no such code."
+      }
+    }
+  }
+}

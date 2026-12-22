@@ -49,6 +49,7 @@ val CREDITS = listOf(
         Credit("Kotlin, kotlinx.coroutines, kotlinx.serialization", "JetBrains", Licence.APACHE_2),
         Credit("ColorPicker Compose", "skydoves", Licence.APACHE_2),
         Credit("Reorderable", "Calvin Liang", Licence.APACHE_2),
+        Credit("ZXing core", "ZXing authors", Licence.APACHE_2),
     )),
     CreditGroup(R.string.kva_licenses_group_models, listOf(
         Credit("Vosk small Russian", "Alpha Cephei", Licence.APACHE_2),

@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.ai
 
+import java.io.IOException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -54,6 +57,7 @@ class AiControllerTest {
     private var fieldCanSend = false
     private var micGranted = true
     private var connected = true
+    private var subscription = false
 
     private val controller = AiController(CoroutineScope(Dispatchers.Unconfined), object : AiController.Env {
         override fun config() = config
@@ -63,6 +67,7 @@ class AiControllerTest {
         override fun canSend() = fieldCanSend
         override fun hasMicPermission() = micGranted
         override fun speechLanguageTag() = "ru-RU"
+        override fun canAskModel(config: AiConfig) = subscription || super.canAskModel(config)
     }) { states += it }
 
     private fun failure() = (states.last() as AiUiState.Failed).error
@@ -220,6 +225,61 @@ class AiControllerTest {
         assertEquals("", ops.text)
     }
 
+    // --- words for an empty field are never lost: without the model they go in as heard ---
+
+    @Test fun `dictation that cannot reach the model writes the words as heard`() {
+        emptyField()
+        backend.failure = AiException.Network(java.io.IOException("offline"))
+        controller.start()
+        say("увидимся завтра")
+        assertEquals("увидимся завтра", ops.text)
+        val done = states.last() as AiUiState.Done
+        assertTrue(done.missed is AiException.Network)
+        assertTrue(done.canUndo)
+        controller.undo()
+        assertEquals("", ops.text)
+    }
+
+    @Test fun `an empty answer to dictation also leaves the words as heard`() {
+        emptyField()
+        backend.answer = "  "
+        controller.start()
+        say("увидимся завтра")
+        assertEquals("увидимся завтра", ops.text)
+        assertTrue((states.last() as AiUiState.Done).missed is AiException.BadResponse)
+    }
+
+    @Test fun `words written as heard are never sent by themselves`() {
+        config = config.copy(autoSend = true)
+        fieldCanSend = true
+        emptyField()
+        backend.failure = AiException.Timeout()
+        controller.start()
+        say("увидимся завтра")
+        assertEquals(0, ops.sendCalls)
+        assertFalse((states.last() as AiUiState.Done).sent)
+    }
+
+    @Test fun `cancel during a dictation request writes nothing`() {
+        emptyField()
+        backend.gate = CompletableDeferred()
+        controller.start()
+        say("увидимся завтра")
+        controller.cancel()
+        backend.gate!!.complete(Unit)
+        assertEquals("", ops.text)
+        assertEquals(AiUiState.Idle, states.last())
+    }
+
+    @Test fun `the subscription's own refusal is not hidden by writing the words as heard`() {
+        emptyField()
+        backend.failure = AiException.Subscription(KvaProblem.KVA_OUT, 0)
+        controller.start()
+        say("увидимся завтра")
+        assertEquals("", ops.text)
+        assertTrue((states.last() as AiUiState.Failed).error is AiException.Subscription)
+    }
+
     @Test fun `auto send fires only when enabled and the field supports it`() {
         config = config.copy(autoSend = true)
         emptyField()
@@ -254,11 +314,114 @@ class AiControllerTest {
         assertEquals(AiUiState.Listening(VoiceMode.INPUT, ""), states.last())
     }
 
+    @Test fun `without a key the model is still asked when the subscription can answer`() {
+        config = config.copy(apiKey = "")
+        subscription = true
+        emptyField()
+        backend.answer = "Увидимся завтра."
+        controller.start()
+        say("увидимся завтра")
+        assertEquals(AiUiState.Done(canUndo = true, sent = false), states.last())
+        assertEquals(1, backend.prompts.size)
+        assertEquals("Увидимся завтра.", ops.text)
+    }
+
+    @Test fun `without a key the subscription also changes the text that is in the field`() {
+        config = config.copy(apiKey = "")
+        subscription = true
+        backend.answer = "Привет, как дела?"
+        controller.start()
+        assertEquals(AiUiState.Listening(VoiceMode.EDIT, ""), states.last())
+        say("исправь ошибки")
+        assertEquals("Привет, как дела?", ops.text)
+    }
+
+    @Test fun `the last exchange is kept for a complaint and dropped at the next press`() {
+        emptyField()
+        backend.answer = "Увидимся завтра."
+        assertNull(controller.lastExchange)
+        controller.start()
+        say("увидимся завтра")
+        assertEquals("Увидимся завтра.", controller.lastExchange!!.answer)
+        assertTrue(controller.lastExchange!!.request.contains("увидимся завтра"))
+        controller.start()
+        assertNull(controller.lastExchange)
+    }
+
+    @Test fun `the exchange of an instruction holds the text it was about`() {
+        backend.answer = "Привет, как дела?"
+        controller.start()
+        say("исправь ошибки")
+        assertTrue(controller.lastExchange!!.request.contains("привет как дила"))
+        assertEquals("Привет, как дела?", controller.lastExchange!!.answer)
+    }
+
+    @Test fun `the exchange does not outlive the message it belongs to`() {
+        emptyField()
+        controller.start()
+        say("увидимся завтра")
+        controller.dismissMessage()
+        assertNull(controller.lastExchange)
+        controller.start()
+        say("ещё раз")
+        controller.undo()
+        assertNull(controller.lastExchange)
+    }
+
+    @Test fun `plain dictation and a failed request leave nothing to complain about`() {
+        config = config.copy(apiKey = "")
+        emptyField()
+        controller.start()
+        say("hello there")
+        assertNull(controller.lastExchange)
+        config = config.copy(apiKey = "k")
+        backend.failure = AiException.Timeout()
+        controller.start()
+        say("hello again")
+        assertTrue(states.last() is AiUiState.Failed)
+        assertNull(controller.lastExchange)
+    }
+
     @Test fun `a local server needs no api key`() {
         config = config.copy(apiKey = "", baseUrl = "http://localhost:11434/v1")
         emptyField()
         controller.start()
         assertEquals(AiUiState.Listening(VoiceMode.INPUT, ""), states.last())
+    }
+
+    // --- "Try again" on the frog's screen ---
+
+    @Test fun `try again after a network error sends the same request without listening again`() {
+        backend.failure = AiException.Network(IOException("down"))
+        controller.start()
+        say("переведи")
+        assertTrue(failure() is AiException.Network)
+        backend.failure = null
+        backend.answer = "Hi"
+        val recording = speech.listener
+        controller.retry()
+        assertEquals(2, backend.prompts.size)
+        assertEquals(backend.prompts[0], backend.prompts[1])
+        assertEquals("Hi", ops.text)
+        assertSame("no new recording", recording, speech.listener)
+        assertTrue(states.last() is AiUiState.Done)
+    }
+
+    @Test fun `try again after silence listens anew`() {
+        controller.start()
+        say("  ")
+        controller.retry()
+        assertEquals(AiUiState.Listening(VoiceMode.EDIT, ""), states.last())
+    }
+
+    @Test fun `only a slip of the network or of the voice is worth trying again`() {
+        assertTrue(AiException.NoSpeech().retryable)
+        assertTrue(AiException.Network(IOException()).retryable)
+        assertTrue(AiException.Timeout().retryable)
+        assertFalse(AiException.Unauthorized().retryable)
+        assertFalse(AiException.NoApiKey().retryable)
+        assertFalse(AiException.MicPermission().retryable)
+        assertFalse(AiException.TextTooLong().retryable)
     }
 
     @Test fun `silence is reported as no speech`() {

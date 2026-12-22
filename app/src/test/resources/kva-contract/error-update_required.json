@@ -1,0 +1,28 @@
+{
+  "what": "The app is older than the server still talks to.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/devices",
+    "headers": {
+      "x-kva-app": "4219",
+      "content-type": "application/json"
+    },
+    "json": {
+      "code": "KVA-SAMP-1E00-C0DE-0000",
+      "device": "install-0123456789abcdef"
+    }
+  },
+  "response": {
+    "status": 426,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    },
+    "json": {
+      "error": {
+        "code": "update_required",
+        "message": "This version of the app is too old for the server."
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "what": "A complaint about an answer. The texts go only if the person chose to send them.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/reports",
+    "headers": {
+      "x-kva-app": "4300",
+      "content-type": "application/json"
+    },
+    "json": {
+      "category": "inaccurate",
+      "comment": "Исправил не то слово",
+      "texts": {
+        "request": "превет мир",
+        "answer": "Привет, мир!"
+      }
+    }
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "cache-control": "no-store"
+    }
+  }
+}

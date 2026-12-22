@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KvaKlava widgets: only the copy of a widget being shared can be read from outside -->
+<paths>
+    <cache-path name="shared_widgets" path="shared_widgets/"/>
+</paths>

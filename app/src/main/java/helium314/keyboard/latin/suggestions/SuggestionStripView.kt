@@ -63,6 +63,7 @@ import kotlin.math.abs
 import kotlin.math.min
 import androidx.core.view.isGone
 import helium314.keyboard.latin.utils.onClickToolbarKey
+import helium314.keyboard.latin.utils.getCodeForToolbarKey
 import helium314.keyboard.latin.utils.onLongClickToolbarKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -105,6 +106,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             colors.setBackground(word, ColorType.STRIP_BACKGROUND)
             wordViews.add(word)
             val divider = inflater.inflate(R.layout.suggestion_divider, null)
+            // AI-Klava: the words lie on the strip's plate, so the lines between them only showed on an empty strip
+            divider.visibility = View.INVISIBLE
             dividerViews.add(divider)
             val info = TextView(context, null, R.attr.suggestionWordStyle)
             info.setTextColor(colors.get(ColorType.KEY_TEXT))
@@ -164,7 +167,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             toolbar.addView(button)
         }
         for (pinnedKey in getPinnedToolbarKeys(context.prefs())) {
-            if (pinnedKey == ToolbarKey.AI && helium314.keyboard.ai.Quota.DEMO) pinnedKeys.addView(aiCounter(colors)) // AI-Klava
+            if (pinnedKey == ToolbarKey.AI && helium314.keyboard.ai.KvaBuild.available) pinnedKeys.addView(aiCounter(colors)) // KvaKlava
             val button = createToolbarKey(context, pinnedKey)
             button.layoutParams = toolbarKeyLayoutParams
             setupKey(button, colors)
@@ -231,6 +234,33 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         suggestionsStrip.layoutDirection = newLayoutDirection
     }
 
+    /** KvaKlava widgets: a button widget as the top bar shows it: its emoji, pale while its page is still at work. */
+    class WidgetButton(val icon: String, val title: String, val busy: Boolean, val onPress: () -> Unit)
+
+    /**
+     * KvaKlava widgets: the button widgets stand before the pinned keys. A tap presses the widget and nothing opens.
+     * Called by WidgetHost whenever the set changes; an empty list takes them all away.
+     */
+    fun setWidgetButtons(buttons: List<WidgetButton>) {
+        for (i in pinnedKeys.childCount - 1 downTo 0) if (pinnedKeys.getChildAt(i).tag == WIDGET_BUTTON_TAG) pinnedKeys.removeViewAt(i)
+        buttons.forEachIndexed { index, button ->
+            pinnedKeys.addView(TextView(context).apply {
+                tag = WIDGET_BUTTON_TAG
+                text = button.icon
+                contentDescription = button.title
+                gravity = android.view.Gravity.CENTER
+                setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 22f)
+                setTextColor(Color.BLACK) // an emoji keeps its own colours; this only keeps a plain sign visible
+                alpha = if (button.busy) 0.4f else 1f
+                layoutParams = LinearLayout.LayoutParams(toolbarKeyLayoutParams.width, LinearLayout.LayoutParams.MATCH_PARENT)
+                setOnClickListener {
+                    AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, this, HapticEvent.KEY_PRESS)
+                    button.onPress()
+                }
+            }, index)
+        }
+    }
+
     fun setToolbarVisibility(toolbarVisible: Boolean) {
         pinnedKeys.isVisible = !toolbarVisible
         suggestionsStrip.isVisible = !toolbarVisible
@@ -254,6 +284,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         )
         isExternalSuggestionVisible = false
         updateKeys()
+        // KvaKlava 0.4: an empty list comes often while the field settles; the hint stays through it, words end it
+        hintView?.let { if (suggestions.isEmpty) putHint(it) else hintView = null }
     }
 
     fun setExternalSuggestionView(view: View?, addCloseButton: Boolean) {
@@ -334,6 +366,10 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
 
     override fun onClick(view: View) {
         val tag = view.tag
+        if (tag == ToolbarKey.AI && helium314.keyboard.ai.AiPrefs.frogSpot(context) == helium314.keyboard.ai.FrogSpot.FROG)
+            hintLearned(helium314.keyboard.ai.KeyHint.TAP) // KvaKlava: the first hint is done with
+        if (tag == ToolbarKey.AI && spotTap(view)) return // KvaKlava: the key may be the settings or the plus now
+        if (tag == ToolbarKey.AI && dictationTap(view)) return // KvaKlava
         if (tag is ToolbarKey) {
             onClickToolbarKey(view) { listener.onCodeInput(it, Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE, false) }
             return
@@ -370,16 +406,29 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
 
     @SuppressLint("ClickableViewAccessibility") // the tap itself is still handled by the click listener
     private fun onLongClickToolbarKey(view: View) {
-        val tag = view.tag as? ToolbarKey ?: return
+        var tag = view.tag as? ToolbarKey ?: return
+        if (tag == ToolbarKey.AI) when (helium314.keyboard.ai.AiPrefs.frogSpot(context)) {
+            helium314.keyboard.ai.FrogSpot.SETTINGS -> return // the settings key has nothing to hold
+            helium314.keyboard.ai.FrogSpot.WIDGETS -> tag = ToolbarKey.WIDGETS // held like the plus itself
+            helium314.keyboard.ai.FrogSpot.FROG -> Unit
+        }
         if (tag == ToolbarKey.AI) { // AI-Klava: hold the frog to speak, let go to finish
             val ime = listener as? helium314.keyboard.latin.LatinIME ?: return
             AudioAndHapticFeedbackManager.getInstance().performHapticFeedback(this, HapticEvent.KEY_LONG_PRESS)
             val switcher = helium314.keyboard.keyboard.KeyboardSwitcher.getInstance()
-            // text in the field: the words are a request about it; an empty field: dictation on the phone
+            // the dictation frog writes down on the phone; the others ask whoever they are, without the big screen
             val request = helium314.keyboard.ai.HoldDictation.action(ime) == helium314.keyboard.ai.HoldAction.REQUEST
+            // what the run said last, and what to do with it once the finger is up
+            var ended: helium314.keyboard.ai.HeldLook? = null
+            var onEnd: ((helium314.keyboard.ai.HeldLook) -> Unit)? = null
             if (request) {
-                switcher.startAiVoice()
-                if (!switcher.isAiListening) return
+                val started = switcher.startAiHeld { look ->
+                    if (look == helium314.keyboard.ai.HeldLook.HAPPY || look == helium314.keyboard.ai.HeldLook.FAILED) {
+                        ended = look
+                        onEnd?.invoke(look)
+                    }
+                }
+                if (!started) return
             } else if (!helium314.keyboard.ai.HoldDictation.start(ime)) return
             view.isActivated = true
             // the held frog sings on a green glow: its mouth opens and shuts and the glow pulses for as long as the
@@ -420,13 +469,52 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
                     held.removeCallbacks(sing)
                     held.background = oldBackground
                     key?.clearColorFilter()
-                    held.animate().scaleX(1f).scaleY(1f).setDuration(180).start()
-                    // a pleased face for a moment says the words were taken
-                    key?.setImageResource(skin.happy)
-                    held.postDelayed({ hideFrogInPasswords() }, 700)
-                    if (request) switcher.stopAiListening() else helium314.keyboard.ai.HoldDictation.stop()
+                    held.animate().scaleX(1f).scaleY(1f).setDuration(helium314.keyboard.ai.Motion.SHORT).start()
+                    // a face for a moment says how it went: pleased when the words were taken, closed when not
+                    fun finish(look: helium314.keyboard.ai.HeldLook) {
+                        held.animate().cancel()
+                        held.alpha = 1f
+                        key?.setImageResource(if (look == helium314.keyboard.ai.HeldLook.FAILED) skin.closed else skin.happy)
+                        held.postDelayed({ hideFrogInPasswords() }, 700)
+                    }
+                    if (!request) {
+                        helium314.keyboard.ai.HoldDictation.stop()
+                        finish(helium314.keyboard.ai.HeldLook.HAPPY)
+                    } else {
+                        switcher.stopAiHeld()
+                        val already = ended
+                        if (already != null) finish(already)
+                        else {
+                            // the frog thinks: it breathes slowly until the answer is in the field
+                            key?.setImageResource(skin.closed)
+                            held.animate().alpha(0.45f).setDuration(600).withEndAction(object : Runnable {
+                                override fun run() {
+                                    if (ended != null) return
+                                    held.animate().alpha(if (held.alpha < 0.7f) 1f else 0.45f).setDuration(600).withEndAction(this).start()
+                                }
+                            }).start()
+                            onEnd = { look -> held.post { finish(look) } }
+                        }
+                    }
                     held.isActivated = false
-                    held.setOnTouchListener(null)
+                    held.setOnTouchListener(frogSwipes)
+                }
+                false
+            }
+            return
+        }
+        if (tag == ToolbarKey.WIDGETS) { // KvaKlava widgets: hold "+", slide to a widget, let go to open it
+            AudioAndHapticFeedbackManager.getInstance().performHapticFeedback(this, HapticEvent.KEY_LONG_PRESS)
+            val location = IntArray(2).also { view.getLocationOnScreen(it) }
+            helium314.keyboard.widgets.WidgetHost.startHold(location[0] + view.width / 2f)
+            view.setOnTouchListener { held, event ->
+                when (event.action) {
+                    MotionEvent.ACTION_MOVE -> helium314.keyboard.widgets.WidgetHost.holdMove(event.rawX)
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                        helium314.keyboard.widgets.WidgetHost.endHold()
+                        // the frog key in its plus place keeps listening for the swipe that brings the frog back
+                        held.setOnTouchListener(if (held.tag == ToolbarKey.AI) frogSwipes else null)
+                    }
                 }
                 false
             }
@@ -573,11 +661,264 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         hideFrogInPasswords()
     }
 
+    /** AI-Klava: the frog's face with the sign of the frog picked now in its corner. */
+    private fun frogFace(): Drawable? {
+        // sideways the key is the settings or the widgets' plus, drawn as those keys are
+        val other = when (helium314.keyboard.ai.AiPrefs.frogSpot(context)) {
+            helium314.keyboard.ai.FrogSpot.SETTINGS -> ToolbarKey.SETTINGS
+            helium314.keyboard.ai.FrogSpot.WIDGETS -> ToolbarKey.WIDGETS
+            helium314.keyboard.ai.FrogSpot.FROG -> null
+        }
+        if (other != null) return KeyboardIconsSet.instance.getNewDrawable(other.name, context)
+            ?.also { Settings.getValues().mColors.setColor(it, ColorType.TOOL_BAR_KEY) }
+        val face = androidx.core.content.ContextCompat.getDrawable(context, helium314.keyboard.ai.FrogSkin.of(context).closed) ?: return null
+        return helium314.keyboard.ai.FrogBadge.wear(context, face, helium314.keyboard.ai.pickedFrog(context))
+    }
+
+    /**
+     * AI-Klava: a swipe that starts on the frog belongs to it. Up and down pick the next or the previous frog;
+     * sideways the key turns into the settings (left) or the widgets' plus (right) and back. The strip never sees such a swipe,
+     * so a swipe down on the frog does not hide the keyboard; anywhere else on the strip it still does.
+     * A finger that moves less than the slop taps or holds as before.
+     */
+    // made on first use: the keys are set up from init, before any property further down is filled in
+    private var frogSwipesMade: View.OnTouchListener? = null
+    private val frogSwipes: View.OnTouchListener get() = frogSwipesMade ?: makeFrogSwipes().also { frogSwipesMade = it }
+
+    private fun makeFrogSwipes(): View.OnTouchListener = object : View.OnTouchListener {
+        private var downX = 0f
+        private var downY = 0f
+        private var swipe: helium314.keyboard.ai.FrogSwipe? = null
+
+        @SuppressLint("ClickableViewAccessibility")
+        override fun onTouch(view: View, event: MotionEvent): Boolean {
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downX = event.rawX
+                    downY = event.rawY
+                    swipe = null
+                    view.parent?.requestDisallowInterceptTouchEvent(true)
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    if (swipe == null) swipe = helium314.keyboard.ai.frogSwipe(event.rawX - downX, event.rawY - downY, 24.dpToPx(resources).toFloat())
+                    if (swipe != null) {
+                        view.cancelLongPress()
+                        view.isPressed = false
+                        return true
+                    }
+                }
+                MotionEvent.ACTION_UP -> {
+                    val done = swipe ?: return false
+                    swipe = null
+                    onFrogSwipe(view, done)
+                    return true // no tap after a swipe
+                }
+                MotionEvent.ACTION_CANCEL -> swipe = null
+            }
+            return false
+        }
+    }
+
+    /**
+     * KvaKlava: with the dictation frog picked a tap needs no screen: the first tap starts writing down on the phone,
+     * the next one stops. The frog breathes with an open mouth meanwhile. @return false when the tap is not for it
+     */
+    private fun dictationTap(view: View): Boolean {
+        val ime = listener as? helium314.keyboard.latin.LatinIME ?: return false
+        val switcher = helium314.keyboard.keyboard.KeyboardSwitcher.getInstance()
+        if (switcher.isShowingAiPanel) return false
+        val dictation = helium314.keyboard.ai.HoldDictation
+        if (dictation.isRunning) {
+            dictation.stop()
+            return true
+        }
+        if (helium314.keyboard.ai.pickedFrog(context) != helium314.keyboard.ai.Frog.DICTATION) return false
+        AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, this, HapticEvent.KEY_PRESS)
+        if (!dictation.start(ime)) return true
+        val key = view as? ImageButton
+        key?.setImageResource(helium314.keyboard.ai.FrogSkin.of(context).open)
+        view.animate().alpha(0.5f).setDuration(600).withEndAction(object : Runnable {
+            override fun run() {
+                if (!dictation.isRunning) {
+                    view.alpha = 1f
+                    hideFrogInPasswords()
+                    return
+                }
+                view.animate().alpha(if (view.alpha < 0.75f) 1f else 0.5f).setDuration(600).withEndAction(this).start()
+            }
+        }).start()
+        return true
+    }
+
+    private fun onFrogSwipe(view: View, swipe: helium314.keyboard.ai.FrogSwipe) {
+        val switcher = helium314.keyboard.keyboard.KeyboardSwitcher.getInstance()
+        when (swipe) {
+            helium314.keyboard.ai.FrogSwipe.UP, helium314.keyboard.ai.FrogSwipe.DOWN -> {
+                hintLearned(helium314.keyboard.ai.KeyHint.FROGS)
+                // the frogs are picked on the frog: from the settings or the plus a swipe sideways brings it back
+                if (helium314.keyboard.ai.AiPrefs.frogSpot(context) != helium314.keyboard.ai.FrogSpot.FROG) {
+                    switcher.showToast(context.getString(R.string.ai_spot_back_hint), true)
+                    return
+                }
+                val step = if (swipe == helium314.keyboard.ai.FrogSwipe.UP) 1 else -1
+                val available = helium314.keyboard.ai.frogsOn(context)
+                if (available.size < 2) {
+                    switcher.showToast(context.getString(R.string.ai_frog_only_one), true)
+                    return
+                }
+                val next = helium314.keyboard.ai.nextFrog(helium314.keyboard.ai.pickedFrog(context), available, step)
+                helium314.keyboard.ai.AiPrefs.saveFrog(context, next)
+                AudioAndHapticFeedbackManager.getInstance().performHapticFeedback(this, HapticEvent.KEY_LONG_PRESS)
+                hideFrogInPasswords() // puts the new sign on the face
+                view.contentDescription = context.getString(helium314.keyboard.ai.FrogBadge.name(next))
+                switcher.showToast(context.getString(helium314.keyboard.ai.FrogBadge.name(next)), true)
+            }
+            helium314.keyboard.ai.FrogSwipe.LEFT, helium314.keyboard.ai.FrogSwipe.RIGHT -> {
+                hintLearned(helium314.keyboard.ai.KeyHint.SIDE)
+                val next = helium314.keyboard.ai.nextSpot(helium314.keyboard.ai.AiPrefs.frogSpot(context), swipe) ?: return
+                helium314.keyboard.ai.AiPrefs.saveFrogSpot(context, next)
+                AudioAndHapticFeedbackManager.getInstance().performHapticFeedback(this, HapticEvent.KEY_LONG_PRESS)
+                hideFrogInPasswords() // puts the new face on the key
+                val name = spotName(next)
+                view.contentDescription = name
+                switcher.showToast(name, true)
+            }
+        }
+    }
+
+    /** What the frog key is called in its [spot]: the settings, the widgets, or the frog picked now. */
+    private fun spotName(spot: helium314.keyboard.ai.FrogSpot): String = when (spot) {
+        helium314.keyboard.ai.FrogSpot.SETTINGS -> context.getString(R.string.settings)
+        helium314.keyboard.ai.FrogSpot.WIDGETS -> context.getString(R.string.widgets)
+        helium314.keyboard.ai.FrogSpot.FROG -> context.getString(helium314.keyboard.ai.FrogBadge.name(helium314.keyboard.ai.pickedFrog(context)))
+    }
+
+    /** KvaKlava: a tap on the frog key in its settings or plus place does what that key does. @return false on the frog */
+    private fun spotTap(view: View): Boolean {
+        val other = when (helium314.keyboard.ai.AiPrefs.frogSpot(context)) {
+            helium314.keyboard.ai.FrogSpot.SETTINGS -> ToolbarKey.SETTINGS
+            helium314.keyboard.ai.FrogSpot.WIDGETS -> ToolbarKey.WIDGETS
+            helium314.keyboard.ai.FrogSpot.FROG -> return false
+        }
+        AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, view, HapticEvent.KEY_PRESS)
+        val code = getCodeForToolbarKey(other)
+        if (code != KeyCode.UNSPECIFIED) listener.onCodeInput(code, Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE, false)
+        return true
+    }
+
+    /**
+     * AI-Klava: the frog blinks hello as the keyboard opens in a field (design of 2026-12-18, Ж8). It waits until the
+     * keyboard has slid in; it stays still in password fields, while held, and more often than [FrogHello] allows.
+     */
+    fun frogHello() {
+        postDelayed({ showFrogHint() }, HINT_DELAY_MS)
+        postDelayed({
+            if (helium314.keyboard.ai.AiPrefs.frogSpot(context) != helium314.keyboard.ai.FrogSpot.FROG) return@postDelayed
+            val key = listOf(pinnedKeys, toolbar).mapNotNull { it.findViewWithTag<View>(ToolbarKey.AI) as? ImageButton }
+                .firstOrNull { it.isShown } ?: return@postDelayed
+            val now = android.os.SystemClock.elapsedRealtime()
+            val password = Settings.getValues().mInputAttributes.mIsPasswordField
+            val hello = helium314.keyboard.ai.FrogHello
+            if (key.isActivated || !hello.isDue(now, hello.lastAt, password, helium314.keyboard.ai.animationsEnabled(context)))
+                return@postDelayed
+            hello.lastAt = now
+            val skin = helium314.keyboard.ai.FrogSkin.of(context)
+            val open = helium314.keyboard.ai.FrogBlink.start(key, skin)
+            val blink = key.drawable
+            // only if nothing else took the key meanwhile: a hold, or a password field that hides the frog
+            key.postDelayed({ if (key.drawable === blink && !key.isActivated) key.setImageResource(skin.closed) }, open)
+        }, HELLO_DELAY_MS)
+    }
+
+    /** KvaKlava 0.4: the hint in the empty strip now, if one is up. */
+    private var hintView: View? = null
+
+    /**
+     * KvaKlava 0.4: a green note in the empty strip with an arrow to the frog, one at a time in the first days
+     * ([helium314.keyboard.ai.KeyHints]). Words arriving in the strip clear it away like any other content.
+     */
+    private fun showFrogHint() {
+        // an empty strip still holds blank word places: no words is what counts
+        if (!isShown || toolbarContainer.isVisible || !suggestionsStrip.isShown || !suggestedWords.isEmpty || isExternalSuggestionVisible) return
+        if (Settings.getValues().mInputAttributes.mIsPasswordField) return
+        pinnedKeys.findViewWithTag<View>(ToolbarKey.AI)?.takeIf { it.isShown } ?: return
+        val onFrog = helium314.keyboard.ai.AiPrefs.frogSpot(context) == helium314.keyboard.ai.FrogSpot.FROG
+        val counterShown = pinnedKeys.findViewWithTag<View>(COUNTER_TAG)?.isShown == true
+        val hint = helium314.keyboard.ai.nextHint(helium314.keyboard.ai.KeyHints.times(context)) {
+            when (it) {
+                helium314.keyboard.ai.KeyHint.TAP, helium314.keyboard.ai.KeyHint.SIDE -> onFrog
+                helium314.keyboard.ai.KeyHint.FROGS -> onFrog && helium314.keyboard.ai.frogsOn(context).size > 1
+                helium314.keyboard.ai.KeyHint.CROAKS -> counterShown
+            }
+        } ?: return
+        helium314.keyboard.ai.KeyHints.shown(context, hint)
+        val density = resources.displayMetrics.density
+        val rtl = suggestionsStrip.layoutDirection == LAYOUT_DIRECTION_RTL
+        val words = context.getString(when (hint) {
+            helium314.keyboard.ai.KeyHint.TAP -> R.string.ai_hint_tap
+            helium314.keyboard.ai.KeyHint.FROGS -> R.string.ai_hint_frogs
+            helium314.keyboard.ai.KeyHint.SIDE -> R.string.ai_hint_side
+            helium314.keyboard.ai.KeyHint.CROAKS -> R.string.ai_hint_croaks
+        })
+        val note = TextView(context).apply {
+            text = words + if (rtl) "  ←" else "  →" // the frog is at the end of the strip
+            setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 16f)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
+            setTextColor(android.graphics.Color.WHITE)
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            // the dark frog green: white words on it read at 5.1:1
+            background = GradientDrawable().apply { cornerRadius = 16 * density; setColor(0xFF2E7D32.toInt()) }
+            setPadding((14 * density).toInt(), (6 * density).toInt(), (14 * density).toInt(), (6 * density).toInt())
+        }
+        val holder = android.widget.FrameLayout(context).apply {
+            layoutParams = LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
+            addView(note, android.widget.FrameLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT,
+                android.view.Gravity.END or android.view.Gravity.CENTER_VERTICAL))
+            setOnClickListener { hintLearned(hint) }
+            contentDescription = words
+        }
+        putHint(holder)
+        hintView = holder
+        val toward = (if (rtl) -1 else 1) * 8 * density
+        if (helium314.keyboard.ai.animationsEnabled(context)) {
+            note.alpha = 0f
+            note.translationX = -3 * toward
+            note.animate().alpha(1f).translationX(0f).setDuration(320).withEndAction {
+                // two small nudges toward the frog: "there"
+                android.animation.ObjectAnimator.ofFloat(note, View.TRANSLATION_X, 0f, toward, 0f, toward, 0f)
+                    .setDuration(900).start()
+            }.start()
+        }
+        holder.postDelayed({ if (hintView === holder) dropHint() }, HINT_SHOWN_MS)
+    }
+
+    /** The hint takes the whole strip: the blank word places would share the room with it. */
+    private fun putHint(holder: View) {
+        (holder.parent as? ViewGroup)?.removeView(holder)
+        suggestionsStrip.removeAllViews()
+        suggestionsStrip.addView(holder)
+    }
+
+    /** The person did what [hint] is about, or tapped it: it goes away and is not shown again. */
+    private fun hintLearned(hint: helium314.keyboard.ai.KeyHint) {
+        helium314.keyboard.ai.KeyHints.learned(context, hint)
+        dropHint()
+    }
+
+    private fun dropHint() {
+        val holder = hintView ?: return
+        hintView = null
+        if (holder.parent == null) return // words came into the strip and cleared it already
+        holder.animate().alpha(0f).setDuration(200).withEndAction { (holder.parent as? ViewGroup)?.removeView(holder) }.start()
+    }
+
     /** AI-Klava: the frog does not work in password fields, and shows it: only its eyes stay above the water. */
     private fun hideFrogInPasswords() {
-        val hidden = Settings.getValues().mInputAttributes.mIsPasswordField
+        val hidden = Settings.getValues().mInputAttributes.mIsPasswordField &&
+            helium314.keyboard.ai.AiPrefs.frogSpot(context) == helium314.keyboard.ai.FrogSpot.FROG
         for (key in listOf(toolbar, pinnedKeys).mapNotNull { it.findViewWithTag<View>(ToolbarKey.AI) as? ImageButton }) {
-            val face = androidx.core.content.ContextCompat.getDrawable(context, helium314.keyboard.ai.FrogSkin.of(context).closed) ?: continue
+            val face = frogFace() ?: continue
             if (hidden) {
                 key.setImageDrawable(android.graphics.drawable.ClipDrawable(face, android.view.Gravity.TOP, android.graphics.drawable.ClipDrawable.VERTICAL).apply { level = 4600 })
                 key.alpha = 0.6f
@@ -631,7 +972,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         if (view.tag == ToolbarKey.AI) {
             // the same face as in the lessons, as large as the strip lets it be
             view.background = null
-            view.setImageResource(helium314.keyboard.ai.FrogSkin.of(context).closed)
+            view.setImageDrawable(frogFace())
+            view.setOnTouchListener(frogSwipes)
             view.scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
             val pad = (3 * resources.displayMetrics.density).toInt()
             view.setPadding(0, pad, 0, pad)
@@ -648,7 +990,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     private fun kvaLook(colors: Colors) {
         val density = resources.displayMetrics.density
         val plate = GradientDrawable().apply {
-            cornerRadius = 18 * density
+            cornerRadius = helium314.keyboard.ai.Motion.RADIUS_MEDIUM * density
             setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(colors.get(ColorType.KEY_BACKGROUND), 0xB0))
         }
         val under = android.graphics.drawable.ColorDrawable(colors.get(ColorType.STRIP_BACKGROUND))
@@ -662,26 +1004,16 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         colors.setColor(toolbarExpandKey, ColorType.TOOL_BAR_KEY)
     }
 
-    /** A small rounded button: a hint of the text colour, stronger while pressed. Insets are in dp. */
-    private fun chip(colors: Colors, insetX: Int, insetY: Int, resting: Int = 0x1F): Drawable {
-        val density = resources.displayMetrics.density
-        val ink = colors.get(ColorType.KEY_TEXT)
-        fun plate(alpha: Int) = GradientDrawable().apply {
-            cornerRadius = 8 * density
-            setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(ink, alpha))
-        }
-        val states = android.graphics.drawable.StateListDrawable().apply {
-            addState(intArrayOf(android.R.attr.state_pressed), plate(0x48))
-            addState(intArrayOf(), plate(resting))
-        }
-        return InsetDrawable(states, (insetX * density).toInt(), (insetY * density).toInt(), (insetX * density).toInt(), (insetY * density).toInt())
-    }
-
-    /** AI-Klava: how many requests are left (the demo allowance, see Quota), right next to the frog. */
+    /**
+     * KvaKlava: how many presses of the frog the subscription has left today, right next to the frog.
+     * A full day stays quiet: the number appears only when few are left.
+     */
     private fun aiCounter(colors: Colors): TextView {
+        val store = helium314.keyboard.ai.kvaStore(context)
+        // a filled plate: dark on amber while few are left, white on red at zero
+        val plate = android.graphics.drawable.GradientDrawable().apply { cornerRadius = 8 * resources.displayMetrics.density }
         val counter = TextView(context).apply {
-            setTextColor(colors.get(ColorType.KEY_TEXT))
-            setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14f)
+            setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15f)
             typeface = android.graphics.Typeface.DEFAULT_BOLD
             gravity = android.view.Gravity.CENTER
             importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
@@ -689,25 +1021,47 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             val density = resources.displayMetrics.density
             minWidth = (30 * density).toInt()
             setPadding((8 * density).toInt(), 0, (8 * density).toInt(), 0)
-            background = chip(colors, 0, 6)
+            background = android.graphics.drawable.InsetDrawable(plate, 0, (6 * density).toInt(), 0, (6 * density).toInt())
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT).apply {
                 marginStart = (3 * density).toInt()
                 marginEnd = (3 * density).toInt()
             }
         }
         fun show() {
-            val left = helium314.keyboard.ai.AiPrefs.quota(context).left
+            val left = store.countToShow(helium314.keyboard.ai.kvaNow())
+            counter.visibility = if (left == null) GONE else VISIBLE
+            if (left == null) return
             counter.text = left.toString()
-            counter.setTextColor(when {
-                left == 0 -> 0xFFE5484D.toInt()
-                left <= helium314.keyboard.ai.Quota.LOW -> 0xFFF5A524.toInt()
-                else -> colors.get(ColorType.KEY_TEXT)
-            })
+            // shown at all means few are left, so the mark here is the count itself
+            val warn = helium314.keyboard.ai.kvaWarn(left, left) ?: return
+            plate.setColor(warn.fill)
+            counter.setTextColor(warn.ink)
         }
         show()
+        // the croaks left today used to be a swipe left on the frog; now that swipe goes to the settings
+        counter.setOnClickListener {
+            hintLearned(helium314.keyboard.ai.KeyHint.CROAKS)
+            helium314.keyboard.keyboard.KeyboardSwitcher.getInstance().showAiKvaSheet()
+        }
+        counter.tag = COUNTER_TAG // found by the hint that points at it
         // the newest strip wins: an old one is gone from the screen by the time a new one is built
-        helium314.keyboard.ai.AiPrefs.onUsageChanged = { counter.post { show() } }
+        helium314.keyboard.ai.KvaStore.onChanged = { counter.post { show() } }
         return counter
+    }
+
+    /** A small rounded button: a hint of the text colour, stronger while pressed. Insets are in dp. */
+    private fun chip(colors: Colors, insetX: Int, insetY: Int, resting: Int = 0x1F): Drawable {
+        val density = resources.displayMetrics.density
+        val ink = colors.get(ColorType.KEY_TEXT)
+        fun plate(alpha: Int) = GradientDrawable().apply {
+            cornerRadius = helium314.keyboard.ai.Motion.RADIUS_SMALL * density
+            setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(ink, alpha))
+        }
+        val states = android.graphics.drawable.StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), plate(0x48))
+            addState(intArrayOf(), plate(resting))
+        }
+        return InsetDrawable(states, (insetX * density).toInt(), (insetY * density).toInt(), (insetX * density).toInt(), (insetY * density).toInt())
     }
 
     /** AI-Klava: over a background picture the thin green frog gets lost, so it sits on a plain disc there. */
@@ -723,9 +1077,16 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     }
 
     companion object {
+        private const val WIDGET_BUTTON_TAG = "kvaklava_widget_button" // KvaKlava widgets
         @JvmField
         var DEBUG_SUGGESTIONS = false
         private const val DEBUG_INFO_TEXT_SIZE_IN_DIP = 6.5f
+        /** AI-Klava: how long the frog's hello waits for the keyboard to slide in */
+        private const val HELLO_DELAY_MS = 400L
+        // the hint comes after the frog's hello, when the keyboard has settled and the first words would be in
+        private const val HINT_DELAY_MS = 900L
+        private const val HINT_SHOWN_MS = 7000L
+        private const val COUNTER_TAG = "kva_counter"
         private val TAG = SuggestionStripView::class.java.simpleName
     }
 }

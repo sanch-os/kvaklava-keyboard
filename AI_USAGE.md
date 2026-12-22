@@ -1,14 +1,13 @@
 # AI / LLM Usage
 
-AI / LLM usage for code and communication is not completely prohibited, but please don't.
-There are 2 main reasons:
-* **Time**: Generating large volumes of content with LLMs is simple, but reading and trying to understand it takes time.
-Generated text usually is needlessly verbose, and no one can tell which parts you actually care about and what was generated in addition.
-* **Respect**: When someone volunteers to work on your request, they want to deal with an actual human who reacts to feedback.
+KvaKlava is itself built with the help of AI, so AI help in a contribution is welcome. Three things are asked:
 
-Effectively LLMs increase the maintainer workload when there already is too much to do, and it's no fun at all to deal with. _No fun_ may sound irrelevant, but in fact can be very destructive for a hobby project such as HeliBoard.
+1. **Say so.** Mention in the pull request or the issue that AI helped, and with what.
+2. **Understand and test what you send.** You should be able to explain the change yourself, and it comes
+   with tests that pass. A change nobody understands is not accepted, whoever wrote it.
+3. **Write to people in your own words, and briefly.** A translation by AI is fine. A long generated text
+   that nobody checked costs the reader more time than it saved the writer.
 
-1. Communication must happen between humans. You may use AI for translations or similar, but not for generating comments.
-2. Contributions must be made with human interaction, i.e. AI generated PRs and issues are prohibited.
-3. Understand your contributions. AI assistance is acceptable and must be disclosed, but you still should be able to understand and explain the code yourself.
-4. Your contributions need to be compatible with the [project's license](LICENSE). This effectively means an LLM can only be trained on code compatible with GPL3.
+Contributions need to be compatible with the [project's license](LICENSE) (GPL-3.0).
+
+HeliBoard, the keyboard KvaKlava is built on, has stricter rules of its own: follow those when you contribute there.

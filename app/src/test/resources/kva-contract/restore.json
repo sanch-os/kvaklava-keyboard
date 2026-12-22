@@ -1,0 +1,19 @@
+{
+  "what": "A lost code is asked for. The answer is the same whether the mailbox is known or not.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/restore",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "json": {
+      "email": "buyer@example.com"
+    }
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "cache-control": "no-store"
+    }
+  }
+}

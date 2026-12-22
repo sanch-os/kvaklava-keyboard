@@ -404,7 +404,18 @@ public final class KeyboardSwitcher {
 
     // AI-Klava
     public void hideAiPanel() {
+        if (mAiPanelView != null) mAiPanelView.cancelHeld(); // KvaKlava: a held frog's run stops with the keyboard too
         if (isShowingAiPanel()) mAiPanelView.hide();
+    }
+
+    // KvaKlava: the frog key is held with the subscription or the key frog picked; see AiPanelView.startHeld
+    public boolean startAiHeld(kotlin.jvm.functions.Function1<helium314.keyboard.ai.HeldLook, kotlin.Unit> look) {
+        if (mAiPanelView == null || !helium314.keyboard.ai.AiPrefs.INSTANCE.isSupported()) return false;
+        return mAiPanelView.startHeld(look);
+    }
+
+    public void stopAiHeld() {
+        if (mAiPanelView != null) mAiPanelView.stopHeld();
     }
 
     // AI-Klava
@@ -424,15 +435,38 @@ public final class KeyboardSwitcher {
         else startAiVoice();
     }
 
+    // KvaKlava: a tap on the croaks count by the frog: what is left of them, without starting anything
+    public void showAiKvaSheet() {
+        if (mAiPanelView == null || !helium314.keyboard.ai.AiPrefs.INSTANCE.isSupported()) return;
+        mAiPanelView.showKvaSheet();
+    }
+
     // AI-Klava: the text field decides what the speech means, see AiController.start
     public void startAiVoice() {
+        startAiVoice(false);
+    }
+
+    // AI-Klava: small = the glowing pill under the toolbar instead of the screen over the keys (the key is held)
+    public void startAiVoice(boolean small) {
         if (mAiPanelView == null) return;
         if (Settings.getValues().mInputAttributes.mIsPasswordField) {
             showToast(mLatinIME.getString(R.string.ai_password_field), true);
         } else if (!helium314.keyboard.ai.AiPrefs.INSTANCE.isSupported()) {
             showToast(mLatinIME.getString(R.string.ai_unsupported), true);
         } else {
-            mAiPanelView.start();
+            mAiPanelView.start(small);
+        }
+    }
+
+    // KvaKlava widgets: "Переделать" above a widget the frog just made: the frog listens for what to change in it
+    public void startAiWidgetRedo(final String file) {
+        if (mAiPanelView == null) return;
+        if (Settings.getValues().mInputAttributes.mIsPasswordField) {
+            showToast(mLatinIME.getString(R.string.ai_password_field), true);
+        } else if (!helium314.keyboard.ai.AiPrefs.INSTANCE.isSupported()) {
+            showToast(mLatinIME.getString(R.string.ai_unsupported), true);
+        } else {
+            mAiPanelView.startWidgetRedo(file);
         }
     }
 
@@ -594,6 +628,7 @@ public final class KeyboardSwitcher {
         mFakeToastView = mCurrentInputView.findViewById(R.id.fakeToast);
         mAiPanelView = mCurrentInputView.findViewById(R.id.ai_panel_view); // AI-Klava
         mAiPanelView.attach(mLatinIME);
+        helium314.keyboard.widgets.WidgetHost.attach(mLatinIME, mCurrentInputView); // KvaKlava widgets
 
         mKeyboardViewWrapper = mCurrentInputView.findViewById(R.id.keyboard_view_wrapper);
         mKeyboardViewWrapper.setKeyboardActionListener(mLatinIME.mKeyboardActionListener);

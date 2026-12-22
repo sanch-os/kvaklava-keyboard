@@ -1,0 +1,30 @@
+{
+  "what": "The request is not of a shape the server takes.",
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "headers": {
+      "authorization": "Bearer kvd_SAMPLEsampleSAMPLEsampleSAMPLEsampleSAMPLEs",
+      "x-kva-app": "4300",
+      "x-kva-action": "3f0c9d0e-1a2b-4c3d-8e9f-001122334455",
+      "content-type": "application/json"
+    },
+    "json": {
+      "model": "kva-fast",
+      "messages": []
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    },
+    "json": {
+      "error": {
+        "code": "invalid_request",
+        "message": "A request carries one to sixteen messages."
+      }
+    }
+  }
+}

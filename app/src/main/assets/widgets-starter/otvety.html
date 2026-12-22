@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="kvaklava:title" content="Идеи ответа">
+<meta name="kvaklava:icon" content="💡">
+<meta name="kvaklava:place" content="strip">
+<meta name="kvaklava:rows" content="2">
+<meta name="kvaklava:needs" content="clipboard, ai">
+<style>
+  /* the main button stays frog-green: a theme's own accent is pale in light themes and white on it cannot be read */
+  :root { --bg: #1b1b1b; --key: #333; --text: #fff; --accent: #2e7d32; --accentText: #fff; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font: 17px sans-serif; }
+  body { padding: 3px 6px; display: flex; flex-direction: column; gap: 3px; }
+  .row { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; }
+  .scroll { overflow-x: auto; overflow-y: hidden; }
+  .scroll::-webkit-scrollbar, .box::-webkit-scrollbar { display: none; }
+  .box { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; padding: 0 10px; border-radius: 10px;
+         white-space: nowrap; overflow-x: auto; overflow-y: hidden; }
+  .dim { opacity: .75; }
+  button { flex: 0 0 auto; height: 100%; min-width: 44px; padding: 0 10px; border: 0; border-radius: 10px;
+           background: var(--key); color: var(--text); font: inherit; white-space: nowrap; }
+  button:active, button.down { filter: brightness(1.3); }
+  button.main { background: var(--accent); color: var(--accentText); font-weight: bold; }
+  button.off { opacity: .45; }
+  #ideas button { background: var(--key); font-weight: bold; padding: 0 12px; }
+</style>
+</head>
+<body>
+  <div class="row"><div id="note" class="box"></div><button id="act" class="main">💡 Ответы</button><button id="x">✕</button></div>
+  <div id="ideas" class="row scroll"></div>
+<script>
+  try {
+    var t = JSON.parse(KvaKlava.theme()), st = document.documentElement.style;
+    st.setProperty('--bg', t.background); st.setProperty('--key', t.key); st.setProperty('--text', t.keyText);
+  } catch (e) {}
+  function $(id) { return document.getElementById(id); }
+  // what went wrong, in the person's words
+  var WHY = {
+    'no ai permission': 'Нейросеть выключена. Удержи виджет в меню «+»',
+    'no text permission': 'Чтение текста выключено. Удержи виджет в меню «+»',
+    'no clipboard permission': 'Чтение буфера выключено. Удержи виджет в меню «+»',
+    'not in this field': 'В этом поле нельзя',
+    'no text': 'Сначала напиши текст',
+    'text too long': 'Текст слишком длинный',
+    'text changed': 'Текст изменился, я его не трогал',
+    'nothing to undo': 'Нечего возвращать',
+    'nothing copied': 'Сначала скопируй сообщение',
+    'secret': 'Это скопировано как секрет',
+    'daily limit': 'На сегодня запросы кончились',
+    'too many requests': 'Слишком часто. Подожди минуту',
+    'tap the widget first': 'Нажми ещё раз',
+    'no key': 'Нет ключа. Открой настройки жабки',
+    'subscription': 'Ква+ сейчас не отвечает. Открой настройки жабки',
+    'network': 'Нет интернета',
+    'timeout': 'Нейросеть не ответила',
+    'key rejected': 'Ключ не подошёл',
+    'rate limited': 'Провайдер просит подождать'
+  };
+  function why(error) { return WHY[error] || 'Не получилось'; }
+
+  var note = '', busy = false, ideas = [];
+
+  $('x').onclick = function () { KvaKlava.close(); };
+  // read the copied message, ask the model once for three replies
+  $('act').onclick = function () {
+    if (busy) return;
+    busy = true; ideas = []; note = 'Читаю буфер…'; draw();
+    kvaClipboard().then(function (c) {
+      if (!c.ok) return done(why(c.error));
+      note = '«' + c.text.replace(/\s+/g, ' ') + '»'; draw();
+      var where = 'other';
+      try { where = JSON.parse(KvaKlava.field()).app; } catch (e) {}
+      var system = 'The text is a message the person received. Write three different replies they could send, each on its own line, ' +
+        'in the language of the message, in the first person. No numbering, no quotation marks, nothing else. ' +
+        (where === 'mail' ? 'The reply is for an e-mail: polite, one or two full sentences.' : 'The reply is for a chat: short and natural.');
+      kvaAsk(c.text, system).then(function (a) {
+        if (!a.ok) return done(why(a.error));
+        ideas = a.text.split('\n').map(function (s) { return s.replace(/^\s*(\d+[.)]|[-•*])\s*/, '').replace(/^["«]|["»]$/g, '').trim(); })
+          .filter(function (s) { return s; }).slice(0, 3);
+        done(ideas.length ? note : 'Не получилось');
+      });
+    });
+  };
+  function done(words) { busy = false; note = words; draw(); }
+  function draw() {
+    $('note').textContent = note || 'Скопируй сообщение';
+    $('note').className = 'box' + (note ? '' : ' dim');
+    $('act').className = 'main' + (busy ? ' off' : '');
+    var row = $('ideas');
+    row.innerHTML = '';
+    if (!ideas.length) {
+      var hint = document.createElement('div');
+      hint.className = 'box dim';
+      hint.textContent = busy ? 'Думаю…' : 'Здесь будут три ответа';
+      row.appendChild(hint);
+    }
+    ideas.forEach(function (text) {
+      var b = document.createElement('button');
+      b.textContent = text;
+      b.onclick = function () { KvaKlava.insert(text + ' '); KvaKlava.vibrate(); };
+      row.appendChild(b);
+    });
+    row.scrollLeft = 0;
+  }
+  draw();
+</script>
+</body>
+</html>

@@ -48,7 +48,11 @@ import java.io.File
  * [keyAnswer] asks the network behind the key; null when there is no key.
  */
 @Composable
-fun LocalLlmSection(refresh: Int, keyAnswer: (suspend (system: String, user: String) -> String)?, onOpenProvider: () -> Unit = {}) {
+fun LocalLlmSection(
+    refresh: Int, keyAnswer: (suspend (system: String, user: String) -> String)?, onOpenProvider: () -> Unit = {},
+    /** null in a build that has no subscription to open */
+    onOpenSubscription: (() -> Unit)? = null, subscription: KvaState = KvaState(),
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val model = LlmModels.QWEN_1_5B
@@ -153,9 +157,14 @@ fun LocalLlmSection(refresh: Int, keyAnswer: (suspend (system: String, user: Str
     note?.let { Text(it, Modifier.padding(bottom = 6.dp), fontSize = 16.sp) }
     OptionCard(
         stringResource(R.string.ai_llm_subscription), stringResource(R.string.ai_llm_subscription_summary),
-        listOf(Badge(stringResource(R.string.ai_badge_soon), BadgeKind.CAUTION)),
-        false, choice = false,
-    ) {}
+        listOf(when {
+            onOpenSubscription == null -> Badge(stringResource(R.string.ai_badge_soon), BadgeKind.CAUTION)
+            subscription.works -> Badge(stringResource(R.string.kva_state_works), BadgeKind.GOOD)
+            subscription.on -> Badge(stringResource(R.string.kva_error_ended), BadgeKind.CAUTION)
+            else -> Badge(stringResource(R.string.kva_state_none), BadgeKind.PLAIN)
+        }),
+        subscription.works && onOpenSubscription != null, choice = false,
+    ) { onOpenSubscription?.invoke() }
     if (installed) OutlinedButton(onClick = { comparing = true }, modifier = Modifier.padding(top = 4.dp)) {
         Text(stringResource(R.string.ai_compare_open), fontSize = 17.sp)
     }

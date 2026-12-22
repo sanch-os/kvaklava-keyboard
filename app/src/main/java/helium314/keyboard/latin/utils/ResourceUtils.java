@@ -37,6 +37,9 @@ public final class ResourceUtils {
             return settingsValues.mFloatingWidth;
         }
         int defaultKeyboardWidth = getDefaultKeyboardWidth(ctx);
+        // KvaKlava widgets: an open side widget takes part of the width
+        final int sideWidth = helium314.keyboard.widgets.WidgetHost.getSideWidth();
+        if (sideWidth > 0) return defaultKeyboardWidth - sideWidth;
         if (settingsValues.mOneHandedModeEnabled) {
             return (int) (settingsValues.mOneHandedModeScale * defaultKeyboardWidth);
         }

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="kvaklava:title" content="Перевод единиц">
+<meta name="kvaklava:icon" content="📏">
+<meta name="kvaklava:place" content="full">
+<meta name="kvaklava:about" content="Километры и мили, килограммы и фунты, градусы, сантиметры и дюймы, литры и галлоны. Без интернета.">
+<meta name="kvaklava:version" content="1">
+<meta name="kvaklava:author" content="КваКлава">
+<style>
+  :root { --bg: #1b1b1b; --key: #333; --text: #fff; --fn: #444; --accent: #2e7d32; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font: 17px sans-serif; }
+  button { border: 0; border-radius: 9px; background: var(--key); color: var(--text); font: inherit; }
+  button:active { filter: brightness(1.3); }
+  .go { background: var(--accent) !important; color: #fff; font-weight: bold; }
+  .fn { background: var(--fn); }
+  body { display: flex; padding: 4px; gap: 6px; }
+  #left { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  #shown { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 10px; border-radius: 10px; background: var(--key); }
+  #from { font-size: 20px; opacity: .8; }
+  #to { font-size: 30px; font-weight: bold; }
+  .opt { flex: 0 0 40px; display: flex; gap: 4px; }
+  .opt button { flex: 1; font-size: 15px; }
+  #keys { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 4px; }
+  #keys button { font-size: 22px; }
+</style>
+</head>
+<body>
+<div id="left">
+  <div id="shown"><div id="from"></div><div id="to"></div></div>
+  <div class="opt"><button id="kind" class="fn" style="flex:3"></button><button id="swap" class="fn">⇄</button></div>
+  <div class="opt"><button id="close" class="fn">⌨</button><button id="send" class="go" style="flex:3">Вставить</button></div>
+</div>
+<div id="keys"></div>
+<script>
+  try {
+    var t = JSON.parse(KvaKlava.theme()), st = document.documentElement.style;
+    st.setProperty('--bg', t.background); st.setProperty('--key', t.key); st.setProperty('--text', t.keyText); st.setProperty('--fn', t.functionalKey);
+  } catch (e) {}
+  function $(id) { return document.getElementById(id); }
+  $('close').onclick = function () { KvaKlava.close(); };
+  var KINDS = [
+    ['км', 'миль', function (x) { return x / 1.609344; }, function (x) { return x * 1.609344; }],
+    ['кг', 'фунтов', function (x) { return x / 0.45359237; }, function (x) { return x * 0.45359237; }],
+    ['°C', '°F', function (x) { return x * 9 / 5 + 32; }, function (x) { return (x - 32) * 5 / 9; }],
+    ['см', 'дюймов', function (x) { return x / 2.54; }, function (x) { return x * 2.54; }],
+    ['м', 'футов', function (x) { return x / 0.3048; }, function (x) { return x * 0.3048; }],
+    ['л', 'галлонов (США)', function (x) { return x / 3.785411784; }, function (x) { return x * 3.785411784; }]
+  ];
+  var k = parseInt(KvaKlava.load('kind') || '0', 10) % KINDS.length, back = false, val = '';
+  function num(x) { return (Math.round(x * 100) / 100).toLocaleString('ru-RU', { maximumFractionDigits: 2 }); }
+  function result() {
+    var x = parseFloat((val || '0').replace(',', '.')), K = KINDS[k];
+    if (val === '-') x = 0;
+    return back ? [num(x) + ' ' + K[1], num(K[3](x)) + ' ' + K[0]] : [num(x) + ' ' + K[0], num(K[2](x)) + ' ' + K[1]];
+  }
+  function draw() {
+    var r = result(), K = KINDS[k];
+    $('from').textContent = r[0]; $('to').textContent = '= ' + r[1];
+    $('kind').textContent = back ? K[1] + ' → ' + K[0] : K[0] + ' → ' + K[1];
+  }
+  ['7','8','9','4','5','6','1','2','3','−',',','0','⌫'].forEach(function (c) {
+    if (c === '⌫') return;
+    var b = document.createElement('button'); b.textContent = c;
+    b.onclick = function () {
+      if (c === '−') val = val[0] === '-' ? val.slice(1) : '-' + val;
+      else if (c === ',') { if (val.indexOf(',') < 0) val = (val.replace('-', '') ? val : val + '0') + ','; }
+      else if (val.length < 9) val += c;
+      draw();
+    };
+    $('keys').appendChild(b);
+  });
+  var del = document.createElement('button'); del.textContent = '⌫'; del.className = 'fn';
+  del.onclick = function () { val = val.slice(0, -1); draw(); };
+  $('keys').appendChild(del);
+  var clr = document.createElement('button'); clr.textContent = 'C'; clr.className = 'fn';
+  clr.onclick = function () { val = ''; draw(); };
+  $('keys').appendChild(clr);
+  $('kind').onclick = function () { k = (k + 1) % KINDS.length; KvaKlava.save('kind', String(k)); draw(); };
+  $('swap').onclick = function () { back = !back; draw(); };
+  $('send').onclick = function () { if (val) { var r = result(); KvaKlava.insert(r[0] + ' = ' + r[1] + ' '); } };
+  draw();
+</script>
+</body>
+</html>
